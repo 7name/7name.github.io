@@ -1,0 +1,754 @@
+/* ============================================================
+   7name サイト CSS
+   ページの並び：トップ → Profile → Gallery → Category（できること）
+   → Newsletter → Contact（相談フォーム） → フッター
+   CSSの並び：基本 → ナビ → トップ → Profile → できること
+   → Gallery → Newsletter → Contact → フッター
+   → 詳細ページ（Profile/Gallery） → ポップアウト
+   → スマホ用（860px以下） → タッチ端末用ホバー無効化
+   → ギャラリー色分け・年見出し → 簡素な画像ポップアップ・設問枠
+   → アニメーション演出（画像出現・斜め色面・ボタン）
+   ============================================================ */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+/* 余白ルール：左右ガター32（スマホ20）／セクション上下80（スマホ56）／見出し下40／カード内左右24（スマホ20）／小カード内16／グリッド間24・小16／ボタン間12 */
+:root{--gutter:32px;--section-y:80px;--card-x:24px}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+body{margin:0;font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;color:#141414;background:#f2f1ed;line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer;min-height:44px}
+a{color:inherit}
+:focus-visible{outline:2px solid #141414;outline-offset:2px}
+figure{margin:0}
+section[id]{scroll-margin-top:72px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--gutter)}
+.script{font-family:"Archivo","Zen Kaku Gothic New",sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:-.01em;line-height:1.02;color:#141414}
+.sec-head{text-align:left;margin:0 0 32px;font-size:clamp(46px,7vw,84px)}
+/* 見出しの下線：見出しの箱の中（padding-bottom）に置き、文字との距離を全見出しでそろえる。
+   文字自体は隠さない（スクロール前・ジャンプ後でも空白にならない）。下線だけが伸びる */
+.reveal{position:relative;padding-bottom:16px}
+.reveal::after{content:"";position:absolute;left:0;bottom:0;width:72px;height:3px;background:#141414;transform:scaleX(0);transform-origin:left center;transition:transform .42s cubic-bezier(.22,.61,.36,1)}
+.reveal.inview::after{transform:scaleX(1)}
+.pill{display:inline-block;border:1px solid #141414;text-decoration:none;font-weight:700;border-radius:0;padding:14px 32px;font-size:13px;line-height:1.5;letter-spacing:.14em;text-transform:uppercase;color:#141414;background:transparent;transition:background .12s ease}
+.pill:hover{background:#141414;color:#f2f1ed}
+/* 色ルール：依頼・送信・コピー＝黄色／More・戻る・外部リンク・閉じる＝白地黒枠／選択中＝黒。カテゴリ色（緑・黄・水色）は識別用のみ（リンクカード下部の色面を含む） */
+.pill.yellow{background:#f5e663}
+.pill.yellow:hover{background:#141414;color:#f5e663}
+.pill.cream{background:#fff;color:#141414}
+.pill.cream:hover{background:#141414;color:#fff}
+.pill.more{background:#fff;color:#141414;border-color:#141414}
+.pill.more:hover{background:#141414;color:#fff}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.06em;color:#141414;background:#fff;border:1px solid #141414;border-radius:0;padding:13px 16px;line-height:1.5}
+.status::before{content:"";width:8px;height:8px;background:#3f9e4d}
+/* 実画像（現行サイトの作品を圧縮して掲載。一覧はサムネイル、ポップアウトは大きめ） */
+img.art,video.art{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.hero img.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:38% 50%}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(to top,rgba(20,20,20,.72),rgba(20,20,20,0));pointer-events:none}
+.hero-in{z-index:1;position:relative;width:100%;max-width:1240px;margin:0 auto;padding:0 var(--gutter) 48px}
+.hero .name{text-shadow:0 2px 18px rgba(20,20,20,.45);font-family:"Zen Kaku Gothic New","Archivo",sans-serif;font-size:clamp(44px,8vw,96px);letter-spacing:.01em;font-weight:500;color:#fff;margin:0 0 24px;line-height:1.05}
+.g-grid .work img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;display:block}
+.gp-item img.thumb{flex:1;min-height:0;width:100%;object-fit:cover;object-position:50% 32%;display:block;background:#3a3a3a}
+.g-modal .dialog img.big,.news-modal .dialog img.big{display:block;width:100%;height:auto;max-height:64dvh;object-fit:contain;background:#fff;border:1px solid #141414;margin-bottom:16px}
+.news-modal .dialog img.big{max-height:50dvh;margin-bottom:24px}
+.video-wrap{position:relative;aspect-ratio:16/9;border:1px solid #141414;background:#141414;margin-bottom:24px}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* 埋め込み再生できない環境（file://で開いたとき等）では、YouTubeへ飛ぶカードを出す */
+.video-link{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#f2f1ed;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.1em}
+.video-link .play{display:flex;align-items:center;justify-content:center;width:72px;height:52px;border:1px solid #f2f1ed;font-size:20px;line-height:1}
+.video-link:hover .play{background:#f5e663;border-color:#f5e663;color:#141414}
+/* ポップアウトの動画（Notionにアップロードされていたもの。圧縮済みMP4をassets/video/から再生） */
+.g-modal video.big{display:block;width:100%;height:auto;max-height:64dvh;object-fit:contain;background:#141414;border:1px solid #141414;margin-bottom:16px}
+/* Xポスト埋め込み（開いたときにだけ読み込む。読み込めない場合はリンクの箱のまま） */
+.x-embed{margin:0 auto 24px;max-width:550px}
+.x-embed blockquote{margin:0;border:1px solid #141414;background:#fff;padding:16px 20px;font-size:14px;font-weight:700}
+.x-embed blockquote a{color:#141414}
+.x-embed .twitter-tweet{margin:0 auto!important}
+/* 一覧サムネイルの目印（動画／Xポストがある作品） */
+.gp-item{position:relative;border:1px solid #141414;background:#f2f1ed;padding:0;display:flex;flex-direction:column;text-align:left;color:#141414;min-height:0;overflow:hidden}
+.gp-badge{position:absolute;top:8px;left:8px;z-index:1;background:#141414;color:#f2f1ed;font-size:11px;font-weight:700;letter-spacing:.08em;padding:4px 8px;line-height:1.4;pointer-events:none}
+.ref-grid img,.ref-grid video{aspect-ratio:3/4;width:100%;object-fit:cover;object-position:50% 18%;display:block;background:#3a3a3a}
+.news-list img.thumb{object-fit:cover;object-position:50% 32%;display:block;background:#3a3a3a}
+/* ナビ */
+.nav-link{background:none;border-top:none;border-right:none;border-bottom:none;text-align:left}
+.snav{position:sticky;top:0;z-index:40;background:#f2f1ed;border-bottom:1px solid #141414}
+.snav-in{max-width:1240px;margin:0 auto;padding:0 var(--gutter);display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.snav :is(a,.nav-link).logo{font-family:"Archivo",sans-serif;font-weight:700;font-size:20px;letter-spacing:.06em;margin-right:auto;color:#141414;display:flex;align-items:center;padding:14px 0}
+.snav :is(a,.nav-link){text-decoration:none;font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#141414;padding:18px 18px;border-left:1px solid #141414;display:flex;align-items:center}
+.snav :is(a,.nav-link):hover{background:#f5e663}
+.snav .cta{background:#141414;color:#f2f1ed;padding:18px 34px}
+.snav .cta:hover{background:#f5e663;color:#141414}
+.snav-links{display:flex;align-items:stretch}
+.menu-btn{display:none}
+/* トップ：メインビジュアル1枚 */
+.hero{position:relative;border-bottom:1px solid #141414;background:#3a3a3a;color:#f2f1ed;min-height:560px;height:calc(100svh - 58px);display:flex;align-items:flex-end;overflow:hidden}
+.hero-in::before{content:"ILLUSTRATOR / LIVE2D";display:block;font-size:12px;font-weight:700;letter-spacing:.28em;margin-bottom:10px;color:rgba(255,255,255,.85)}
+.hero .name span{font-family:"Archivo",sans-serif;font-size:.55em;letter-spacing:0}
+.hero .btns{display:flex;gap:12px;justify-content:flex-start;flex-wrap:wrap;align-items:stretch}
+/* Profile */
+.about{border-bottom:1px solid #141414;padding:var(--section-y) 0}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch}
+.about-grid>div:first-child{padding-right:48px;display:flex;flex-direction:column}
+.about h2{margin:0;font-family:"Zen Kaku Gothic New","Archivo",sans-serif;font-weight:500;font-size:clamp(40px,5vw,62px);line-height:1.05;text-transform:uppercase}
+.about h2 small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:16px;color:#5c5c58;font-weight:700;margin-left:12px;letter-spacing:.1em}
+.about .role{font-size:12.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;margin:16px 0 32px;padding-bottom:16px;border-bottom:1px solid #141414}
+.about p{margin:0 0 16px;font-size:15.5px;color:#333;max-width:32em}
+.about .pill{margin-top:auto;align-self:flex-start}
+.about-art{aspect-ratio:auto;min-height:440px;border:1px solid #141414;font-size:14px}
+/* できること3分類 */
+.skill{padding:var(--section-y) 0;border-bottom:1px solid #141414}
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left}
+.skill-item{border:1px solid #141414;background:#f2f1ed;display:flex;flex-direction:column}
+.skill-item::before{content:"CATEGORY 01";font-size:11.5px;font-weight:700;letter-spacing:.24em;padding:12px var(--card-x);border-bottom:1px solid #141414}
+.skill-item:nth-child(2)::before{content:"CATEGORY 02"}
+.skill-item:nth-child(3)::before{content:"CATEGORY 03"}
+.skill-item .icon{width:100%;height:180px;margin:0;border-bottom:1px solid #141414;font-size:12px}
+.skill-item h3{margin:0;padding:24px var(--card-x) 0;font-size:29px;line-height:1.25;font-weight:700}
+.skill-item h3:first-of-type{font-family:"Archivo","Zen Kaku Gothic New",sans-serif;font-weight:500;text-transform:uppercase}
+.skill-item p{margin:0;padding:12px var(--card-x) 24px;font-size:14px;color:#444}
+.skill-item .note{display:block;margin:-12px var(--card-x) 24px;font-size:12.5px;font-weight:500;letter-spacing:.02em;color:#5c5c58}
+.skill-item .note::before{content:"※ "}
+.skill-item::after{content:"KEY VISUAL / MV / BOOK / GOODS";margin-top:auto;border-top:1px solid #141414;background:#3f9e4d;color:#fff;font-size:12px;font-weight:700;letter-spacing:.2em;padding:16px var(--card-x)}
+.skill-item:nth-child(2)::after{content:"STAMPS / GOODS / ANIMATION";background:#f5e663;color:#141414}
+.skill-item:nth-child(3)::after{content:"VTUBER MODEL / ANIMATION";background:#6fd3d8;color:#141414}
+/* 技術3分類と用途の対応：配信素材＝イラスト＋デフォルメ＋Live2D／お仕立て一式＝イラスト＋Live2D */
+.combo{margin-top:24px;border:1px solid #141414;background:#fff}
+.combo-row{display:grid;gap:12px 32px;padding:24px var(--card-x);grid-template-columns:320px minmax(0,1fr);align-items:start}
+.combo-row+.combo-row{border-top:1px solid #141414}
+.combo-row h3{margin:0;font-size:19px;line-height:1.45}
+.combo-row h3 small{display:block;font-family:"Archivo",sans-serif;font-weight:500;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#5c5c58;margin-bottom:4px}
+.combo-tech{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.combo-tech .tech{border:1px solid #141414;font-weight:700;line-height:1.5;padding:3px 10px;font-size:12px}
+.combo-tech .tech.illust{background:#3f9e4d;color:#fff}
+.combo-tech .tech.deform{background:#f5e663;color:#141414}
+.combo-tech .tech.live2d{background:#6fd3d8;color:#141414}
+.combo-tech .plus{font-weight:700;font-size:13px}
+.combo-row p{grid-column:2;margin:0;font-size:13.5px;color:#5c5c58;line-height:1.7}
+.more-row{text-align:center;margin-top:40px}
+/* Gallery（トップ：代表作だけ大きく） */
+.gallery{padding:var(--section-y) 0;border-bottom:1px solid #141414}
+.g-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:250px;gap:1px;background:#141414;border:1px solid #141414}
+.g-grid .work{position:relative;overflow:hidden;background:#3a3a3a;border:none;padding:0;text-align:left;color:#f2f1ed}
+.g-grid .work.lead{grid-column:span 2;grid-row:span 2}
+.g-grid .work.wide{grid-column:span 2}
+.g-grid .cap{position:absolute;left:0;right:0;bottom:0;color:#f2f1ed;font-size:13px;font-weight:700;letter-spacing:.06em;background:#141414;line-height:1.5;display:flex;justify-content:space-between;padding:14px 16px;gap:16px;min-height:54px;align-items:center}
+.g-grid .cap small{flex:none;font-size:11px;letter-spacing:.18em;color:#f5e663}
+.g-grid .work:hover .cap{background:#f5e663;color:#141414}
+.g-grid .work:hover .cap small{color:#5c5c58}
+.g-grid .work:focus-visible{outline-offset:-3px}
+/* Newsletter */
+.news{padding:var(--section-y) 0;border-bottom:1px solid #141414}
+.news-cols{display:grid;grid-template-columns:1fr;justify-items:center}
+.news-cols .news-list{justify-self:start;width:100%}
+/* 属性はカテゴリ色（緑・黄・水色）と混同しないよう白黒のみで区別する。
+   個人活動はここだけに出る情報なので、点線ではなく黒地白文字で目立たせる */
+.news-filters{display:flex;flex-wrap:wrap;align-items:center;justify-self:start;width:100%;max-width:760px;margin:0 0 24px}
+.news-filters button{border:1px solid #141414;margin:-1px 0 0 -1px;background:#fff;color:#141414;padding:10px 20px;font-weight:700;font-size:13px;letter-spacing:.06em;line-height:1.5}
+.news-filters button:first-of-type{margin-left:0}
+.news-filters button:hover{background:#e9e7e0}
+.news-filters button[aria-pressed="true"]{background:#141414;color:#f2f1ed}
+.news-cat{display:inline-block;border:1px solid #141414;background:#fff;color:#141414;font-size:11px;font-weight:700;letter-spacing:.1em;line-height:1.6;padding:1px 10px;vertical-align:middle}
+.news-cat[data-cat="personal"]{background:#141414;color:#f2f1ed}
+.news-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:8px}
+.news-list{display:flex;flex-direction:column;max-width:760px;border-top:1px solid #141414}
+.news-item{border-bottom:1px solid #141414}
+.news-item>button{display:flex;gap:16px;align-items:center;width:100%;background:none;border:none;padding:16px 8px;text-align:left}
+.news-item>button::after{content:"›";margin-left:auto;flex:none;font-weight:700;color:#141414;font-size:24px}
+.news-item>button:hover{background:#fff}
+.news-list .thumb{width:88px;height:88px;flex:none;font-size:10px;padding:6px;border:1px solid #141414}
+.news-list .t{font-weight:700;color:#141414;line-height:1.6;font-size:15.5px}
+.news-list .news-date{font-size:12px;color:#5c5c58;font-weight:700;letter-spacing:.14em}
+/* Newsletter ポップアウト */
+.news-modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px}
+.news-modal[hidden]{display:none}
+.news-modal .backdrop{position:absolute;inset:0;background:rgba(20,20,20,.6)}
+.news-modal .dialog{position:relative;background:#f2f1ed;border:1px solid #141414;width:min(680px,100%);max-height:calc(100dvh - 40px);overflow:auto;padding:32px}
+.news-modal .news-meta{margin:0}
+.news-modal .news-date{font-size:12px;color:#5c5c58;font-weight:700;letter-spacing:.16em}
+.news-modal h3{margin:8px 0 12px;font-size:24px;color:#141414;line-height:1.5}
+.news-modal p{margin:0 0 24px;font-size:15px;color:#444}
+.news-modal .close{position:absolute;top:10px;right:10px;width:44px;height:44px;border:1px solid #141414;background:#fff;font-size:20px;font-weight:700;color:#141414;line-height:1}
+.news-modal .close:hover{background:#fff}
+body.modal-open{overflow:hidden}
+/* Contact */
+.contact{padding:var(--section-y) 0}
+.contact-frame{position:relative;border:1px solid #141414;padding:56px 48px;text-align:left;background:#f2f1ed}
+.contact-frame .script{font-size:clamp(46px,7vw,84px);margin:0 0 24px;margin-bottom:28px}
+.contact-frame .lead{font-weight:700;font-size:clamp(18px,2.6vw,22px);color:#141414;margin:0 0 12px}
+.contact-frame .sub{margin:0 0 12px;color:#555;font-size:14.5px;text-wrap:balance}
+/* skebでのご依頼の案内（メール相談とは別の受付先として、注意事項の前に置く） */
+.contact-skeb{margin:4px 0 24px;color:#333;font-size:14.5px;line-height:1.7}
+.contact-skeb a{font-weight:700;color:#141414;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#9a9890}
+.contact-skeb a:hover{background:#f5e663;text-decoration-color:#141414}
+.contact-frame .big{font-size:14px;padding:16px 40px}
+.mail-addr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;border:1px solid #141414;background:#fff;padding:16px 20px;margin:0 0 24px;max-width:660px}
+.mail-addr .label{font-size:11.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+.mail-addr .addr{font-family:"Archivo",sans-serif;font-weight:700;font-size:clamp(19px,3vw,24px);letter-spacing:.02em;user-select:all;word-break:break-all;line-height:1.4}
+.mail-addr small{width:100%;font-size:12.5px;color:#5c5c58;font-weight:700;line-height:1.6}
+.b-preview .mail-addr{margin:16px 0 0;max-width:none;margin-top:12px;padding:12px 14px}
+/* Contact 注意事項：開く前をすっきりさせるため小さな注記に */
+.contact-notes{border:1px solid #141414;background:#fff;margin:0 0 32px;padding:16px 20px 14px;text-align:left}
+.notes-head{display:flex;align-items:center;gap:12px;margin:0 0 8px}
+.notes-head .en{font-family:"Archivo",sans-serif;font-weight:500;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;background:#f5e663;border:1px solid #141414;padding:2px 8px;line-height:1.6}
+.notes-head h3{margin:0;font-size:13px;line-height:1.5}
+.notes-list{list-style:none;margin:0;padding:0}
+.notes-list li{display:grid;grid-template-columns:22px 1fr;gap:2px;align-items:start;padding:4px 0;font-size:12.5px;line-height:1.65;color:#444}
+.notes-list .mark{font-weight:700;text-align:center;color:#141414}
+.notes-list b{color:#141414}
+.notes-list .en-note .mark{font-family:"Archivo",sans-serif;font-weight:500;font-size:10px;letter-spacing:.1em;padding-top:2px}
+/* 相談文ビルダー：選択していくとコピペ用の相談文ができる。
+   列は minmax(0,1fr)＋子要素 min-width:0 で固定する（選択肢が増えたとき、
+   中身の最小幅に引っ張られてフォームが右へ広がらないように） */
+.builder{display:grid;align-items:start;text-align:left;grid-template-columns:minmax(0,1fr) 360px;gap:28px}
+.builder>*{min-width:0}
+.b-step+.b-step{border-top:1px solid #d8d6cf;padding-top:22px}
+.b-step:last-child{margin-bottom:0}
+.b-label{display:flex;flex-wrap:wrap;align-items:baseline;font-weight:700;line-height:1.5;color:#141414;margin:0 0 16px;font-size:14.5px;margin-bottom:12px;gap:4px 10px}
+.b-label .no{font-family:"Archivo",sans-serif;font-weight:500;font-size:17px}
+.b-label small{font-weight:700;letter-spacing:.1em;color:#5c5c58;font-size:11.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.chips button{border:1px solid #141414;background:#fff;color:#141414;font-weight:700;line-height:1.5;transition:background .12s ease;padding:9px 16px;font-size:13.5px;max-width:100%}
+.chips button:hover{background:#f5e663}
+.chips button[aria-pressed="true"]{background:#141414;color:#f2f1ed}
+/* ジャンルボタン：上段3つ・下段2つで両端をそろえる（6分割グリッド）。
+   分類は左上の色付き●で示す（実績一覧と同じ色：緑＝イラスト／黄＝デフォルメ／水色＝Live2D／グレー＝その他）。
+   ●が複数＝複数組み合わせで横並び。文字は●の下から始めて色と被らないようにする */
+.type-chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.type-chips button{grid-column:span 2;position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px;text-align:left;line-height:1.45;min-height:84px;padding:28px 42px 12px 14px;font-size:14px}
+.type-chips .type-dots{position:absolute;left:14px;top:12px;display:flex;flex-direction:row;gap:4px}
+.type-chips button:nth-child(4),.type-chips button:nth-child(5){grid-column:span 3}
+.type-chips button small{display:block;font-weight:500;color:#5c5c58;font-size:11.5px;line-height:1.55}
+.type-chips button[aria-pressed="true"] small{color:#d8d6cf}
+.type-chips button[aria-pressed="true"]:hover{background:#141414}
+/* 選択の印：右端の四角。未選択は空の枠、選択中は黄色地に✓（場所は常に確保して文字が動かないようにする） */
+.type-chips button::after{content:"✓";position:absolute;transform:translateY(-50%);border:1px solid #141414;display:grid;place-items:center;font-weight:700;line-height:1;color:transparent;right:10px;top:50%;width:20px;height:20px;font-size:11px}
+.type-chips button[aria-pressed="true"]::after{background:#f5e663;border-color:#f5e663;color:#141414}
+@media(max-width:1100px) and (min-width:861px){
+.type-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+.type-chips button{grid-column:span 1}
+.type-chips button:nth-child(4){grid-column:span 1}
+.type-chips button:nth-child(5){grid-column:span 2}
+}
+.b-sublabel{margin:0 0 12px;font-weight:700;letter-spacing:.14em;color:#5c5c58;margin-bottom:8px;font-size:11.5px}
+.b-empty{margin:0;color:#5c5c58;font-size:13px;line-height:1.7}
+.b-branch-note{margin:0 0 20px;font-weight:700;color:#5c5c58;line-height:1.7;margin-bottom:14px;font-size:12px}
+.b-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.b-fields>*{min-width:0}
+.b-fields label{font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#141414;display:flex;flex-direction:column;font-size:11.5px;gap:6px}
+.b-fields .full{grid-column:1/-1}
+.b-fields input,.b-fields textarea{font:inherit;font-size:16px;font-weight:500;letter-spacing:normal;text-transform:none;border:1px solid #141414;border-radius:0;padding:14px 16px;background:#fff;min-height:52px;width:100%;color:#141414}
+.b-fields textarea{resize:vertical;min-height:80px}
+.b-preview{position:sticky;top:88px;border:1px solid #141414;background:#fff}
+.b-preview .head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #141414;font-size:11.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;padding:11px 16px}
+.b-preview textarea{display:block;width:100%;border:none;border-radius:0;background:#fff;color:#141414;font:inherit;resize:vertical;padding:16px;font-size:13.5px;line-height:1.75;min-height:420px}
+.b-preview .foot{border-top:1px solid #141414;padding:16px}
+.b-preview .copy{width:100%;text-align:center;padding:13px 16px;font-size:13.5px}
+.b-preview .after{display:flex;gap:12px;margin-top:10px}
+.b-preview .after .pill{flex:1;text-align:center;font-size:12px;padding:10px}
+.copy-note{color:#141414;font-weight:700;margin:16px 0 0;line-height:1.7;font-size:13px;margin-top:12px}
+.copy-note:empty{display:none}
+.b-hint{margin:12px 0 0;color:#5c5c58;line-height:1.7;margin-top:10px;font-size:12px}
+/* フッター */
+.sfoot{border-top:1px solid #141414;padding:0 0 40px}
+.sfoot-in{max-width:1240px;margin:0 auto;padding:0 var(--gutter);display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.sfoot .logo{font-family:"Archivo",sans-serif;font-weight:700;font-size:20px;letter-spacing:.06em;color:#141414;display:flex;align-items:center;padding:18px 32px 18px 0;margin-right:auto;border-left:none}
+.sfoot nav{display:flex;flex-wrap:wrap}
+.sfoot nav :is(a,.nav-link){text-decoration:none;font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#141414;padding:18px;border-left:1px solid #141414;display:flex;align-items:center}
+.sfoot nav :is(a,.nav-link):hover{background:#f5e663}
+.sfoot .cta{background:#141414;color:#f2f1ed;padding:18px 36px;text-decoration:none;font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center}
+.sfoot .cta:hover{background:#f5e663;color:#141414}
+.sfoot .bottom{max-width:1240px;margin:32px auto 0;padding:0 var(--gutter);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;letter-spacing:.1em;color:#5c5c58;font-weight:700;text-transform:uppercase}
+.sfoot .sns{display:flex;gap:12px 24px;flex-wrap:wrap}
+.sfoot .sns a{text-decoration:none}
+.sfoot .sns a:hover{color:#141414;text-decoration:underline;text-underline-offset:4px}
+/* Profile / Gallery 詳細ページ（一階層入った画面） */
+.profile-page,.gallery-page{display:none;padding:48px 0 var(--section-y)}
+body.profile-open .profile-page,body.gallery-open .gallery-page{display:block}
+body:is(.profile-open,.gallery-open) .hero,body:is(.profile-open,.gallery-open) .about,body:is(.profile-open,.gallery-open) .skill,body:is(.profile-open,.gallery-open) .gallery,body:is(.profile-open,.gallery-open) .news,body:is(.profile-open,.gallery-open) .contact{display:none}
+.back-row{margin-bottom:32px}
+/* 戻るボタン（ページ下部用） */
+.back-row.bottom{margin:48px 0 0}
+.back-row.flush{margin-bottom:0}
+.profile-intro{display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch;border:1px solid #141414;margin-bottom:64px}
+.profile-intro .txt{padding:36px 40px;display:flex;flex-direction:column}
+.profile-intro h3{margin:0;font-family:"Zen Kaku Gothic New","Archivo",sans-serif;font-weight:500;font-size:clamp(34px,4vw,48px);line-height:1.05;text-transform:uppercase}
+.profile-intro h3 small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:15px;color:#5c5c58;font-weight:700;margin-left:10px;letter-spacing:.1em}
+.profile-intro .role{font-size:12.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;margin:16px 0 24px;padding-bottom:16px;border-bottom:1px solid #141414}
+.profile-intro p{margin:0 0 16px;font-size:15px;color:#333}
+.spec{display:grid;gap:1px;border:1px solid #141414;grid-template-columns:1fr;background:transparent;margin-top:auto}
+.spec div{background:#f2f1ed;padding:16px;font-size:13px;color:#444;line-height:1.6}
+.spec b{display:block;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#141414;margin-bottom:4px}
+.profile-sec{margin-bottom:64px}
+.profile-sec>h3{font-family:"Archivo",sans-serif;font-weight:500;text-transform:uppercase;font-size:clamp(34px,4.5vw,52px);line-height:1.05;margin:0 0 32px;margin-bottom:28px}
+.profile-sec>h3 small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:15px;color:#5c5c58;font-weight:700;margin-left:12px;letter-spacing:.1em}
+.rows{border-top:1px solid #141414}
+/* 実績一覧：ジャンルは色付き●の印だけ（緑＝イラスト／黄＝デフォルメ／水色＝Live2D／グレー＝デザイン・その他）。
+   列には分けず、クライアント・名前・タイトル・内容を自然につないだ1行で示す（重複する名前・クライアントは繰り返さない）。●が2つ以上＝複数担当 */
+.works-note{font-size:12.5px;font-weight:700;letter-spacing:.1em;color:#5c5c58;margin:-8px 0 12px}
+.works-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:0 0 28px;font-size:12.5px;font-weight:700;color:#333;margin-bottom:24px}
+.works-legend>span{display:inline-flex;align-items:center;gap:7px}
+.dot{display:inline-block;flex:none;width:11px;height:11px;border-radius:50%;border:1px solid rgba(20,20,20,.55)}
+.dot.g{background:#3f9e4d}
+.dot.y{background:#f5e663}
+.dot.b{background:#6fd3d8}
+.dot.gr{background:#9a9890}
+.rows.works{border-top:1px solid #141414}
+.wrow{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;padding:9px 4px;border-bottom:1px solid #d8d6cf;font-size:13.5px;line-height:1.6;color:#333;overflow-wrap:anywhere}
+.wrow .dots{display:flex;gap:4px;align-items:center;min-height:11px;margin-top:5px}
+.wrow .w-line{min-width:0}
+.wrow .w-line b{color:#141414}
+.wrow .w-client{color:#5c5c58;font-weight:700}
+.wrow a{font-weight:700;color:#141414;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#9a9890}
+.wrow a:hover{background:#f5e663;text-decoration-color:#141414}
+.works-sub{display:flex;align-items:baseline;gap:12px;margin:0 0 12px;font-size:16px;line-height:1.4}
+.works-sub small{font-family:"Archivo",sans-serif;font-weight:500;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#5c5c58}
+.works-year{border-bottom:1px solid #141414}
+.works-year summary{display:flex;align-items:baseline;gap:12px;padding:16px 4px;cursor:pointer;list-style:none;font-size:16px;font-weight:700;line-height:1.4}
+.works-year summary::-webkit-details-marker{display:none}
+.works-year summary small{font-family:"Archivo",sans-serif;font-weight:500;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#5c5c58}
+.works-year summary::after{content:"開く ＋";margin-left:auto;flex:none;font-size:12px;font-weight:700;letter-spacing:.1em;color:#5c5c58}
+.works-year[open] summary::after{content:"閉じる −"}
+.works-year summary:hover{background:#f5e663}
+.works-year .rows{margin-bottom:16px}
+/* 掲載情報：年で分けず1つの一覧にまとめ、年は各行の左に出す */
+.media-rows .wrow{grid-template-columns:48px minmax(0,1fr);padding:9px 4px}
+.media-year{font-family:"Archivo",sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.08em;color:#5c5c58;line-height:1.6}
+.link-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.link-card{border:1px solid #141414;text-decoration:none;display:flex;flex-direction:column;background:#f2f1ed;transition:background .12s ease}
+.link-card:hover{background:#f5e663}
+.link-card .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #141414;font-size:11.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;padding:12px 16px}
+.link-card .name{font-family:"Archivo",sans-serif;font-weight:500;line-height:1.2;font-size:22px;padding:16px 16px 4px}
+.link-card .desc{color:#444;line-height:1.7;font-size:12.5px;padding:0 16px 16px}
+.link-card .bar{margin-top:auto;border-top:1px solid #141414;padding:12px 16px;font-size:11.5px;font-weight:700;letter-spacing:.1em;display:flex;justify-content:space-between;gap:8px}
+.link-cat{display:flex;align-items:baseline;gap:14px;border-top:3px solid #141414;font-family:"Archivo",sans-serif;font-weight:500;font-size:26px;text-transform:uppercase;line-height:1.1;margin:40px 0 20px;padding-top:20px}
+.link-cat small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:12.5px;font-weight:700;color:#5c5c58;letter-spacing:.14em}
+/* 活動紹介→ガイドライン・資料：まず活動、その下にガイドラインと設定資料 */
+.guide{border:1px solid #141414}
+.guide .g-row{display:grid;border-bottom:1px solid #141414;grid-template-columns:170px 1fr}
+.guide .g-row:last-child{border-bottom:none}
+.guide .g-label{border-right:1px solid #141414;background:#fff;padding:14px 16px}
+.guide .g-label .en{display:block;font-family:"Archivo",sans-serif;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:#5c5c58;font-size:10px;margin-bottom:4px}
+.guide .g-label h4{margin:0;line-height:1.45;font-size:15px}
+.guide .g-body{color:#333;padding:14px 16px;font-size:13.5px;line-height:1.75}
+.guide .g-body p{margin:0}
+.guide .g-body a{font-weight:700;text-underline-offset:4px}
+.guide .g-body a:hover{background:#f5e663}
+.tags{display:flex;flex-wrap:wrap;margin-top:8px;gap:8px}
+.tags button{border:1px solid #141414;background:#fff;color:#141414;font-weight:700;letter-spacing:.02em;line-height:1.4;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:0;transition:background .12s ease;padding:8px 14px;font-size:14px}
+.tags button small{font-weight:700;letter-spacing:.14em;color:#5c5c58;font-size:10.5px}
+.tags button:hover{background:#f5e663}
+.tags button.copied{background:#141414;color:#f2f1ed}
+.tags button.copied small{color:#d8d6cf}
+.tag-note{margin:12px 0 0;color:#5c5c58;margin-top:8px;font-size:12px}
+.guide ul.ng-list{margin:0;padding:0;list-style:none}
+.guide ul.ng-list li{position:relative;border-bottom:1px solid #d8d6cf;padding:7px 0 7px 26px;line-height:1.65}
+.guide ul.ng-list li:first-child{padding-top:0}
+.guide ul.ng-list li:last-child{border-bottom:none;padding-bottom:0}
+.guide ul.ng-list li::before{content:"×";position:absolute;left:2px;font-weight:700;line-height:1.4;font-size:15px;top:5px}
+.guide ul.ng-list li:first-child::before{top:-2px}
+.ref-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ref-grid button{position:relative;border:1px solid #141414;background:#f2f1ed;padding:0;display:flex;flex-direction:column;text-align:left;color:#141414;min-height:0;overflow:hidden}
+.ref-grid .cap{display:block;border-top:1px solid #141414;font-weight:700;line-height:1.5;font-size:12px;padding:10px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ref-grid .cap small{font-family:"Archivo",sans-serif;font-weight:500;font-size:11px;letter-spacing:.14em;color:#5c5c58}
+.ref-grid button:hover .cap{background:#f5e663}
+/* リンクの優先順位：中心の活動は大きなカード、あまり使っていないものは小さなテキストリンク */
+.link-card.main .top{padding:12px var(--card-x)}
+.link-card.main .name{font-size:34px;padding:24px var(--card-x) 8px}
+.link-card.main .desc{font-size:14px;padding:0 var(--card-x) 24px}
+.link-card.main .bar{padding:12px var(--card-x);font-size:12.5px}
+/* リンクカード下部はボタンではなく色面：各グループ内で緑・水色・黄色の順 */
+.link-grid .link-card.main:nth-child(3n+1) .bar{background:#3f9e4d;color:#fff}
+.link-grid .link-card.main:nth-child(3n+2) .bar{background:#6fd3d8;color:#141414}
+.link-grid .link-card.main:nth-child(3n) .bar{background:#f5e663;color:#141414}
+.link-card.wide{grid-column:1/-1}
+.link-card.wide .name{font-size:40px}
+.link-sub{display:flex;flex-wrap:wrap;gap:1px;background:#141414;border:1px solid #141414;margin-top:16px}
+.link-sub a{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:6px;background:#fff;color:#5c5c58;text-decoration:none;font-weight:700;font-size:13.5px;letter-spacing:.04em;padding:12px 16px;min-height:44px;white-space:nowrap;transition:background .12s ease,color .12s ease}
+.link-sub a span{font-size:11px}
+.link-sub a:hover{background:#f5e663;color:#141414}
+.gp-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#141414;border:1px solid #141414}
+.gp-tabs button{background:#fff;border:none;box-shadow:inset 0 6px 0 #3f9e4d;padding:24px;text-align:left;display:flex;flex-direction:column;gap:4px;color:#141414;min-height:0}
+.gp-tabs button:nth-child(2){box-shadow:inset 0 6px 0 #f5e663}
+.gp-tabs button:nth-child(3){box-shadow:inset 0 6px 0 #6fd3d8}
+.gp-tabs button:hover{background:#f5e663}
+.gp-tabs button[aria-pressed="true"]{background:#141414;color:#f2f1ed}
+.gp-tabs .no{font-size:11px;font-weight:700;letter-spacing:.24em}
+.gp-tabs .ja{font-size:clamp(26px,3.4vw,38px);font-weight:700;line-height:1.2}
+.gp-tabs .en{font-family:"Archivo",sans-serif;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase}
+.gp-sub{display:flex;flex-wrap:wrap;align-items:center;margin-top:24px}
+.gp-sub[hidden]{display:none}
+.gp-sub .sub-label{font-size:11.5px;font-weight:700;letter-spacing:.24em;margin-right:16px}
+.gp-sub button{border:1px solid #141414;margin-left:-1px;background:#fff;color:#141414;padding:10px 20px;font-weight:700;font-size:13px;letter-spacing:.06em;margin:-1px 0 0 -1px}
+.gp-sub button:hover{background:#f5e663}
+.gp-sub button[aria-pressed="true"]{background:#141414;color:#f2f1ed}
+.gp-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:215px;grid-auto-flow:dense;gap:16px}
+.gp-item.wide{grid-column:span 2}
+.gp-item.tall{grid-row:span 2}
+.gp-item .cap{flex:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid #141414;font-size:13px;font-weight:700;line-height:1.5;padding:12px}
+/* キャプションは1行だけ。長いタイトルは省略表示にして、画像を覆わない（全文は詳細で見られる） */
+.gp-item .cap>span,.g-grid .cap>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gp-item .cap small{flex:none;font-size:11px;font-weight:700;letter-spacing:.14em;color:inherit;opacity:.78}
+.gp-item:hover .cap{background:#f5e663}
+.gp-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:40px}
+/* Gallery ポップアウト */
+.g-modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px}
+.g-modal[hidden]{display:none}
+.g-modal .backdrop{position:absolute;inset:0;background:rgba(20,20,20,.6)}
+.g-modal .dialog{position:relative;background:#f2f1ed;border:1px solid #141414;width:min(920px,100%);max-height:calc(100dvh - 40px);overflow:auto;padding:32px}
+.g-modal .meta-line{font-size:12px;color:#5c5c58;font-weight:700;letter-spacing:.16em;margin:0}
+.g-modal h3{margin:8px 0 12px;font-size:26px;color:#141414;line-height:1.5}
+.g-modal .desc{margin:0 0 24px;font-size:15px;color:#444}
+/* クレジットは本文から改行して別の行に、小さめの文字で置く。
+   名前だけ文字リンク（「イラスト：」の表記はリンクの外） */
+.g-modal .desc .credit-line{display:block;margin-top:8px;font-size:12.5px;line-height:1.6;color:#5c5c58}
+.g-modal .desc .credit-line:first-child{margin-top:0}
+.g-modal .desc .credit-link{color:#141414;font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.g-modal .desc .credit-link:hover{background:#f5e663}
+.g-modal .close{position:absolute;top:10px;right:10px;width:44px;height:44px;border:1px solid #141414;background:#fff;font-size:20px;font-weight:700;color:#141414;line-height:1;z-index:1}
+.g-modal .close:hover{background:#fff}
+/* 他のポップアウトと同じボタン。作品ごとに外部リンク（YouTube↗／X↗／skeb↗など） */
+.g-modal .link-row{display:flex;flex-wrap:wrap;gap:12px;border-top:1px solid #141414;padding-top:24px}
+.g-modal .link-row[hidden]{display:none}
+.g-modal .g-link{text-transform:none;letter-spacing:.06em;font-size:14px}
+/* ナナメvの活動：折りたたむと埋もれるため、活動紹介とリンクは常に見せる。
+   長いガイドライン・設定資料だけを、その下で開閉できる形にする */
+.profile-sec:has(.activity-text){margin-bottom:40px}
+.guide-fold>summary{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;cursor:pointer;list-style:none;border:1px solid #141414;background:#fff;padding:16px 20px}
+.guide-fold>summary::-webkit-details-marker{display:none}
+.guide-fold>summary:hover{background:#f5e663}
+.guide-fold>summary::after{content:"開く ＋";margin-left:auto;flex:none;font-size:12px;font-weight:700;letter-spacing:.1em;color:#5c5c58}
+.guide-fold[open]>summary::after{content:"閉じる −"}
+.guide-fold-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px}
+.guide-fold-en{font-family:"Archivo",sans-serif;font-weight:500;text-transform:uppercase;font-size:clamp(22px,3vw,30px);line-height:1.05}
+.guide-fold-ja{font-weight:700;font-size:14.5px;letter-spacing:.06em}
+.guide-fold-body{margin-top:16px}
+.guide-fold-body>p{color:#444;margin:0 0 14px;font-size:13px;line-height:1.7}
+.guide .g-body p+p{margin-top:8px}
+.guide .g-body p.note{margin-top:16px}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.pill,.menu-btn span{transition:none}
+.reveal{opacity:1;transform:none;transition:none}
+.reveal::after{transform:scaleX(1);transition:none}
+}
+@media print{
+.reveal{opacity:1;transform:none}
+.reveal::after{transform:scaleX(1)}
+}
+@media(max-width:860px){
+:root{--gutter:20px;--section-y:56px;--card-x:20px}
+.snav-in{padding:0 0 0 var(--gutter);flex-wrap:wrap}
+.snav :is(a,.nav-link).logo{padding:16px 0}
+.menu-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:64px;min-height:56px;align-self:stretch;background:transparent;border:none;border-left:1px solid #141414;padding:0}
+.menu-btn span{display:block;width:24px;height:2px;background:#141414;transition:transform .16s ease,opacity .16s ease}
+.snav.open .menu-btn span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.snav.open .menu-btn span:nth-child(2){opacity:0}
+.snav.open .menu-btn span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+.menu-btn:active{background:#f5e663}
+.snav-links{display:none;width:calc(100% + var(--gutter));margin-left:calc(-1 * var(--gutter));flex-direction:column;border-top:1px solid #141414}
+.snav.open .snav-links{display:flex}
+.snav-links :is(a,.nav-link){padding:20px var(--gutter);font-size:20px;letter-spacing:.12em;border-left:none;border-bottom:1px solid #141414;min-height:64px;justify-content:space-between}
+.snav-links :is(a,.nav-link)::after{content:"→";font-size:18px}
+.snav-links :is(a,.nav-link):last-child{border-bottom:none}
+.snav .cta{padding:20px var(--gutter)}
+.hero{min-height:500px;height:calc(100svh - 57px)}
+.hero-in{padding:0 var(--gutter) 40px}
+.about-grid{grid-template-columns:1fr;gap:32px}
+.about-grid>div:first-child{padding-right:0}
+/* スマホではアイコンをプロフィールの一番上に置く */
+.about-art{order:-1;min-height:300px}
+.skill-grid{grid-template-columns:1fr;gap:16px}
+.combo-row{gap:12px;padding:20px var(--card-x);grid-template-columns:1fr}
+.combo-row p{grid-column:auto}
+.g-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px}
+.g-grid .work.lead{grid-column:span 2;grid-row:span 2}
+.g-grid .work.wide{grid-column:span 2}
+.gallery-page,.profile-page{padding:32px 0 var(--section-y)}
+.gp-tabs button{padding:16px 10px}
+.gp-tabs .ja{font-size:17px;white-space:nowrap}
+.gp-tabs .en{font-size:10px;letter-spacing:.04em;white-space:nowrap}
+.gp-sub{margin-top:20px}
+.gp-sub .sub-label{width:100%;margin:0 0 12px}
+.gp-sub button{padding:10px 16px;font-size:12.5px}
+.gp-grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:128px;gap:8px}
+.gp-item.wide{grid-column:span 2}
+.gp-item.tall{grid-row:span 2}
+/* スマホはカードが狭いので、タイトルと日付を上下に並べる */
+.gp-item .cap{font-size:11px;padding:8px;flex-direction:column;align-items:stretch;gap:1px}
+.gp-item .cap small{font-size:10px;letter-spacing:.08em}
+.gp-bottom{margin-top:32px}
+.g-modal,.news-modal{padding:12px}
+.g-modal .dialog,.news-modal .dialog{padding:20px;max-height:calc(100dvh - 24px);padding-top:60px}
+.g-modal .g-link{padding:12px 24px}
+.news-cols{grid-template-columns:1fr}
+.news-filters button{padding:10px 16px;font-size:12.5px}
+.news-list .thumb{width:64px;height:64px}
+.news-item>button{gap:12px;padding:14px 4px}
+.b-preview{position:static}
+.b-fields{grid-template-columns:minmax(0,1fr)}
+.type-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+.type-chips button{grid-column:span 1;min-height:80px;padding:26px 40px 12px 12px;font-size:13px}
+.type-chips button:nth-child(4){grid-column:span 1}
+.type-chips button:nth-child(5){grid-column:span 2}
+.contact-frame{padding:40px var(--card-x)}
+.contact-notes{margin-bottom:24px;padding:14px 16px 12px}
+.notes-list li{grid-template-columns:20px 1fr;font-size:12px}
+.contact-frame .big{padding:16px 32px}
+.sfoot nav :is(a,.nav-link){padding:16px 12px;font-size:11.5px}
+.sfoot .logo{width:100%}
+.sfoot .cta{flex:1 1 100%;justify-content:center;padding:18px var(--gutter)}
+.profile-intro{grid-template-columns:1fr;margin-bottom:48px}
+.profile-intro .txt{padding:24px var(--card-x)}
+.spec{grid-template-columns:1fr}
+.profile-sec{margin-bottom:48px}
+.works-legend{gap:6px 14px;font-size:12px;margin-bottom:22px}
+.wrow{grid-template-columns:28px minmax(0,1fr);gap:10px;padding:10px 2px;font-size:13px}
+.wrow .dots{flex-wrap:wrap;margin-top:4px}
+.link-grid{grid-template-columns:1fr;gap:16px}
+.works-year summary{padding:14px 2px}
+.link-card.main .name{font-size:30px}
+.link-card.wide .name{font-size:34px}
+.link-sub a{flex:1 1 40%}
+.guide .g-row{grid-template-columns:1fr}
+.guide .g-label{border-right:none;border-bottom:1px solid #141414;padding:12px var(--card-x) 8px}
+.guide .g-label .en{margin-bottom:4px}
+.guide .g-label h4{font-size:17px}
+.tags button{flex:1 1 100%}
+.ref-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+.about .pill{margin-top:8px}
+.guide-fold>summary{padding:14px 16px}
+.spec{margin-top:24px}
+.g-grid .cap{min-height:46px}
+/* トップのボタンと受付状況の幅をそろえる */
+.hero .btns{flex-direction:column;align-items:stretch}
+.hero .btns .pill{justify-content:center;text-align:center}
+.status{justify-content:center}
+}
+@media (hover:none){
+/* タッチ端末ではタップ後にホバー色が残らないようにする */
+.pill:hover{background:transparent;color:#141414}
+.pill.yellow:hover{background:#f5e663;color:#141414}
+.pill.cream:hover{background:#fff;color:#141414}
+.pill.more:hover{background:#fff;color:#141414}
+.snav :is(a,.nav-link):hover{background:transparent}
+.snav .cta:hover{background:#141414;color:#f2f1ed}
+.g-grid .work:hover .cap{background:#141414;color:#f2f1ed}
+.g-grid .work:hover .cap small{color:#f5e663}
+.guide .g-body a:hover{background:transparent}
+.guide-fold>summary:hover{background:#fff}
+.news-item>button:hover{background:none}
+.news-filters button:hover{background:#fff}
+.news-filters button[aria-pressed="true"]:hover{background:#141414;color:#f2f1ed}
+.news-modal .close:hover,.g-modal .close:hover{background:#fff}
+.sfoot nav :is(a,.nav-link):hover{background:transparent}
+.sfoot .cta:hover{background:#141414;color:#f2f1ed}
+.sfoot .sns a:hover{color:inherit}
+.link-card:hover{background:#f2f1ed}
+.tags button:hover{background:#fff}
+.tags button.copied:hover{background:#141414}
+.ref-grid button:hover .cap{background:transparent}
+.link-sub a:hover{background:#fff;color:#5c5c58}
+.gp-tabs button:hover{background:#fff}
+.gp-tabs button[aria-pressed="true"]:hover{background:#141414;color:#f2f1ed}
+.gp-sub button:hover{background:#fff}
+.gp-sub button[aria-pressed="true"]:hover{background:#141414;color:#f2f1ed}
+.gp-item:hover .cap{background:transparent}
+.chips button:hover{background:#fff}
+.chips button[aria-pressed="true"]:hover{background:#141414;color:#f2f1ed}
+}
+.gallery-page .sec-head{margin-bottom:20px}
+.about .role,.profile-intro .role{margin-top:14px;padding-bottom:14px}
+/* 最初のグループは見出しの下線と区切り線が二重になるので、区切り線を消す */
+.link-cat:first-of-type{margin-top:0;padding-top:0;border-top:none}
+/* カテゴリーの絵はどちらも顔が上寄りなので、上側を見せる */
+.skill-item .icon img.art{object-position:50% 10%}
+.skill-item .icon video.art{object-position:50% 15%}
+.hero .btns .pill{display:inline-flex;align-items:center}
+/* ギャラリー色分け：キャプション帯の色で分ける（イラスト=緑／デフォルメ=黄色／Live2D=水色／マンガ・その他=白。グレーは見辛いため使わない） */
+.gp-legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px;font-weight:700;letter-spacing:.06em;margin:20px 0 28px}
+.gp-legend span{display:inline-flex;align-items:center;gap:8px}
+.gp-legend i{width:18px;height:12px;border:1px solid #141414;display:inline-block}
+.gp-legend .k-illust i{background:#3f9e4d}
+.gp-legend .k-deform i{background:#f5e663}
+.gp-legend .k-live2d i{background:#6fd3d8}
+.gp-legend .k-other i{background:#fff}
+.gp-item.k-illust .cap{background:#3f9e4d;color:#fff}
+.gp-item.k-deform .cap{background:#f5e663;color:#141414}
+.gp-item.k-live2d .cap{background:#6fd3d8;color:#141414}
+.gp-item.k-other .cap{background:#fff;color:#141414}
+.gp-item:hover .cap>span:first-child{text-decoration:underline;text-underline-offset:3px}
+/* ギャラリー時系列：年ごとの見出し（新しい順） */
+.gp-year{display:flex;align-items:baseline;gap:14px;margin:36px 0 14px;padding-bottom:8px;border-bottom:2px solid #141414}
+.gp-year:first-child{margin-top:0}
+.gp-year b{font-family:"Archivo",sans-serif;font-size:30px;font-weight:700;letter-spacing:.04em;line-height:1}
+.gp-year span{font-size:12px;font-weight:700;letter-spacing:.14em;color:#5c5c58}
+.gp-sub button:first-of-type{margin-left:0}
+/* ポップアウト：閉じるボタンが画像・文字に重ならないよう上に帯を空ける */
+.g-modal .dialog,.news-modal .dialog{padding-top:64px}
+.g-modal .close,.news-modal .close{top:12px;right:12px}
+.g-modal .dialog img.big+.big{margin-top:0}
+@media(max-width:860px){
+.g-grid .cap{padding:10px 12px;font-size:12px}
+.guide .g-body{padding:14px var(--card-x) 16px}
+}
+@media(max-width:560px){
+/* ジャンルボタン：スマホは1列の行形式（2列だと文字が詰まるため）。両端と文字の開始位置をそろえる */
+.type-chips{grid-template-columns:minmax(0,1fr);gap:8px}
+.type-chips button,.type-chips button:nth-child(4),.type-chips button:nth-child(5){grid-column:span 1;min-height:0;padding:28px 42px 12px 14px;font-size:13.5px}
+.type-chips br{display:none}
+}
+/* ===== 簡素な画像ポップアップ・相談フォームの設問枠 ===== */
+.snav :is(a,.nav-link).logo,.sfoot .logo{text-transform:none;text-decoration:none}
+.snav :is(a,.nav-link).logo{border-left:none}
+.snav :is(a,.nav-link).logo:hover,.sfoot .logo:hover{background:transparent;text-decoration:underline;text-underline-offset:4px}
+.about-art img.art,.profile-icon img.art{object-position:50% 38%}
+.profile-icon{min-height:320px}
+.combo-head h3{margin-bottom:10px}
+.combo-body p{margin:0}
+.activity-text{margin-bottom:36px;max-width:none;width:100%}
+.activity-text p{margin:0 0 12px;font-size:14.5px;color:#444;line-height:1.85}
+.activity-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.activity-links .pill{text-transform:none;letter-spacing:.06em}
+/* Newsletter：右端を他のセクションとそろえる */
+.news-filters,.news-list{max-width:none;width:100%}
+/* 簡素な画像ポップアップ（ホームギャラリー・参考資料）：ウィンドウも四角い枠もなしで画像だけ出す。
+   前後は画像の下に「<」「>」だけを置き、画像の外側（暗くなった背景）を押すと閉じる */
+.g-modal:has(.dialog.simple) .backdrop{background:rgba(20,20,20,.85)}
+.g-modal .dialog.simple{display:flex;flex-direction:column;align-items:center;width:auto;max-width:min(1100px,100%);max-height:none;padding:0;background:transparent;border:none;overflow:visible}
+.g-modal .dialog.simple img.big{width:auto;height:auto;max-width:min(1100px,calc(100vw - 40px));max-height:calc(100dvh - 116px);margin:0;background:transparent;border:none}
+.g-modal .dialog.simple .close{border:none;background:transparent;color:#fff;font-size:28px;font-weight:400;text-shadow:0 1px 10px rgba(20,20,20,.65),0 0 3px rgba(20,20,20,.8)}
+.g-modal .dialog.simple .close:hover{background:transparent;color:#f5e663}
+.g-nav-row{display:flex;align-items:center;justify-content:center;gap:56px;margin-top:4px}
+.g-nav-row[hidden]{display:none}
+.g-nav{position:static;transform:none;width:56px;height:52px;padding:0;border:none;background:transparent;color:#fff;font-size:34px;font-weight:400;line-height:1;text-shadow:0 1px 10px rgba(20,20,20,.45)}
+.g-nav:hover{background:transparent;color:#f5e663}
+.g-nav:focus-visible,.g-modal .dialog.simple .close:focus-visible{outline-color:#f5e663}
+.g-nav[hidden]{display:none}
+/* ギャラリー：マンガの色 */
+.gp-legend .k-manga i{background:#fff}
+.gp-item.k-manga .cap{background:#fff;color:#141414}
+.b-text{font:inherit;font-size:16px;font-weight:500;border:1px solid #141414;border-radius:0;padding:14px 16px;background:#fff;min-height:52px;width:100%;color:#141414}
+.b-checks{border:1px solid #141414;background:#fff}
+.b-check+.b-check{border-top:1px solid #141414}
+.b-check-head{display:flex;align-items:center;cursor:pointer;font-weight:700;line-height:1.5;padding:12px;gap:10px;font-size:14px;min-height:46px}
+.b-check-head input,.b-check-item input{flex:none;accent-color:#141414;margin:0;cursor:pointer;width:18px;height:18px}
+.b-check.open>.b-check-head{background:#f5e663}
+.b-check-body[hidden]{display:none}
+.b-check-items{display:flex;flex-wrap:wrap;gap:6px 18px}
+.b-check-item{display:inline-flex;align-items:center;cursor:pointer;font-weight:500;line-height:1.5;gap:7px;font-size:13.5px;padding:4px 0}
+.b-radio-items{display:flex;flex-wrap:wrap;gap:8px}
+.b-radio-items label{display:inline-flex;align-items:center;border:1px solid #141414;background:#fff;cursor:pointer;font-weight:700;line-height:1.5;gap:7px;padding:7px 12px;font-size:12.5px}
+.b-radio-items input{accent-color:#141414;margin:0;cursor:pointer;width:16px;height:16px}
+.b-radio-items label:has(input:checked){background:#141414;color:#f2f1ed}
+/* 相談文ビルダー：01の企業・個人／各設問のグルーピング（枠で囲んで常時表示） */
+.b-client{display:flex;flex-wrap:wrap;margin:0 0 20px;gap:8px;margin-bottom:14px}
+.b-client label{display:inline-flex;align-items:center;border:1px solid #141414;background:#fff;cursor:pointer;font-weight:700;line-height:1.5;padding:9px 16px;font-size:14px;min-height:44px;gap:7px}
+.b-client input{accent-color:#141414;margin:0;cursor:pointer;width:18px;height:18px}
+.b-client label:has(input:checked){background:#141414;color:#f2f1ed}
+.b-group-box{border:1px solid #141414;background:#fff}
+.b-group-head{display:flex;align-items:baseline;border-bottom:1px solid #141414;background:#f2f1ed;padding:9px 12px;gap:10px}
+.b-group-title{margin:0;font-weight:700;line-height:1.5;flex:none;font-size:14px}
+.b-group-sum{flex:1;min-width:0;font-weight:500;color:#5c5c58;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;font-size:12px}
+.b-group-sum.done{color:#141414;font-weight:700}
+.b-group-count{flex:none;border:1px solid #141414;background:#f5e663;font-weight:700;line-height:1.6;padding:1px 8px;font-size:11.5px}
+.b-group-count[hidden]{display:none}
+.b-other[hidden]{display:none}
+.b-multi-items{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2px 20px}
+.b-multi-items>*{min-width:0}
+.b-warn{border:1px solid #141414;background:#f5e663;font-weight:700;margin-top:12px;padding:10px 12px;font-size:13px;line-height:1.65}
+.b-warn[hidden]{display:none}
+@media(max-width:860px){
+.b-multi-items{grid-template-columns:minmax(0,1fr)}
+.b-group-head{flex-wrap:wrap}
+.b-group-title{flex:1}
+.b-group-sum{order:3;flex-basis:100%;text-align:left}
+.g-nav{width:52px;height:52px}
+.profile-icon{min-height:260px}
+}
+/* 相談フォーム：入力欄の文字はスマホで拡大しないよう16pxのまま */
+#form-panel{margin-top:24px}
+.b-step{margin-bottom:24px}
+.chips+.b-sublabel{margin-top:20px}
+.b-fields input,.b-fields textarea,.b-text{padding:10px 12px;min-height:44px}
+.b-deadline-label{margin-top:20px}
+.b-deadline-date{margin-top:12px}
+.b-budget{margin-top:20px}
+.b-consult{margin-top:20px}
+/* 03の設問枠同士は間隔をなくし、境界線を共有してつながったグループとして見せる */
+.b-group+.b-group{margin-top:-1px}
+.b-group-body{padding:14px 12px}
+.b-check-body{padding:2px 12px 14px 40px}
+.b-check-sub{margin-top:12px}
+.b-check-sub .b-sublabel{margin-bottom:6px}
+.b-other{margin-top:10px}
+.b-other .b-sublabel{margin-bottom:6px}
+.b-preview .mail-addr .addr{font-size:17px}
+@media(max-width:860px){
+#form-panel{margin-top:20px}
+.builder{grid-template-columns:minmax(0,1fr);gap:24px}
+.b-step{margin-bottom:24px}
+.b-step+.b-step{padding-top:20px}
+.b-check-body{padding-left:40px}
+.type-chips button::after{right:9px;width:20px;height:20px}
+.chips button{padding:9px 14px;font-size:13px}
+/* 作りたいものは左上の●の分だけ文字を下へ（上の.chips共通指定に上書きされないよう後ろに置く） */
+.type-chips button{padding:26px 40px 12px 12px}
+.type-chips .type-dots{left:12px;top:11px}
+.b-preview .head{padding:10px 14px}
+.b-preview textarea{padding:14px;min-height:380px}
+.b-preview .foot{padding:14px}
+}
+@media(max-width:560px){
+.type-chips button::after{right:10px}
+.type-chips button{padding:28px 42px 12px 14px}
+.type-chips .type-dots{left:14px;top:12px}
+}
+/* ===== アニメーション演出（控えめに） =====
+   3 画像がスクロールで下から浮かびながら順番に出る（ギャラリー以外も）
+   4 ページ切り替え時に色面が斜めにすっと通る
+   5 ボタンに触れると色が左から満ちる
+   動きを減らす設定ではすべて止める */
+/* 3：初期状態はJSが付けるので、JSなし・動きを減らす設定では最初から見えている。
+   枠の中の画像（プロフィール・できること）は、枠からはみ出さないよう切り取る */
+.float-in{opacity:0;transform:translateY(18px)}
+.float-in.inview{opacity:1;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.22,.61,.36,1)}
+.about-art,.profile-icon,.skill-item .icon{overflow:hidden}
+/* 4：緑の色面が斜め（-12度）に左から入り、画面の半分を過ぎてから黄色の色面が追従してくる。
+   どちらも途中で止まらず、左の画面外から右の画面外まで一気に流れて抜けていく
+   （入る動きと抜ける動きを分けると、覆い終わったところで一瞬止まって見えるため）。
+   緑がちょうど画面を覆うのは動きの真ん中（.72秒の半分）で、その瞬間にページを切り替える。
+   そのとき左が黄色・右が緑の斜め二色になっている。黄色は少し速く、後ろに付いたまま抜けていく。
+   斜めにした分、上下の角が欠けないよう左右に画面の高さ分だけ広げておく */
+.page-wipe{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden}
+.page-wipe .wipe-green,.page-wipe .wipe-yellow{position:absolute;top:0;bottom:0;left:-16vh;right:-16vh;transform:translateX(calc(-100vw - 28vh)) skewX(-12deg);will-change:transform}
+.page-wipe .wipe-green{background:#3f9e4d}
+.page-wipe .wipe-yellow{background:#f5e663}
+@keyframes wipe-flow{from{transform:translateX(calc(-100vw - 28vh)) skewX(-12deg)}to{transform:translateX(calc(100vw + 28vh)) skewX(-12deg)}}
+.page-wipe.run .wipe-green{animation:wipe-flow .72s cubic-bezier(.3,.2,.7,.8) both}
+.page-wipe.run .wipe-yellow{animation:wipe-flow .60s cubic-bezier(.3,.2,.7,.8) .09s both}
+/* 5：主なボタン（pill）とナビ・フッターのリンク。選択状態のあるチップ類は除く */
+.pill{position:relative;z-index:0;overflow:hidden;transition:color .14s ease .05s}
+.pill::before{content:"";position:absolute;inset:0;z-index:-1;background:#141414;transform:scaleX(0);transform-origin:left center;transition:transform .22s cubic-bezier(.22,.61,.36,1)}
+.pill:hover{background:transparent}
+.pill.yellow:hover{background:#f5e663}
+.pill.cream:hover,.pill.more:hover{background:#fff}
+.pill:hover::before{transform:scaleX(1)}
+.snav :is(a,.nav-link):not(.logo),.sfoot nav :is(a,.nav-link),.sfoot .cta{position:relative;z-index:0;overflow:hidden;transition:color .14s ease .05s}
+.snav :is(a,.nav-link):not(.logo)::before,.sfoot nav :is(a,.nav-link)::before,.sfoot .cta::before{content:"";position:absolute;inset:0;z-index:-1;background:#f5e663;transform:scaleX(0);transform-origin:left center;transition:transform .22s cubic-bezier(.22,.61,.36,1)}
+.snav :is(a,.nav-link):not(.logo):hover,.sfoot nav :is(a,.nav-link):hover{background:transparent}
+.snav :is(a,.nav-link).cta:hover,.sfoot .cta:hover{background:#141414}
+.snav :is(a,.nav-link):not(.logo):hover::before,.sfoot nav :is(a,.nav-link):hover::before,.sfoot .cta:hover::before{transform:scaleX(1)}
+@media (hover:none){
+/* タッチ端末ではタップ後に色が満ちたまま残らないようにする */
+.pill:hover::before,.snav :is(a,.nav-link):not(.logo):hover::before,.sfoot nav :is(a,.nav-link):hover::before,.sfoot .cta:hover::before{transform:scaleX(0)}
+.pill:hover,.pill.yellow:hover,.pill.cream:hover,.pill.more:hover{color:#141414}
+.snav :is(a,.nav-link).cta:hover,.sfoot .cta:hover{color:#f2f1ed}
+}
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.float-in{opacity:1;transform:none;transition:none}
+.page-wipe{display:none}
+.pill,.snav :is(a,.nav-link):not(.logo),.sfoot nav :is(a,.nav-link),.sfoot .cta{transition:none}
+.pill::before,.snav :is(a,.nav-link):not(.logo)::before,.sfoot nav :is(a,.nav-link)::before,.sfoot .cta::before{transition:none}
+}
+@media print{
+.float-in{opacity:1;transform:none}
+.page-wipe{display:none}
+}

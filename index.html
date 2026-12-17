@@ -1,705 +1,637 @@
-<!-- MVP.css quickstart template: https://github.com/andybrewer/mvp/ -->
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
-<!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-122684693-1"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
-
-      gtag('config', 'UA-122684693-1');
-    </script>
-
-    <link rel="icon" href="/favicon.ico">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="stylesheet" href="./mvp.css">
-
-    <meta charset="utf-8">
-    <meta name="description" content="My description">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<!-- 基本情報 -->
-    <title>7name.site</title>
-    <meta name="description" content="イラストレーター/Live2Dデザイナー「ナナメ」のwebサイト">
-    <meta name="author" content="ナナメ">
-    <meta property="og:url" content="https://7name.site/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="7name.site" />
-    <meta property="og:description" content="イラストレーター/Live2Dデザイナー「ナナメ」のwebサイト" />
-    <meta property="og:site_name" content="ナナメ" />
-    <meta property="og:image" content="https://7name.site/img/icon.jpg" />
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@7name_">
-    <meta name="twitter:image" content="https://7name.site/img/og.jpg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Google Analytics（現行サイトから引き継ぎ。UA- は旧形式のため、計測を続ける場合はGA4の測定ID（G-…）への差し替えが必要） -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-122684693-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'UA-122684693-1');
+</script>
+<!-- YouTube埋め込みは、埋め込んでいるページのアドレスがYouTubeに届かないと「エラー153」で再生できないため、アドレス（オリジンのみ）を送る設定を明示する -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f2f1ed">
+<title>7name.site</title>
+<meta name="description" content="イラストレーター/Live2Dデザイナー「ナナメ」のwebサイト">
+<meta name="author" content="ナナメ">
+<link rel="canonical" href="https://7name.site/">
+<!-- リンクを貼ったときのカード（OGP / Twitter） -->
+<meta property="og:url" content="https://7name.site/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="7name.site">
+<meta property="og:description" content="イラストレーター/Live2Dデザイナー「ナナメ」のwebサイト">
+<meta property="og:site_name" content="ナナメ">
+<meta property="og:image" content="https://7name.site/assets/top.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="ナナメのイラスト">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@7name_">
+<meta name="twitter:title" content="7name.site">
+<meta name="twitter:description" content="イラストレーター/Live2Dデザイナー「ナナメ」のwebサイト">
+<meta name="twitter:image" content="https://7name.site/assets/top.jpg">
+<meta name="twitter:image:alt" content="ナナメのイラスト">
+<link rel="icon" href="assets/favicon.ico" sizes="64x64 48x48 32x32 16x16">
+<link rel="icon" href="assets/icon.webp" type="image/webp" sizes="480x480">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
+<link rel="preload" as="image" imagesrcset="assets/top-s.webp 1200w, assets/top.jpg 1920w" imagesizes="100vw" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-    <header>
-        <nav>
-            <a href="/"><img alt="Logo" src="img/logo_7name.png" height="70"></a>
-            <ul>
-                <li><a href="#works">🎨Works</a></li>
-                <li><a href="#profile">🪴Profile</a></li>
-                <li><a href="#link">🔗Link</a></li>
-                <li><a href="#contact">💬Contact</a></li>
-            </ul>
-        </nav>
-        <figure>
-            <img alt="top image" src="img/top.jpg">
-            <h1>Illustrator / 7name.site</h1>
-            <small>最終更新：2026年12月07日(イベント情報追加)</small>
-        </figure>
-    </header>
+<div class="page-wipe" id="page-wipe" aria-hidden="true"><span class="wipe-green"></span><span class="wipe-yellow"></span></div>
+<nav class="snav" id="snav">
+<div class="snav-in">
+<button type="button" class="logo nav-link" data-nav="#top" data-home aria-label="7name トップへ戻る">7name</button>
+<button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="snav-links" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+<div class="snav-links" id="snav-links">
+<button type="button" class="nav-link" data-nav="#about" data-open-page="profile">Profile</button><button type="button" class="nav-link" data-nav="#gallery" data-open-page="gallery">Gallery</button><button type="button" class="nav-link" data-nav="#skill">Category</button><button type="button" class="nav-link" data-nav="#news">News</button>
+<button type="button" class="cta nav-link" data-nav="#contact">Contact</button>
+</div>
+</div>
+</nav>
 
-    <section id="works">
-        <aside>
-            <button type="button" class="work-open" popovertarget="event" aria-label="大きく見る"><img loading="lazy" src="img/event.jpg"></button>
-            <small>12月13日(日)COMITIA158</small>
-            <dialog popover id="event">
-                <p><img loading="lazy" src="img/event.jpg"></p>
-                <h4>2026年12月13日(日)  東京ビッグサイト  11:00～16:00<br>
-                まうはまうまう ｜東３ホール  ね 12b</h4>
-                <p><small><a href="https://www.fanbox.cc/@naname/posts/13011956" target="_blank">詳細(FANBOX)&nearr;</a> / <a href="https://7name.booth.pm/" target="_blank">通販(BOOTH)&nearr;</a></small></p>
-            </dialog>
-        </aside>
-    </section>
+<header class="hero" id="top">
+<img class="hero-img" src="assets/top.jpg" srcset="assets/top-s.webp 1200w, assets/top.jpg 1920w" sizes="100vw" alt="ナナメのメインビジュアル：作業机でコーヒーを飲むナナメv" fetchpriority="high">
+<div class="hero-in">
+<p class="name">ナナメ <span>(naname)</span></p>
+<div class="btns">
+<button type="button" class="pill yellow" data-nav="#contact">ご依頼はこちら！</button>
+<!-- 受付状況：こことContactのlead文の2か所を合わせて変更する -->
+<span class="status">2027年2月以降着手分 受付中</span>
+</div>
+</div>
+</header>
 
-    <main>
+<section class="about" id="about">
+<div class="wrap about-grid">
+<div>
+<h2>ナナメ<small>(naname)</small></h2>
+<p class="role">イラストレーター＆Live2Dデザイナー</p>
+<p>あたたかみのある日常に寄り添うイラストが得意です。</p>
+<p>一枚絵、グッズ、MV・カバー楽曲用イラスト、装画など、イラスト制作のご依頼を企業様・個人様問わず募集しています。<br>
+特に、ライトノベルの挿絵や書籍の装画、VTuberさん関連のイラスト制作のお仕事がしたいです！</p>
+<button type="button" class="pill more" id="profile-more" aria-expanded="false" aria-controls="profile-page">More!　実績・リンク　→</button>
+</div>
+<div class="about-art"><img class="art" src="assets/icon.webp" alt="ナナメのアイコン" loading="lazy" decoding="async"></div>
+</div>
+</section>
 
-    <!-- ===== Works ===== -->
-    <section id="works">
-        <header>
-            <h1>🎨Works</h1>
-            <p><small>※画像や動画の無断転載は禁止です。Reproducing all or any part of the contents is prohibited.</small></p>
-        </header>
+<section class="gallery" id="gallery">
+<div class="wrap">
+<h2 class="script sec-head">Gallery</h2>
+<div class="g-grid" id="g-grid">
+<button type="button" class="work lead" data-full="assets/work/work-cover-2.jpg" aria-haspopup="dialog"><img src="assets/work/work-cover-2-m.webp" alt="朱名『春を告げる』coverイラスト / 無原唱レコード・株式会社RIOT MUSIC" decoding="async"><span class="cap"><span>朱名『春を告げる』coverイラスト / 無原唱レコード・株式会社RIOT MUSIC</span><small>2026.4.30</small></span></button>
+<button type="button" class="work wide" data-full="assets/work/work-6.jpg" aria-haspopup="dialog"><img src="assets/work/work-6-m.webp" alt="ぶろすとむ グッズイラスト" decoding="async"><span class="cap"><span>ぶろすとむ グッズイラスト</span><small>2025.2.19</small></span></button>
+<button type="button" class="work" data-full="assets/work/work-book-6.jpg" aria-haspopup="dialog"><img src="assets/work/work-book-6-m.webp" alt="『燃え尽き吸血鬼の音楽』（小説版） / ガガガ文庫" decoding="async"><span class="cap"><span>『燃え尽き吸血鬼の音楽』（小説版） / ガガガ文庫</span><small>2026.6.18</small></span></button>
+<button type="button" class="work" data-full="assets/work/work-fa-8.jpg" aria-haspopup="dialog"><img src="assets/work/work-fa-8-m.webp" alt="鈴鳴つづり" decoding="async"><span class="cap"><span>鈴鳴つづり</span><small>2026.11.20</small></span></button>
+<button type="button" class="work" data-full="assets/work/work-self-10.jpg" aria-haspopup="dialog"><img src="assets/work/work-self-10-m.webp" alt="毎日🪴" decoding="async"><span class="cap"><span>毎日🪴</span><small>2026.12.13</small></span></button>
+<button type="button" class="work" data-full="assets/gallery/p178.jpg" aria-haspopup="dialog"><img src="assets/gallery/p178-m.webp" alt="おいわい🎈" style="object-position:50% 18%" decoding="async"><span class="cap"><span>おいわい🎈</span><small>2026.12.15</small></span></button>
+<button type="button" class="work wide" data-full="assets/gallery/w126.webp" aria-haspopup="dialog"><img src="assets/gallery/w126.webp" alt="skebで制作したイラスト" decoding="async"><span class="cap"><span>skeb</span><small>2026.9.20</small></span></button>
+</div>
+<div class="more-row"><button type="button" class="pill more" id="gallery-more" aria-expanded="false" aria-controls="gallery-page">More!　ギャラリーをすべて見る　→</button></div>
+</div>
+</section>
 
-        <header class="genre">
-            <h3>👤 VTuber関連（キャラクターデザイン・一枚絵）</h3>
-            <small>キャラクターデザインや立ち絵、周年や誕生日などの記念イラスト、配信やSNSで使う一枚、グッズ用イラストなど幅広く制作いたします。</small>
-        </header>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-6" aria-label="大きく見る"><img loading="lazy" src="work/work-6.jpg"></button>
-            <small>2025年 グッズ用イラスト</small>
-            <dialog popover id="work-6">
-                <p><img loading="lazy" src="work/work-6.jpg"></p>
-                <h4>ぶろすとむ 誕生日記念 グッズ用イラスト</h4>
-                <p><small><a href="https://www.youtube.com/live/nQxfGBcdrIY?si=MXJGouJaerehmcjp" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-5" aria-label="大きく見る"><img loading="lazy" src="work/work-5.jpg"></button>
-            <small>2024年 衣装デザイン&原画&立ち絵&Live2D</small>
-            <dialog popover id="work-5">
-                <p tabindex="-1" autofocus class="dlg-top"><img loading="lazy" src="work/work-5.jpg"></p>
-                <p><img loading="lazy" src="work/work-5_2.jpg"></p>
-                <h4>由持もに 新衣装 衣装デザイン&原画&立ち絵&Live2D</h4>
-                <p><small><a href="https://www.youtube.com/live/FJjLI3yLzq4?si=YhOGEbFLa6xhaKEk" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-4" aria-label="大きく見る"><img loading="lazy" src="work/work-4.jpg"></button>
-            <small>2023年 衣装デザイン&原画&立ち絵&Live2D</small>
-            <dialog popover id="work-4">
-                <p tabindex="-1" autofocus class="dlg-top"><img loading="lazy" src="work/work-4.jpg"></p>
-                <p><img loading="lazy" src="work/work-4_2.jpg"></p>
-                <h4>金平あめ 4周年記念 衣装デザイン&原画&立ち絵&Live2D</h4>
-                <p><small><a href="https://www.youtube.com/live/lH8ERVJyK6E?si=YB_lju4Iu5b4XDFs" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-3" aria-label="大きく見る"><img loading="lazy" src="work/work-3.jpg"></button>
-            <small>2023年 配信用イラスト</small>
-            <dialog popover id="work-3">
-                <p><img loading="lazy" src="work/work-3.jpg"></p>
-                <h4>四ツ辻まよい ASMR配信 配信用イラスト</h4>
-                <p><small><a href="https://www.youtube.com/live/s1OkudBnCXQ?si=0YJsj8gDFy8rC7IU" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-2" aria-label="大きく見る"><img loading="lazy" src="work/work-2.jpg"></button>
-            <small>2021年 デザイン&原画&Live2D</small>
-            <dialog popover id="work-2">
-                <p><img loading="lazy" src="work/work-2.jpg"></p>
-                <h4>アメリカザリガニ ひらい デザイン&原画&Live2D</h4>
-                <p><small><a href="https://x.com/amezari_hirai" target="_blank">X&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-1" aria-label="大きく見る"><img loading="lazy" src="work/work-1.jpg"></button>
-            <small>2021年 デザイン&原画&Live2D</small>
-            <dialog popover id="work-1">
-                <p><img loading="lazy" src="work/work-1.jpg"></p>
-                <h4>樫野創音 デザイン&原画&Live2D</h4>
-                <p><small><a href="https://x.com/kashino_tsukune" target="_blank">X&nearr;</a> / <a href="https://www.youtube.com/@kashino_tsukune" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
+<section class="gallery-page" id="gallery-page" aria-label="ギャラリー">
+<div class="wrap">
+<div class="back-row"><button type="button" class="pill cream" data-gallery-back>← トップへ戻る</button></div>
+<h2 class="script sec-head">Gallery</h2>
+<div class="gp-tabs" role="group" aria-label="ギャラリーの大分類">
+<button type="button" data-gp-tab="work" aria-pressed="true"><span class="no">01</span><span class="ja">仕事</span><span class="en">Work</span></button>
+<button type="button" data-gp-tab="original" aria-pressed="false"><span class="no">02</span><span class="ja">オリジナル</span><span class="en">Original</span></button>
+<button type="button" data-gp-tab="fanart" aria-pressed="false"><span class="no">03</span><span class="ja">ファンアート</span><span class="en">Fan Art</span></button>
+</div>
 
-        <header class="genre">
-            <h3>🎵 MV・ジャケットイラスト</h3>
-            <small>カバー、オリジナル楽曲に使うイラストやCDジャケットのイラストを制作いたします。</small>
-        </header>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-cover-3" aria-label="大きく見る"><img loading="lazy" src="work/work-cover-3.jpg"></button>
-            <small>2026年 カバーイラスト</small>
-            <dialog popover id="work-cover-3">
-                <p><img loading="lazy" src="work/work-cover-3.jpg"></p>
-                <h4>RIOT MUSIC / 宮島ルシェル『真赤な誓い』 / カバーイラスト</h4>
-                <p><small><a href="https://youtu.be/cEIGx3OZinM?si=rvliRCx88TMVBZ18" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-cover-2" aria-label="大きく見る"><img loading="lazy" src="work/work-cover-2.jpg"></button>
-            <small>2026年 カバーイラスト</small>
-            <dialog popover id="work-cover-2">
-                <p><img loading="lazy" src="work/work-cover-2.jpg"></p>
-                <h4>RIOT MUSIC / 朱名『春を告げる』 / カバーイラスト</h4>
-                <p><small><a href="https://youtu.be/VJc4MXRH5zk?si=uH51rIVewxp8Xf57" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-cover-1" aria-label="大きく見る"><img loading="lazy" src="work/work-cover-1.jpg"></button>
-            <small>2025年 カバーイラスト</small>
-            <dialog popover id="work-cover-1">
-                <p><img loading="lazy" src="work/work-cover-1.jpg"></p>
-                <h4>RIOT MUSIC / 蜜乃木ジル『Arrietty's Song』 / カバーイラスト</h4>
-                <p><small><a href="https://youtu.be/0tOXHA7lAis?si=jNhc2L4L9uGlfm-6" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
+<div class="gp-sub" id="gp-sub" role="group" aria-label="絞り込み"></div>
+<div class="gp-legend" aria-label="キャプションの色分け"><span class="k-illust"><i></i>イラスト</span><span class="k-deform"><i></i>デフォルメ</span><span class="k-live2d"><i></i>Live2D</span><span class="k-manga"><i></i>マンガ</span><span class="k-other"><i></i>その他</span></div>
 
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-music-3" aria-label="大きく見る"><img loading="lazy" src="work/work-music-3.jpg"></button>
-            <small>2021年 カバーイラスト</small>
-            <dialog popover id="work-music-3">
-                <p><img loading="lazy" src="work/work-music-3.jpg"></p>
-                <h4>スラヲ 1st miniAlbum『ReAction』 / ジャケットイラスト</h4>
-                <p><small><a href="https://www.youtube.com/watch?v=1y5dwlOYd74" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-music-2" aria-label="大きく見る"><img loading="lazy" src="work/work-music-2.jpg"></button>
-            <small>2021年 カバーイラスト</small>
-            <dialog popover id="work-music-2">
-                <p><img loading="lazy" src="work/work-music-2.jpg"></p>
-                <h4>樫野創音『潮騒がきこえる』 / MV&ジャケットイラスト</h4>
-                <p><small><a href="https://youtu.be/DHmH7o3rvAw?si=BK-pS80xBvulzIB4" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-music-1" aria-label="大きく見る"><img loading="lazy" src="work/work-music-1.jpg"></button>
-            <small>2019年 カバーイラスト</small>
-            <dialog popover id="work-music-1">
-                <p><img loading="lazy" src="work/work-music-1.jpg"></p>
-                <h4>樫野創音 1stAlubum『夢から覚める前に』 / ジャケットイラスト</h4>
-                <p><small><a href="https://youtu.be/AjMb7a0BhWM?si=CAIwj4E_sm5ki3nU" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
+<div id="gp-grid"></div>
+<noscript><p>作品一覧の表示にはJavaScriptが必要です。</p></noscript>
 
-        <header class="genre">
-            <h3>📕 装画</h3>
-            <small>書籍や同人誌の表紙などの装画。世界観が伝わる一枚を目指します。</small>
-        </header>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-book-6" aria-label="大きく見る"><img loading="lazy" src="work/work-book-6.jpg"></button>
-            <small>2026年 挿絵</small>
-            <dialog popover id="work-book-6">
-                <p><img loading="lazy" src="work/work-book-6.jpg"></p>
-                <h4>ガガガ文庫『燃え尽き吸血鬼の音楽』 / 挿絵</h4>
-                <p><small><a href="https://www.shogakukan.co.jp/books/09453299" target="_blank">小学館公式サイト&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-book-5" aria-label="大きく見る"><img loading="lazy" src="work/work-book-5.jpg"></button>
-            <small>2025~2026年 表紙イラスト&漫画作画</small>
-            <dialog popover id="work-book-5">
-                <p><img loading="lazy" src="work/work-book-5.jpg"></p>
-                <h4>STUDIO SEED『キュージック！ 燃え尽き吸血鬼の音楽』3巻 / 表紙イラスト&漫画作画</h4>
-                <p><small><a href="https://e-comi.shogakukan.co.jp/books/09D148340008d0000000?rcmd=a1" target="_blank">小学館公式サイト&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-book-4" aria-label="大きく見る"><img loading="lazy" src="work/work-book-4.jpg"></button>
-            <small>2025~2026年 表紙イラスト&漫画作画</small>
-            <dialog popover id="work-book-4">
-                <p><img loading="lazy" src="work/work-book-4.jpg"></p>
-                <h4>STUDIO SEED『キュージック！ 燃え尽き吸血鬼の音楽』2巻 / 表紙イラスト&漫画作画</h4>
-                <p><small><a href="https://e-comi.shogakukan.co.jp/books/09D148340008d0000000?rcmd=a1" target="_blank">小学館公式サイト&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-book-3" aria-label="大きく見る"><img loading="lazy" src="work/work-book-3.jpg"></button>
-            <small>2025~2026年 表紙イラスト&漫画作画</small>
-            <dialog popover id="work-book-3">
-                <p><img loading="lazy" src="work/work-book-3.jpg"></p>
-                <h4>STUDIO SEED『キュージック！ 燃え尽き吸血鬼の音楽』1巻 / 表紙イラスト&漫画作画</h4>
-                <p><small><a href="https://e-comi.shogakukan.co.jp/books/09D148340008d0000000?rcmd=a1" target="_blank">小学館公式サイト&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-book-2" aria-label="大きく見る"><img loading="lazy" src="work/work-book-2.jpg"></button>
-            <small>2025年 装画</small>
-            <dialog popover id="work-book-2">
-                <p><img loading="lazy" src="work/work-book-2.jpg"></p>
-                <h4>リットーミュージック / 『歌ってみたボーカル編集バイブル 〜初心者歌い手とMIX師のための実践テクニック』 / 装画</h4>
-                <p><small><a href="https://www.rittor-music.co.jp/news/detail/20770/" target="_blank">リットーミュージック公式サイト&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-book-1" aria-label="大きく見る"><img loading="lazy" src="work/work-book-1.jpg"></button>
-            <small>2024年 装画</small>
-            <dialog popover id="work-book-1">
-                <p><img loading="lazy" src="work/work-book-1.jpg"></p>
-                <h4>リットーミュージック /『歌ってみた制作バイブル ～初心者歌い手とMIX師のための実践ガイド』 / 装画</h4>
-                <p><small><a href="https://www.rittor-music.co.jp/product/detail/3124364001/" target="_blank">リットーミュージック公式サイト&nearr;</a></small></p>
-            </dialog>
-        </aside>
+<div class="gp-bottom">
+<button type="button" class="pill cream" data-gallery-back>← トップへ戻る</button>
+<button type="button" class="pill yellow" data-nav="#contact" data-gallery-contact>ご依頼はこちら！</button>
+</div>
+</div>
+</section>
 
-        <header class="genre">
-            <h3>✏️ Commission</h3>
-            <small><a href="https://skeb.jp/@7name_" target="_blank">skeb&nearr;</a>での依頼も受け付けています。◯自キャラ・規約OKのVTuber / ✖二次創作・商用利用</small>
-        </header>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-skeb-3" aria-label="大きく見る"><img loading="lazy" src="work/work-skeb-3.jpg"></button>
-            <small>2026年</small>
-            <dialog popover id="work-skeb-3">
-                <p><img loading="lazy" src="work/work-skeb-3.jpg"></p>
-                <p><small><a href="https://skeb.jp/@7name_/works/25" target="_blank">skeb&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-skeb-2" aria-label="大きく見る"><img loading="lazy" src="work/work-skeb-2.jpg"></button>
-            <small>2025年</small>
-            <dialog popover id="work-skeb-2">
-                <p><img loading="lazy" src="work/work-skeb-2.jpg"></p>
-                <p><small><a href="https://skeb.jp/@7name_/works/23" target="_blank">skeb&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-skeb-1" aria-label="大きく見る"><img loading="lazy" src="work/work-skeb-1.jpg"></button>
-            <small>2025年</small>
-            <dialog popover id="work-skeb-1">
-                <p><img loading="lazy" src="work/work-skeb-1.jpg"></p>
-                <p><small><a href="https://skeb.jp/@7name_/works/21" target="_blank">skeb&nearr;</a></small></p>
-            </dialog>
-        </aside>
+<section class="skill" id="skill">
+<div class="wrap">
+<div class="skill-grid">
+<div class="skill-item">
+<div class="icon"><img class="art" src="assets/work/work-book-6-m.webp" alt="『燃え尽き吸血鬼の音楽』（小説版） / ガガガ文庫" decoding="async"></div>
+<h3>イラスト</h3>
+<p>キービジュアル、MV・歌ってみたイラスト、装画・ジャケット、グッズイラスト、VTuberのキャラクターデザインなど幅広く制作します。</p>
+</div>
+<div class="skill-item">
+<div class="icon"><img class="art" src="assets/gallery/w130-t.webp" alt="僵尸パア 新モデル用デフォルメイラスト" decoding="async"></div>
+<h3>デフォルメイラスト</h3>
+<p>ゆるい雰囲気が出るタッチ。ステッカーやスタンプ、グッズのほか、アニメーションによって多彩な表現ができます。</p>
+</div>
+<div class="skill-item">
+<div class="icon"><video class="art" src="assets/video/p171.mp4" poster="assets/work/work-self-7-t.webp" autoplay muted loop playsinline preload="metadata" aria-label="ナナメv 4000人記念メイド新衣装のLive2D動画"></video></div>
+<h3>Live2D</h3>
+<p>VTuberモデリングからイラストに動きをつける画面を彩る演出まで、イラストの魅力をより高める表現が可能です。</p>
+<span class="note">Live2D単体は企業様のみ</span>
+</div>
+</div>
 
-        <header class="genre">
-            <h3>🧸 デフォルメイラスト</h3>
-            <small>アクリルグッズやシールなどグッズ向けのイラスト。デフォルメ専用の<a href="https://skeb.jp/@7nameru target="_blank">skeb&nearr;</a>もあります。</small>
-        </header>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-mini-3" aria-label="大きく見る"><img loading="lazy" src="work/work-mini-3.jpg"></button>
-            <small>2026年</small>
-            <dialog popover id="work-mini-3">
-                <p><img loading="lazy" src="work/work-mini-3.jpg""></p>
-                <h4>自主制作 #お目覚めナナメ シールシート</h4>
-                <p><small><a href="https://7name.booth.pm/" target="_blank">BOOTH&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-mini-2" aria-label="大きく見る"><img loading="lazy" src="work/work-mini-2.jpg"></button>
-            <small>2026年</small>
-            <dialog popover id="work-mini-2">
-                <p><img loading="lazy" src="work/work-mini-2.jpg""></p>
-                <p><small><a href="https://skeb.jp/@7nameru/works/2" target="_blank">skeb&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside>
-            <button type="button" class="work-open" popovertarget="work-mini-1" aria-label="大きく見る"><img loading="lazy" src="work/work-mini-1.jpg"></button>
-            <small>2026年</small>
-            <dialog popover id="work-mini-1">
-                <p><img loading="lazy" src="work/work-mini-1.jpg""></p>
-                <h4>自主制作 #お目覚めナナメ</h4>
-            </dialog>
-        </aside>
+<div class="combo" aria-label="技術の組み合わせ">
+<div class="combo-row">
+<div class="combo-head"><h3><small>Stream Assets</small>配信画面に使える素材</h3>
+<div class="combo-tech"><span class="tech illust">イラスト</span><span class="plus" aria-hidden="true">＋</span><span class="tech deform">デフォルメイラスト</span><span class="plus" aria-hidden="true">＋</span><span class="tech live2d">Live2D</span></div></div>
+<div class="combo-body"><p>配信画面に表示する待機画面やED画面、配信中に出すアニメーションイラストやスタンプなどを制作いたします。通常頭身、デフォルメイラストどちらも対応。イラストにアニメーションをつけることもできます。</p>
+</div>
+</div>
+<div class="combo-row">
+<div class="combo-head"><h3><small>VTuber Model</small>VTuberデザイン＋お仕立て一式</h3>
+<div class="combo-tech"><span class="tech illust">イラスト</span><span class="plus" aria-hidden="true">＋</span><span class="tech live2d">Live2D</span></div></div>
+<div class="combo-body"><p>キャラクターデザインから配信用の原画、Live2Dで動かすところまで一式での制作が可能です。<br>
+デザイン＋原画のみ（Live2Dモデリングは別）や、デザイン原案のみも承ります。</p></div>
+</div>
+</div>
+</div>
+</section>
 
-        <header class="genre">
-            <h3>💐 ファンアート</h3>
-        </header>
-        <aside class="mini">
-            <button type="button" class="work-open" popovertarget="work-fa-8" aria-label="大きく見る"><img loading="lazy" src="work/work-fa-8.jpg"></button>
-            <small>2026年</small>
-            <dialog popover id="work-fa-8">
-                <p><img loading="lazy" src="work/work-fa-8.jpg"></p>
-                <h4>鈴鳴つづり ファンアート</h4>
-                <p><small><a href="https://www.youtube.com/@SuzunaTsuzuri" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside class="mini">
-            <button type="button" class="work-open" popovertarget="work-fa-7" aria-label="大きく見る"><img loading="lazy" src="work/work-fa-7.jpg"></button>
-            <small>2026年</small>
-            <dialog popover id="work-fa-7">
-                <p><img loading="lazy" src="work/work-fa-7.jpg"></p>
-                <h4>鈴鳴つづり ファンアート</h4>
-                <p><small><a href="https://www.youtube.com/@SuzunaTsuzuri" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside class="mini">
-            <button type="button" class="work-open" popovertarget="work-fa-6" aria-label="大きく見る"><img loading="lazy" src="work/work-fa-6.jpg"></button>
-            <small>2025年</small>
-            <dialog popover id="work-fa-6">
-                <p><img loading="lazy" src="work/work-fa-6.jpg"></p>
-                <h4>朱名 ファンアート</h4>
-                <p><small><a href="https://www.youtube.com/@SHUNA_MGS" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside class="mini">
-            <button type="button" class="work-open" popovertarget="work-fa-5" aria-label="大きく見る"><img loading="lazy" src="work/work-fa-5.jpg"></button>
-            <small>2024年</small>
-            <dialog popover id="work-fa-5">
-                <p><img loading="lazy" src="work/work-fa-5.jpg"></p>
-                <h4>パイパー ファンアート</h4><br>
-            </dialog>
-        </aside>
-        <aside class="mini">
-            <button type="button" class="work-open" popovertarget="work-fa-4" aria-label="大きく見る"><img loading="lazy" src="work/work-fa-4.jpg"></button>
-            <small>2024年</small>
-            <dialog popover id="work-fa-4">
-                <p><img loading="lazy" src="work/work-fa-4.jpg"></p>
-                <h4>Gawr Gura ファンアート</h4>
-                <p><small><a href="https://www.youtube.com/@GawrGura" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside class="mini">
-            <button type="button" class="work-open" popovertarget="work-fa-3" aria-label="大きく見る"><img loading="lazy" src="work/work-fa-3.jpg"></button>
-            <small>2023年</small>
-            <dialog popover id="work-fa-3">
-                <p><img loading="lazy" src="work/work-fa-3.jpg"></p>
-                <h4>Watson Amelia ファンアート</h4>
-                <p><small><a href="https://www.youtube.com/@WatsonAmelia" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside class="mini">
-            <button type="button" class="work-open" popovertarget="work-fa-2" aria-label="大きく見る"><img loading="lazy" src="work/work-fa-2.jpg"></button>
-            <small>2023年</small>
-            <dialog popover id="work-fa-2">
-                <p><img loading="lazy" src="work/work-fa-2.jpg"></p>
-                <h4>大空スバル ファンアート</h4>
-                <p><small><a href="https://www.youtube.com/@OozoraSubaru" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside class="mini">
-            <button type="button" class="work-open" popovertarget="work-fa-1" aria-label="大きく見る"><img loading="lazy" src="work/work-fa-1.jpg"></button>
-            <small>2023年</small>
-            <dialog popover id="work-fa-1">
-                <p><img loading="lazy" src="work/work-fa-1.jpg"></p>
-                <h4>Watson Amelia ファンアート</h4>
-                <p><small><a href="https://www.youtube.com/@WatsonAmelia" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
+<section class="news" id="news">
+<div class="wrap">
+<h2 class="script sec-head">Newsletter</h2>
+<div class="news-cols">
+<div class="news-filters" role="group" aria-label="ニュースで絞り込む">
+<button type="button" data-news-filter="all" aria-pressed="true">すべて</button>
+<button type="button" data-news-filter="work" aria-pressed="false">お仕事</button>
+<button type="button" data-news-filter="personal" aria-pressed="false">個人活動</button>
+</div>
+<!-- Newsletter：お仕事はギャラリーに追加した作品の新着順に自動で並ぶ（JS側で生成）。
+     個人活動はコミティア参加のような告知だけをここに手書きで足す（data-date=告知日） -->
+<div class="news-list">
+<div class="news-item" data-category="personal" data-date="2026-12-13"><button type="button" data-toggle="news-personal-comitia158" aria-haspopup="dialog"><img class="thumb" src="assets/work/work-7bits-cover-m.webp" alt="" loading="lazy" decoding="async"><span><span class="t">コミティア158に参加しました</span><span class="news-meta"><span class="news-cat" data-cat="personal">個人活動</span><time class="news-date" datetime="2026-12-13">2026年12月13日</time></span></span></button><p class="news-detail" id="news-personal-comitia158" hidden>コミティア158に参加しました。同人誌『7BITS』などの詳細は、FANBOXの記事をご覧ください。</p></div>
+</div>
+</div>
+</div>
+</section>
 
-        <header class="genre">
-            <h3>🪴 オリジナル</h3>
-        </header>
-        <aside class="mini">
-            <button type="button" class="work-open" popovertarget="work-self-10" aria-label="大きく見る"><img loading="lazy" src="work/work-self-10.jpg"></button>
-            <dialog popover id="work-self-10">
-                <p><img loading="lazy" src="work/work-self-10.jpg"></p>
-                <h4>同人誌『7BITS』 / 表紙イラスト</h4>
-                <p><small><a href="https://7name.booth.pm/items/8691520" target="_blank">BOOTH&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside class="mini">
-            <button type="button" class="work-open" popovertarget="work-self-9" aria-label="大きく見る"><img loading="lazy" src="work/work-self-9.jpg"></button>
-            <dialog popover id="work-self-9">
-                <p><img loading="lazy" src="work/work-self-9.jpg"></p>
-                <h4>ナナメv 秋イラスト</h4>
-                <p><small><a href="https://www.youtube.com/live/Knq3hNvxnRE?si=fSTy5eI3a2l80B_G" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside class="mini">
-            <button type="button" class="work-open" popovertarget="work-self-8" aria-label="大きく見る"><img loading="lazy" src="work/work-self-8.jpg"></button>
-            <dialog popover id="work-self-8">
-                <p><img loading="lazy" src="work/work-self-8.jpg"></p>
-                <h4>ナナメv バニーイラスト</h4>
-                <p><small><a href="https://www.youtube.com/live/uCgryVgpm5U?si=bxVWd6PgsT3NJ650" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside class="mini">
-            <button type="button" class="work-open" popovertarget="work-self-7" aria-label="大きく見る"><img loading="lazy" src="work/work-self-7.jpg"></button>
-            <dialog popover id="work-self-7">
-                <p tabindex="-1" autofocus class="dlg-top"><img loading="lazy" src="work/work-self-7.jpg"></p>
-                <p><img loading="lazy" src="work/work-self-7_2.jpg"></p>
-                <h4>ナナメv 4000人記念メイド新衣装 / デザイン&原画&Live2D</h4>
-                <p><small><a href="https://www.youtube.com/@7name_" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside class="mini">
-            <button type="button" class="work-open" popovertarget="work-self-6" aria-label="大きく見る"><img loading="lazy" src="work/work-self-6.jpg"></button>
-            <dialog popover id="work-self-6">
-                <p><img loading="lazy" src="work/work-self-6.jpg"></p>
-                <h4>同人誌『maid in summer』 / 表紙イラスト</h4>
-                <p><small><a href="https://7name.booth.pm/items/8691520" target="_blank">BOOTH&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside class="mini">
-            <button type="button" class="work-open" popovertarget="work-self-5" aria-label="大きく見る"><img loading="lazy" src="work/work-self-5.jpg"></button>
-            <dialog popover id="work-self-5">
-                <p><img loading="lazy" src="work/work-self-5.jpg"></p>
-                <h4>同人誌『maid in summer』 / 収録イラスト</h4>
-                <p><small><a href="https://7name.booth.pm/items/8691520" target="_blank">BOOTH&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside class="mini">
-            <button type="button" class="work-open" popovertarget="work-self-4" aria-label="大きく見る"><img loading="lazy" src="work/work-self-4.jpg"></button>
-            <dialog popover id="work-self-4">
-                <p><img loading="lazy" src="work/work-self-4.jpg"></p>
-                <h4>ナナメ×いちとせ2人展『つながり』 / 展示イラスト</h4>
-                <p><small><a href="https://7name.booth.pm/items/8127880" target="_blank">BOOTH&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside class="mini">
-            <button type="button" class="work-open" popovertarget="work-self-3" aria-label="大きく見る"><img loading="lazy" src="work/work-self-3.jpg"></button>
-            <dialog popover id="work-self-3">
-                <p><img loading="lazy" src="work/work-self-3.jpg"></p>
-                <h4>同人誌『MaiDay』 / 収録イラスト</h4>
-                <p><small><a href="https://7name.booth.pm/items/7651020" target="_blank">BOOTH&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside class="mini">
-            <button type="button" class="work-open" popovertarget="work-self-2" aria-label="大きく見る"><img loading="lazy" src="work/work-self-2.jpg"></button>
-            <dialog popover id="work-self-2">
-                <p><img loading="lazy" src="work/work-self-2.jpg"></p>
-                <h4>ナナメv / 原画&Live2D</h4>
-                <p><small><a href="https://www.youtube.com/@7name_" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
-        <aside class="mini">
-            <button type="button" class="work-open" popovertarget="work-self-1" aria-label="大きく見る"><img loading="lazy" src="work/work-self-1.jpg"></button>
-            <dialog popover id="work-self-1">
-                <p><img loading="lazy" src="work/work-self-1.jpg"></p>
-                <h4>5人組音楽プロジェクト おつかれベイビーズ / キービジュアル</h4>
-                <p><small><a href="https://www.youtube.com/@Otsukare_Babys" target="_blank">YouTube&nearr;</a></small></p>
-            </dialog>
-        </aside>
+<section class="contact" id="contact">
+<div class="wrap">
+<div class="contact-frame">
+<h2 class="script">Contact</h2>
+<!-- 受付状況：トップのstatusと合わせて変更する -->
+<p class="lead">2027年2月以降着手分のご依頼を受付中です！</p>
+<p class="contact-skeb"><a href="https://skeb.jp/@7name_" rel="noopener">skebでのご依頼はこちら<span aria-hidden="true">↗</span></a>　◯自キャラ・規約OKのVTuber / ✖二次創作・商用利用 (デフォルメ専用の<a href="https://skeb.jp/@7nameru" rel="noopener">skeb<span aria-hidden="true">↗</span></a>もあります)</p>
+<div class="contact-notes">
+<div class="notes-head"><span class="en">Notes</span><h3>注意事項</h3></div>
+<ul class="notes-list">
+<li><span class="mark" aria-hidden="true">×</span><span><b>無償・成人向け・実績公開不可・絵柄合わせ</b>のご依頼はお受けいたしかねます。</span></li>
+<li><span class="mark" aria-hidden="true">※</span><span>すべてのお問い合わせに対してお返事をお約束するものではございません。</span></li>
+<li><span class="mark" aria-hidden="true">※</span><span>日本語以外のご連絡にはご返信できない場合がございます。</span></li>
+<li class="en-note" lang="en"><span class="mark" aria-hidden="true">EN</span><span>I'm so sorry, but I accept a request only in Japanese, because I can't understand English.</span></li>
+</ul>
+</div>
+<p class="sub">お問い合わせのご依頼内容をご選択いただくと、そのままメールに貼れる相談文が出来上がりますのでぜひご利用ください。</p>
+<button type="button" class="pill yellow big" id="form-toggle" aria-expanded="false" aria-controls="form-panel">お問い合わせはこちら！</button>
+<div id="form-panel" hidden>
+<div class="builder">
+<div class="b-main">
+<div class="b-step">
+<p class="b-label"><span class="no">01</span>クライアント情報</p>
+<p class="b-sublabel">企業・個人</p>
+<div class="b-client" role="radiogroup" aria-label="企業・個人">
+<label><input type="radio" name="b-client" value="企業" aria-label="企業">企業</label>
+<label><input type="radio" name="b-client" value="個人" aria-label="個人">個人</label>
+</div>
+<div class="b-fields">
+<label>お名前<input id="b-name" placeholder="例：ナナメ" autocomplete="name"></label>
+<label>HP・SNSリンク<input id="b-url" placeholder="例：https://x.com/7name_" autocomplete="url"></label>
+</div>
+</div>
 
-        <header>
-            <p><a href="#contact"><button>💬ご依頼・ご相談はこちらから</button></a></p>
-            <p>そのほかの作品・実績は<a href="https://7name.notion.site/7name_Works-07a7479d79854b138f115ba03aa5b9b5?pvs=4" target=”_blank>Notion<span>&#8599;</span></a>にまとめています。<br></p>
-        </header>
-    </section>
+<div class="b-step">
+<p class="b-label"><span class="no">02</span>依頼したいもの</p>
+<div class="chips type-chips" data-group="type">
+<button type="button" data-value="イラスト" aria-pressed="false"><span class="type-dots" aria-hidden="true"><i class="dot g"></i><i class="dot y"></i></span>イラスト</button>
+<button type="button" data-value="配信画面に使える素材" aria-pressed="false"><span class="type-dots" aria-hidden="true"><i class="dot g"></i><i class="dot y"></i><i class="dot b"></i></span>配信画面に<br>使える素材</button>
+<button type="button" data-value="VTuberデザイン＋お仕立て一式" aria-pressed="false"><span class="type-dots" aria-hidden="true"><i class="dot g"></i><i class="dot b"></i></span>VTuberデザイン＋<br>お仕立て一式</button>
+<button type="button" data-value="Live2Dモデリング" aria-pressed="false"><span class="type-dots" aria-hidden="true"><i class="dot b"></i></span>Live2Dモデリング<small>企業様のみ</small></button>
+<button type="button" data-value="その他" aria-pressed="false"><span class="type-dots" aria-hidden="true"><i class="dot gr"></i></span>その他<small>上記にない内容・まずは相談</small></button>
+</div>
+</div>
 
+<div class="b-step">
+<p class="b-label"><span class="no">03</span><span id="b-branch-title">依頼の詳細</span><small id="b-branch-hint" hidden></small></p>
+<div id="b-branch"></div>
+<p class="b-empty" id="b-branch-empty">先に依頼したいものを選ぶと表示されます。</p>
+<p class="b-sublabel b-deadline-label">納品希望日</p>
+<div class="chips" data-group="deadline">
+<button type="button" data-value="1ヶ月以内" aria-pressed="false">1ヶ月以内</button>
+<button type="button" data-value="2〜3ヶ月先" aria-pressed="false">2〜3ヶ月先</button>
+<button type="button" data-value="半年くらい先" aria-pressed="false">半年くらい先</button>
+<button type="button" data-value="急ぎではない" aria-pressed="false">急ぎではない</button>
+<button type="button" data-value="未定・相談したい" aria-pressed="false">未定・相談したい</button>
+</div>
+<div class="b-fields b-deadline-date">
+<label>具体的な日付（任意）<input type="date" id="b-deadline-date" aria-label="納品希望日の具体的な日付"></label>
+</div>
+<div class="b-fields b-budget">
+<label class="full">ご予算<input id="b-budget" placeholder="金額をご入力ください"></label>
+</div>
+<div class="b-fields b-consult">
+<label class="full">ご相談内容<textarea id="b-detail" placeholder="ご相談内容を記載ください"></textarea></label>
+</div>
+<p class="b-hint">具体的に記載ください。参考画像はメールに添付もしくはストレージサービスを用いてお送りください。</p>
+</div>
+</div>
 
-<hr>
+<div class="b-preview">
+<div class="head"><span>相談文</span><span id="b-progress">まず依頼したいものを選択</span></div>
+<textarea id="b-output" readonly aria-label="できあがった相談文"></textarea>
+<div class="foot">
+<button type="button" class="pill yellow copy" id="b-copy">相談文をコピーする</button>
+<p class="mail-addr"><span class="label">送り先</span><span class="addr">amn7name◯gmail.com</span><small>◯を@に変えてお送りください。</small></p>
+<div class="after">
+<button type="button" class="pill cream" id="b-reset">リセット</button>
+</div>
+<p class="copy-note" id="b-note" aria-live="polite"></p>
+<p class="b-hint">貼ったあとに文面を直しても大丈夫です。</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
 
-        <section id="profile">
-            <header>
-                <h1>🪴Profile</h1>
-                <img alt="top image" src="img/icon.jpg" width="200" style="border-radius:50%;">
-                <h3>ナナメ / naname</h3>
-                <p>イラストレーター&Live2Dデザイナー。<br>ゲーム会社で約4年間、2Dイラスト・UI・Live2Dなどを担当。<br>2019年7月よりフリーランス</p>
-                <p>コーヒーとチョコレートが大好物。東京在住。</p>
-                <p><small>使用ソフト：CLIP STUDIO、PhotoShop、procreate、Live2D Cubism</small></p><br>
-            </header>
-                <article>
-                    <h3>実績</h3><small>敬称略</small>
-                    <ul><h5>2026</h5>
-                        <li>RIOT MUSIC / 宮島ルシェル<a href="https://youtu.be/cEIGx3OZinM?si=lmX6QSMFEx8pZVmN" target=”_blank>『真赤な誓い』</a><small>カバーイラスト</small></li>
-                        <li>RIOT MUSIC / 朱名<a href="https://youtu.be/VJc4MXRH5zk?si=mwWTb_XSF2dnJT9z" target=”_blank>『春を告げる』</a><small>カバーイラスト</small></li>
-                        <li>ガガガ文庫 / <a href="https://www.shogakukan.co.jp/books/09453299" target=”_blank>『燃え尽き吸血鬼の音楽』</a><small>挿絵</small></li>
-                        <li>STUDIO SEED / <a href="https://e-comi.shogakukan.co.jp/books/09D148340008d0000000?rcmd=a1" target=”_blank>『キュージック！燃え尽き吸血鬼の音楽』</a><small>漫画作画</small></li>
-                    </ul>
-                    <ul><h5>2025</h5>
-                        <li>リットーミュージック / <a href="https://www.rittor-music.co.jp/news/detail/20770/" target=”_blank>『歌ってみたボーカル編集バイブル 〜初心者歌い手とMIX師のための実践テクニック』</a><small>装画</small></li>
-                        <li>STUDIO SEED / <a href="https://e-comi.shogakukan.co.jp/books/09D148340008d0000000?rcmd=a1" target=”_blank>『キュージック！燃え尽き吸血鬼の音楽』</a><small>漫画作画</small></li>
-                        <li>RIOT MUSIC / 蜜乃木ジル<a href="https://youtu.be/0tOXHA7lAis?si=2tAA7gCwhFhmQmHQ" target=”_blank>『Arrietty's Song』</a><small>カバーイラスト</small></li>
-                        <li>ぶろすとむ <a href="https://www.youtube.com/live/nQxfGBcdrIY?si=MXJGouJaerehmcjp" target=”_blank>誕生日記念</a> <small>グッズ用イラスト</small></li>
-                    </ul>
-                    <ul><h5>~2024</h5>
-                        <li>リットーミュージック / <a href="https://www.rittor-music.co.jp/product/detail/3124364001/" target=”_blank>『歌ってみた制作バイブル ～初心者歌い手とMIX師のための実践ガイド』</a><small>装画</small></li>
-                        <li>由持もに <a href="https://www.youtube.com/live/FJjLI3yLzq4?si=YhOGEbFLa6xhaKEk" target=”_blank>新衣装</a> <small>衣装デザイン&原画&立ち絵&Live2D</small></li>
-                        <li>うなすけ<a href="https://killncel.club/" target=”_blank>『TLS 1.3のRFCを読んでいく本』</a><small>装画</small></li>
-                        <li>金平あめ <a href="https://www.youtube.com/live/lH8ERVJyK6E?si=YB_lju4Iu5b4XDFs" target=”_blank>4周年記念</a> <small>衣装デザイン&原画&立ち絵&Live2D</small></li>
-                        <li>四ツ辻まよい <a href="https://www.youtube.com/live/s1OkudBnCXQ?si=0YJsj8gDFy8rC7IU" target=”_blank>ASMR配信</a> <small>配信用イラスト</small></li>
-                        <li>スラヲ 1st miniAlbum<a href="https://youtu.be/1y5dwlOYd74?si=X2-3l5QS-jJwViHS" target=”_blank>『ReAction』</a><small>ジャケットイラスト</small></li>
-                        <li>高専プロコン競技部門サウンドトラックCD<a href="https://ost2021.procon-online.net/" target=”_blank>『Virtual Your Beats』</a><small>ジャケットイラスト</small></li>
-                        <li>樫野創音<a href="https://youtu.be/DHmH7o3rvAw?si=Mxp3wGDbSr8Cze7Y" target=”_blank>『潮騒がきこえる』</a><small>ジャケットイラスト</small></li>
-                        <li>樫野創音 1stAlubum<a href="https://youtu.be/AjMb7a0BhWM?si=s2X-_5NbkaQPLV2M" target=”_blank>『夢から覚める前に』</a><small>ジャケットイラスト</small></li>
-                        <li>ANYCOLOR / 「にじぱちぱち」 サボテン(クリスマス) <small>原画&アニメーション</small></li>
-                        <li><a href="https://x.com/amezari_hirai" target=”_blank>アメリカザリガニ ひらい</a> <small>デザイン&原画&Live2D</small></li>
-                        <li><a href="https://x.com/kashino_tsukune" target=”_blank>樫野創音</a> <small>デザイン&原画&Live2D</small></li>
-                        <li><a href="https://x.com/hachuuun_" target=”_blank>はちゅん</a> <small>デザイン&原画&Live2D</small></li>
-                        <li><a href="https://x.com/anzyoteita" target=”_blank>安上定太</a> <small>デザイン&原画&Live2D</small></li>
-                        <li><a href="https://www.youtube.com/live/1Zhh5svVpCg?si=kgSr0eiDikMHjuXv" target=”_blank>蜘蛛糸まな</a> <small>デザイン&原画&Live2D</small></li>
-                        <li><a href="https://www.youtube.com/@meteora717" target=”_blank>メテオラ</a> <small>デザイン&原画&Live2D</small></li>
-                    </ul>
-                    <details><summary>Live2D</summary><small>順不同</small>
-                    <ul>
-                        <li>非公開ゲーム案件 <small>Live2Dモーションの仕様設計&制作</small></li>
-                        <li>あまねもも『天竺葵』<small>Live2Dアニメーション</small></li>
-                        <li>カバー(ホロスターズ) / 夜十神封魔 <small>Live2Dお仕立て</small></li>
-                        <li>カバー(ホロスターズ) / 影山シエン <small>新衣装Live2Dお仕立て</small></li>
-                        <li>カバー(ホロスターズ) / アルランディス <small>Live2Dお仕立て</small></li>
-                        <li>カバー(ホロスターズ) / 岸堂天真 <small>新衣装Live2Dお仕立て</small></li>
-                        <li>カバー(ホロスターズ) / 荒咬オウガ <small>Live2Dお仕立て</small></li>
-                        <li>カバー(ホロスターズ) / 夕刻ロベル <small>Live2Dお仕立て</small></li>
-                        <li>カバー(ホロスターズ) / アステル・レダ <small>Live2Dお仕立て</small></li>
-                        <li>カバー(ホロライブ) / Gawr Gura <small>新衣装Live2Dお仕立て</small></li>
-                        <li>カバー(ホロライブ) / Ceres Fauna <small>Live2Dお仕立て</small></li>
-                        <li>カバー(ホロライブ) / Watson Amelia <small>Live2Dお仕立て</small></li>
-                        <li>カバー(ホロライブ) / Airani iofifteen <small>新衣装Live2Dお仕立て</small></li>
-                        <li>カバー(ホロライブ) / 夏色まつり <small>新衣装Live2Dお仕立て</small></li>
-                        <li>カバー(ホロライブ) / 百鬼あやめ <small>新衣装Live2Dお仕立て</small></li>
-                        <li>dooby <small>Live2Dお仕立て</small></li>
-                        <li>RIOT MUSIC / 朱名 <small>Live2Dお仕立て</small></li>
-                        <li>RIOT MUSIC / 伊月知世 <small>Live2Dお仕立て</small></li>
-                        <li>ぷろぶるぱーとなーず / 姉川セナ <small>Live2Dお仕立て</small></li>
-                        <li>Priject Blue / 真名瀬ゆあ <small>Live2Dお仕立て</small></li>
-                        <li>恋葉めもわ <small>Live2Dお仕立て</small></li>
-                        <li>ぶろすとむ <small>Live2Dお仕立て</small></li>
-                        <li>REALITY Studios /Gale Galleon <small>Live2Dお仕立て</small></li>
-                        <li>ZONeエナジー公式アンバサダー ぞん子 <small>Live2Dお仕立て</small></li>
-                        <li>アップランド / 甘噛あめ <small>Live2Dお仕立て</small></li>
-                        <li>ニーさん <small>Live2Dお仕立て</small></li>
-                        <li>時音カル <small>Live2Dお仕立て</small></li>
-                        <li>ななひら <small>Live2Dお仕立て</small></li>
-                        <li>スクウェア・エニックス×Aiming /『GESTALT ODIN』<small>&Live2D仕様設計&制作</small></li>
-                    </ul>
-                    </details>
-                    <p>そのほかの作品・実績は<a href="https://7name.notion.site/7name_Works-07a7479d79854b138f115ba03aa5b9b5?pvs=4" target=”_blank>Notion<span>&#8599;</span></a>にまとめています。</p><br>
-                    <h3>個人活動</h3>
-                    <ul>
-                        <li><a href="https://x.com/7name_" target=”_blank>X</a>や<a href="https://bsky.app/profile/7name.bsky.social" target=”_blank>BlueSky</a>で制作物の発表</li>
-                        <li><a href="https://www.youtube.com/@7name_" target=”_blank>YouTube</a>でvlogや手帳の動画投稿&お絵描き配信</li>
-                        <li><a href="https://naname.fanbox.cc/" target=”_blank>FANBOX</a>で制作日記を毎週更新</li>
-                        <li>同人誌&グッズの制作と販売（<a href="https://7name.booth.pm/" target=”_blank>BOOTH</a>、イベント参加）</li>
-                        <li>音楽活動<a href="https://www.youtube.com/@Otsukare_Babys" target=”_blank>「おつかれベイビーズ」</a> / <a href="https://youtube.com/playlist?list=PLbqWLfq14tHHr6VuO5u6cwujiYlAy37R6&si=iNw3IO1pe-AsXYn9" target=”_blank>「道草週間」</a></li>
-                    </ul>
-                    <p><button popovertarget="dialog-modal" id="openDialog">📝ナナメv のガイドライン・資料 &nearr;</button></p>
-                </article>
-          </section>
+<section class="profile-page" id="profile-page" aria-label="プロフィール詳細">
+<div class="wrap">
+<div class="back-row"><button type="button" class="pill cream" data-profile-back>← トップへ戻る</button></div>
+<h2 class="script sec-head">Profile</h2>
 
-          <hr>
+<div class="profile-intro">
+<div class="profile-icon"><img class="art" src="assets/icon.webp" alt="ナナメのアイコン" loading="lazy" decoding="async"></div>
+<div class="txt">
+<h3>ナナメ<small>(naname)</small></h3>
+<p class="role">イラストレーター＆Live2Dデザイナー</p>
+<p>あたたかみのある日常に寄り添うイラストが得意です。</p>
+<p>ゲーム会社で約4年間、2Dイラスト・UI・Live2Dなどを担当し、2019年7月よりフリーランスとして活動しています。</p>
+<p>コーヒーとチョコレートが大好物。東京在住。</p>
+<div class="spec">
+<div><b>Tools</b>CLIP STUDIO / Photoshop / procreate / Live2D Cubism</div>
+</div>
+</div>
+</div>
 
-              <section id="link">
-                  <header>
-                      <h1>🔗Link</h1>
-                      <h4>SNS</h4>
-                      <a href="https://www.youtube.com/@7name_" target=”_blank >
-                      <sns><img src="img/link_youtube.png"><small><br>動画投稿・配信活動</small></sns></a>
-                      <a href="https://twitter.com/7name_" target=”_blank >
-                      <sns><img src="img/link_x.png"><small><br>X(Twitter)</small></sns></a>
-                      <a href="https://bsky.app/profile/7name.bsky.social" target=”_blank >
-                      <sns><img src="img/link_bluesky.png"><small><br>BlueSky</small></sns></a>
-                      <p>
-                          <a href="https://www.instagram.com/7name_/" target=”_blank>Instagram<span>&#8599;</span></a> │
-                          <a href="https://www.threads.net/@7name_" target=”_blank>Threads<span>&#8599;</span></a> │
-                          <a href="https://misskey.io/@7name_" target=”_blank>misskey<span>&#8599;</span></a> │
-                          <a href="https://note.com/7name/" target=”_blank>note<span>&#8599;</span></a>
-                      </p><br>
-                      <h4>販売</h4>
-                      <a href="https://7name.booth.pm/" target=”_blank >
-                      <sns><img src="img/link_booth.png"><small><br>同人誌やグッズの販売</small></sns></a>
-                      <p>
-                          <a href="https://www.melonbooks.co.jp/circle/index.php?circle_id=45327" target=”_blank>Melonbooks<span>&#8599;</span></a> │
-                          <a href="https://suzuri.jp/7name_" target=”_blank>SUZURI<span>&#8599;</span></a>
-                      </p><br>
-                      <h4>その他</h4>
-                      <a href="https://naname.fanbox.cc/" target=”_blank >
-                      <sns><img src="img/link_fanbox.png"><small><br>制作日記を毎週更新</small></sns></a>
-                      <a href="https://skeb.jp/@7name_" target=”_blank >
-                      <sns><img src="img/link_skeb.png"><small><br>コミッション</small></sns></a>
-                      <p>
-                          <a href="https://7name.notion.site/7name_Portfolio-07a7479d79854b138f115ba03aa5b9b5" target=”_blank>Portfolio(Notion)<span>&#8599;</span></a> │
-                          <a href="https://xfolio.jp/portfolio/7name_" target=”_blank>Xfolio<span>&#8599;</span></a> │
-                          <a href="https://www.pixiv.net/users/69213" target=”_blank>pixiv<span>&#8599;</span></a> │
-                          <a href="https://wavebox.me/wave/6ergqalg5mvrizse/" target=”_blank>Wavebox👋<span>&#8599;</span></a> │
-                          <a href="https://www.amazon.co.jp/registry/wishlist/X1RMDUNVUMN9/ref=cm_sw_r_cp_ep_ws_blTsBb8XZ33P4" target=”_blank>Wish List<span>&#8599;</span></a>
-                      </p>
-                  </header>
+<div class="profile-sec activity-sec" id="activity">
+<h3 tabindex="-1">Activity<small>ナナメv の活動</small></h3>
+<div class="activity-text">
+<p>vlogや手帳の動画の投稿、お絵描き配信の他に、「おつかれベイビーズ」と「道草週間」としての音楽活動もしています。</p>
+<div class="activity-links">
+<a class="pill more" href="https://www.youtube.com/@7name_" rel="noopener">YouTubeチャンネルを見る　↗</a>
+<a class="pill more" href="https://www.youtube.com/@Otsukare_Babys" rel="noopener">おつかれベイビーズ YouTube　↗</a>
+</div>
+</div>
 
-                  <dialog popover id="dialog-modal">
-                    <h3>利用規約</h3>
-                    <p>
-                        <ul><li>個人が運営しています。</li>
-                        <li>イラスト等ナナメに関する一切の権利は当方に帰属します。</li></ul>
-                    </p>
-                    <hr>
-                    <h3>二次創作について</h3>
-                    <p>イラスト、マンガ、コスプレ、動画など<u>大歓迎</u>です！
-                        <ul><li>個人の範囲内であれば商用利用も可能です。</li>
-                            <li>skebでのご依頼も問題ございません。</li>
-                        <li>ただしグッズ制作はNGとさせて頂きます。</li>
-                        <li>企業や営利団体でのご利用はお問い合わせください。</li></ul></p>
-                    <h4>🏷️ナナメに関するハッシュタグ</h4>
-                    <p><ul><li>配信や感想など総合タグ│<mark>#ナナメv</mark></li>
-                    <li>ファンアートタグ│<mark>#ナナメart</mark></li>
-                    <li>🔞ファンアートタグ│<mark>#ひみつのナナメart</mark></li></ul></p>
-                    <p><small>年齢制限のある作品、またそれに近しいセンシティブな作品に関しては未成年の目に触れないようにご注意ください。可哀想なことはせず、常識の範囲内、見る側へのご配慮をお願いいたします。</small></p>
-                    <hr>
-                    <h3>禁止事項</h3>
-                    <p><ul><li>当方に関する素材(イラスト、音声、動画等)を引用の範囲を超えて利用すること</li>
-                    <li>イラストの加工、転載、二次配布、自作発言等</li>
-                    <li>政治的利用、ナナメ、キャラクターたちを貶めるための使用</li>
-                    <li>他人を誹謗中傷する目的での使用</li></ul>
-                    上記は固くご遠慮いただけますようお願いします。
-                    </p>
-                    <hr>
-                    <h3>参考資料</h3>
-                    <p><img loading="lazy" src="img/naname01.jpg">
-                    <img loading="lazy" src="img/naname02.jpg">
-                    <img loading="lazy" src="work/work-self-7.jpg">
-                    <img loading="lazy" src="work/work-self-7_2.jpg"></p>
-                  </dialog>
-              </section>
+<details class="guide-fold">
+<summary><span class="guide-fold-head"><span class="guide-fold-en">Guideline</span><span class="guide-fold-ja">ガイドライン・設定資料</span></span></summary>
+<div class="guide-fold-body">
+<div class="guide">
+<div class="g-row">
+<div class="g-label"><span class="en">Terms</span><h4>利用規約</h4></div>
+<div class="g-body"><p>個人が運営しています。イラスト等ナナメに関する一切の権利は当方に帰属します。</p></div>
+</div>
+<div class="g-row">
+<div class="g-label"><span class="en">Fan Works</span><h4>二次創作について</h4></div>
+<div class="g-body">
+<p>イラスト、マンガ、コスプレ、動画など大歓迎です！個人の範囲内であれば商用利用も可能です。skebでのご依頼も問題ございません。ただしグッズ制作はNGとさせて頂きます。企業や営利団体でのご利用はお問い合わせください。</p>
+</div>
+</div>
+<div class="g-row">
+<div class="g-label"><span class="en">Hashtags</span><h4>ハッシュタグ</h4></div>
+<div class="g-body">
+<div class="tags">
+<button type="button" data-copy="#ナナメv"><small>配信・感想など総合タグ</small>#ナナメv</button>
+<button type="button" data-copy="#ナナメart"><small>ファンアートタグ</small>#ナナメart</button>
+<button type="button" data-copy="#ひみつのナナメart"><small>🔞ファンアートタグ</small>#ひみつのナナメart</button>
+</div>
+<p class="tag-note" id="tag-note" aria-live="polite">タグを押すとコピーできます。</p>
+</div>
+</div>
+<div class="g-row">
+<div class="g-label"><span class="en">Notes</span><h4>注意</h4></div>
+<div class="g-body"><p>年齢制限のある作品、またそれに近しいセンシティブな作品に関しては未成年の目に触れないようにご注意ください。可哀想なことはせず、常識の範囲内、見る側へのご配慮をお願いいたします。</p></div>
+</div>
+<div class="g-row">
+<div class="g-label"><span class="en">Prohibited</span><h4>禁止事項</h4></div>
+<div class="g-body">
+<ul class="ng-list">
+<li>当方に関する素材（イラスト、音声、動画等）を引用の範囲を超えて利用すること</li>
+<li>イラストの加工、転載、二次配布、自作発言等</li>
+<li>政治的利用、ナナメ、キャラクターたちを貶めるための使用</li>
+<li>他人を誹謗中傷する目的での使用</li>
+</ul>
+<p class="note">上記は固くご遠慮いただけますようお願いします。</p>
+</div>
+</div>
+<div class="g-row">
+<div class="g-label"><span class="en">Reference</span><h4>参考資料</h4></div>
+<div class="g-body">
+<div class="ref-grid" id="ref-grid">
+<button type="button" data-ref="通常衣装" data-img="assets/work/work-self-2.jpg" aria-haspopup="dialog"><img src="assets/work/work-self-2-t.webp" alt="通常衣装" loading="lazy" decoding="async"><span class="cap">通常衣装</span></button>
+<button type="button" data-ref="春服" data-img="assets/naname02.jpg" aria-haspopup="dialog"><img src="assets/naname02-t.webp" alt="春服" loading="lazy" decoding="async"><span class="cap">春服</span></button>
+<button type="button" data-ref="メイド服" data-img="assets/work/work-self-7.jpg" data-video="assets/video/p171.mp4" aria-haspopup="dialog"><img src="assets/work/work-self-7-t.webp" alt="メイド服" loading="lazy" decoding="async"><span class="gp-badge">▶ 動画</span><span class="cap">メイド服</span></button>
+<button type="button" data-ref="メイド服" data-img="assets/work/work-self-7_2.jpg" aria-haspopup="dialog"><img src="assets/work/work-self-7_2-t.webp" alt="メイド服" loading="lazy" decoding="async"><span class="cap">メイド服</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</details>
+</div>
 
+<div class="profile-sec">
+<h3>Links<small>リンク一覧</small></h3>
 
-              <hr>
+<h4 class="link-cat">SNS<small>動画・投稿・お知らせ</small></h4>
+<div class="link-grid">
+<a class="link-card main" href="https://x.com/7name_" rel="noopener"><span class="top"><span>SNS</span><span>01</span></span><span class="name">X</span><span class="desc">制作物の発表・お知らせ</span><span class="bar"><span>@7name_</span><span>↗</span></span></a>
+<a class="link-card main" href="https://bsky.app/profile/7name.bsky.social" rel="noopener"><span class="top"><span>SNS</span><span>02</span></span><span class="name">BlueSky</span><span class="desc">制作物の発表</span><span class="bar"><span>7name.bsky.social</span><span>↗</span></span></a>
+<a class="link-card main" href="https://www.youtube.com/@7name_" rel="noopener"><span class="top"><span>SNS</span><span>03</span></span><span class="name">YouTube</span><span class="desc">vlog・手帳動画・お絵描き配信</span><span class="bar"><span>@7name_</span><span>↗</span></span></a>
+</div>
+<div class="link-sub">
+<a href="https://www.instagram.com/7name_/" rel="noopener">Instagram <span>↗</span></a>
+<a href="https://www.threads.net/@7name_" rel="noopener">Threads <span>↗</span></a>
+<a href="https://misskey.io/@7name_" rel="noopener">misskey <span>↗</span></a>
+<a href="https://note.com/7name/" rel="noopener">note <span>↗</span></a>
+</div>
 
-          <section id="contact">
-              <header>
-                  <h1>💬Contact</h1>
-                      <p>キャラクターデザインや1枚絵、グッズやカバー楽曲用イラスト、装画など、<br>
-                      イラスト制作のご依頼を企業様・個人様問わず募集しています。まずはお気軽にご相談ください。</p>
-                      <a href="https://skeb.jp/@7name_" target="_blank">skebでの依頼もご検討ください &nearr;</a>
-                      <blockquote>
-                          ✉️amn7name◯gmail.com
-                          <footer> ◯ を @ に置き換えてお送りください </footer>
-                      </blockquote>
-                  </header>
+<h4 class="link-cat">Shop<small>販売</small></h4>
+<div class="link-grid">
+<a class="link-card main wide" href="https://7name.booth.pm/" rel="noopener"><span class="top"><span>Shop</span><span>01</span></span><span class="name">BOOTH</span><span class="desc">同人誌やグッズの販売</span><span class="bar"><span>7name.booth.pm</span><span>↗</span></span></a>
+</div>
+<div class="link-sub">
+<a href="https://www.melonbooks.co.jp/circle/index.php?circle_id=45327" rel="noopener">Melonbooks <span>↗</span></a>
+<a href="https://suzuri.jp/7name_" rel="noopener">SUZURI <span>↗</span></a>
+</div>
 
-                  <article>
-                      <h3>現在お引き受けしやすい案件</h3>
-                      <ul>
-                          <li>かわいい、あたたかい雰囲気など得意な制作内容を優先してお引き受けしております</li>
-                          <li>VTuber関連の制作(キャラクターデザイン・一枚絵・カバー楽曲・グッズイラストなど)がしたいです</li>
-                      </ul>
-                      <h3>ご相談のときにお送りいただきたいこと</h3>
-                      <ul>
-                          <li>お名前・SNSなどのご活動が分かるURL(あれば)</li>
-                          <li>案件タイトル・詳細</li>
-                          <li>制作サイズ・点数・作画範囲・背景有無などの仕様</li>
-                          <li>使用用途・媒体</li>
-                          <li>納品希望日</li>
-                          <li>ご予算</li>
-                          <li>画像やURLなどの参考資料</li>
-                      </ul>
-                      <h4>⚠ 注意事項</h4>
-                      <ul>
-                          <li>無償・成人向け・実績公開不可・絵柄合わせのご依頼はお受けいたしかねます</li>
-                          <li>すべてのお問い合わせに対してお返事をお約束するものではございません</li>
-                          <li>日本語以外のご連絡にはご返信できない場合がございます</li>
-                      </ul>
-                      <p><small>I'm so sorry, but I accept a request only in Japanese, because I can't understand English.</small></p>
-                  </article>
-          </section>
+<h4 class="link-cat">Others<small>その他</small></h4>
+<div class="link-grid">
+<a class="link-card main" href="https://naname.fanbox.cc/" rel="noopener"><span class="top"><span>Others</span><span>01</span></span><span class="name">FANBOX</span><span class="desc">制作日記を毎週更新</span><span class="bar"><span>naname.fanbox.cc</span><span>↗</span></span></a>
+<a class="link-card main" href="https://skeb.jp/@7name_" rel="noopener"><span class="top"><span>Others</span><span>02</span></span><span class="name">skeb</span><span class="desc">コミッション受付</span><span class="bar"><span>@7name_</span><span>↗</span></span></a>
+<a class="link-card main" href="https://skeb.jp/@7nameru" rel="noopener"><span class="top"><span>Others</span><span>03</span></span><span class="name">skeb（デフォルメ）</span><span class="desc">デフォルメ専用のリクエスト受付</span><span class="bar"><span>@7nameru</span><span>↗</span></span></a>
+</div>
+<div class="link-sub">
+<a href="https://7name.notion.site/7name_Portfolio-07a7479d79854b138f115ba03aa5b9b5" rel="noopener">Portfolio <span>↗</span></a>
+<a href="https://xfolio.jp/portfolio/7name_" rel="noopener">Xfolio <span>↗</span></a>
+<a href="https://www.pixiv.net/users/69213" rel="noopener">pixiv <span>↗</span></a>
+<a href="https://wavebox.me/wave/6ergqalg5mvrizse/" rel="noopener">Wavebox 👋 <span>↗</span></a>
+<a href="https://www.amazon.co.jp/registry/wishlist/X1RMDUNVUMN9/ref=cm_sw_r_cp_ep_ws_blTsBb8XZ33P4" rel="noopener">Wish List <span>↗</span></a>
+</div>
+</div>
 
-    </main>
+<div class="profile-sec">
+<h3>Works List<small>実績一覧</small></h3>
+<p class="works-note">敬称略</p>
+<p class="works-legend"><span><i class="dot g" aria-hidden="true"></i>イラスト</span><span><i class="dot y" aria-hidden="true"></i>デフォルメ</span><span><i class="dot b" aria-hidden="true"></i>Live2D</span><span><i class="dot gr" aria-hidden="true"></i>デザイン・その他</span></p>
+<!-- 実績追加：wrowを1行コピー。●の色は g=イラスト / y=デフォルメ / b=Live2D / gr=デザイン・その他 -->
+<h4 class="works-sub">2026</h4>
+<div class="rows works">
+<div class="wrow"><span class="dots" role="img" aria-label="デフォルメ担当" title="デフォルメ担当"><i class="dot y" aria-hidden="true"></i></span><span class="w-line"><a href="https://x.com/paa_vtuber" rel="noopener"><b>僵尸パア</b><span aria-hidden="true"> ↗</span></a> 新モデル用デフォルメイラスト制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="デフォルメ担当" title="デフォルメ担当"><i class="dot y" aria-hidden="true"></i></span><span class="w-line"><a href="https://skeb.jp/@7nameru/works/1" rel="noopener">skeb<span aria-hidden="true"> ↗</span></a> デフォルメイラスト</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><a href="https://skeb.jp/@7name_/works/25" rel="noopener">skeb<span aria-hidden="true"> ↗</span></a> イラスト</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">RIOT MUSIC</span> <b>宮島ルシェル</b><a href="https://youtu.be/cEIGx3OZinM?si=lmX6QSMFEx8pZVmN" rel="noopener">『真赤な誓い』<span aria-hidden="true"> ↗</span></a> 歌ってみたイラスト担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">非公開</span> <b>ゲーム案件</b> Live2Dモーションの仕様提案・制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">ガガガ文庫</span><a href="https://www.shogakukan.co.jp/books/09453299" rel="noopener">『燃え尽き吸血鬼の音楽』<span aria-hidden="true"> ↗</span></a> 挿絵担当（小説版）</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">RIOT MUSIC</span> <b>朱名</b><a href="https://youtu.be/VJc4MXRH5zk?si=mwWTb_XSF2dnJT9z" rel="noopener">『春を告げる』<span aria-hidden="true"> ↗</span></a> 歌ってみたイラスト担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="マンガ担当" title="マンガ担当"><i class="dot gr" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">STUDIO SEED</span><a href="https://e-comi.shogakukan.co.jp/books/09D148340013d0000000" rel="noopener">『キュージック！燃え尽き吸血鬼の音楽』<span aria-hidden="true"> ↗</span></a> 線画担当（漫画版・電子書籍第3巻）</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="マンガ担当" title="マンガ担当"><i class="dot gr" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">STUDIO SEED</span><a href="https://e-comi.shogakukan.co.jp/books/09D148340011d0000000" rel="noopener">『キュージック！燃え尽き吸血鬼の音楽』<span aria-hidden="true"> ↗</span></a> 線画担当（漫画版・電子書籍第2巻）</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="マンガ担当" title="マンガ担当"><i class="dot gr" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">STUDIO SEED</span><a href="https://e-comi.shogakukan.co.jp/books/09D148340008d0000000?rcmd=a1" rel="noopener">『キュージック！燃え尽き吸血鬼の音楽』<span aria-hidden="true"> ↗</span></a> 漫画作画担当（漫画版・電子書籍第1巻）</span></div>
+</div>
+<details class="works-year"><summary>2025</summary>
+<div class="rows works">
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><a href="https://skeb.jp/@7name_" rel="noopener">skeb<span aria-hidden="true"> ↗</span></a> イラスト</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>あまねもも</b>『天竺葵』MV Live2Dアニメーション制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">リットーミュージック</span><a href="https://www.rittor-music.co.jp/news/detail/20770/" rel="noopener">『歌ってみたボーカル編集バイブル』<span aria-hidden="true"> ↗</span></a> 表紙イラスト制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>夜十神封魔</b> 変化姿 Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>dooby</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト・マンガ担当" title="イラスト・マンガ担当"><i class="dot g" aria-hidden="true"></i><i class="dot gr" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">STUDIO SEED</span><a href="https://e-comi.shogakukan.co.jp/books/09D148340008d0000000?rcmd=a1" rel="noopener">『キュージック！燃え尽き吸血鬼の音楽』<span aria-hidden="true"> ↗</span></a> 漫画作画担当（漫画版）</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">RIOT MUSIC</span> <b>蜜乃木ジル</b><a href="https://youtu.be/0tOXHA7lAis?si=2tAA7gCwhFhmQmHQ" rel="noopener">『Arrietty's Song』<span aria-hidden="true"> ↗</span></a> カバーイラスト担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><a href="https://skeb.jp/@7name_" rel="noopener">skeb<span aria-hidden="true"> ↗</span></a> イラスト</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">RIOT MUSIC</span> <b>朱名</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><a href="https://skeb.jp/@7name_" rel="noopener">skeb<span aria-hidden="true"> ↗</span></a> イラスト</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><a href="https://skeb.jp/@7name_" rel="noopener">skeb<span aria-hidden="true"> ↗</span></a> イラスト</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><b>ぶろすとむ</b> <a href="https://www.youtube.com/live/nQxfGBcdrIY?si=MXJGouJaerehmcjp" rel="noopener">誕生日記念<span aria-hidden="true"> ↗</span></a> グッズ用イラスト制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>ぶろすとむ</b> Live2Dバージョンアップ担当（イラスト：ナルミ）</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>Gawr Gura</b> 新衣装Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">ぷろぶるぱーとなーず</span> <b>姉川セナ</b> Live2Dモデリング担当</span></div>
+</div></details>
+<details class="works-year"><summary>2024</summary>
+<div class="rows works">
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">REALITY Studios</span> <b>Altus Zendoji</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">リットーミュージック</span><a href="https://www.rittor-music.co.jp/product/detail/3124364001/" rel="noopener">『歌ってみた制作バイブル』<span aria-hidden="true"> ↗</span></a> 表紙イラスト制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><b>由持もに</b> アクリルスタンド用イラスト制作（シスター版）</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><a href="https://skeb.jp/@7name_" rel="noopener">skeb<span aria-hidden="true"> ↗</span></a> イラスト</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>赤井はあと</b> 新衣装Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>Gawr Gura</b> 追加髪型 Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><a href="https://skeb.jp/@7name_" rel="noopener">skeb<span aria-hidden="true"> ↗</span></a> <b>花咲アヤメ</b> イラスト</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト・Live2D担当" title="イラスト・Live2D担当"><i class="dot g" aria-hidden="true"></i><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>由持もに</b> <a href="https://www.youtube.com/live/FJjLI3yLzq4?si=YhOGEbFLa6xhaKEk" rel="noopener">新衣装<span aria-hidden="true"> ↗</span></a> 新衣装デザイン＋Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>影山シエン</b> 新衣装Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><a href="https://skeb.jp/@7name_" rel="noopener">skeb<span aria-hidden="true"> ↗</span></a> <b>獏星</b> イラスト</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>Ceres Fauna</b> 新衣装Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>ぶろすとむ</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>AiKa</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">REALITY Studios</span> <b>Gale Galleon</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><a href="https://skeb.jp/@7name_" rel="noopener">skeb<span aria-hidden="true"> ↗</span></a> イラスト</span></div>
+</div></details>
+<details class="works-year"><summary>2023</summary>
+<div class="rows works">
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><b>うなすけ</b><a href="https://killncel.club/" rel="noopener">『TLS 1.3のRFCを読んでいく本』<span aria-hidden="true"> ↗</span></a> 表紙イラスト制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><b>深海フェス</b> フラワースタンド用イラスト制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>フィニティ</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>夜十神封魔</b> 新衣装Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><b>金平あめ</b> <a href="https://www.youtube.com/live/lH8ERVJyK6E?si=YB_lju4Iu5b4XDFs" rel="noopener">4周年記念<span aria-hidden="true"> ↗</span></a> 記念イラスト制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><a href="https://skeb.jp/@7name_" rel="noopener">skeb<span aria-hidden="true"> ↗</span></a> <b>紫悠</b> イラスト</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">Priject Blue</span> <b>真名瀬ゆあ</b> 新衣装Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><a href="https://skeb.jp/@7name_" rel="noopener">skeb<span aria-hidden="true"> ↗</span></a> <b>狛井トラ</b> イラスト</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><b>四ツ辻まよい</b> <a href="https://www.youtube.com/live/s1OkudBnCXQ?si=0YJsj8gDFy8rC7IU" rel="noopener">ASMR配信<span aria-hidden="true"> ↗</span></a> サムネイル用イラスト制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>アルランディス</b> マスコット「あーちゃん」Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>Watson Amelia</b> 新衣装Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>Kaela Kovalskia</b> 新衣装Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">RIOT MUSIC</span> <b>伊月知世</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">アップランド</span> <b>甘噛あめ</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>アルランディス</b> 新衣装Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト・Live2D担当" title="イラスト・Live2D担当"><i class="dot g" aria-hidden="true"></i><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>金平あめ</b> 新衣装デザイン＋Live2D担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><a href="https://skeb.jp/@7name_" rel="noopener">skeb<span aria-hidden="true"> ↗</span></a> <b>春野ほたる</b> イラスト</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">Priject Blue</span> <b>真名瀬ゆあ</b> 新衣装Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>夜十神封魔</b> 新衣装Live2Dモデリング担当</span></div>
+</div></details>
+<details class="works-year"><summary>2022</summary>
+<div class="rows works">
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト・Live2D担当" title="イラスト・Live2D担当"><i class="dot g" aria-hidden="true"></i><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>はちゅん</b> 新衣装デザイン＋Live2D担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><b>はちゅん</b> キービジュアルイラスト制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>影山シエン</b> 新衣装Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>Airani iofifteen</b> 新衣装Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>アルランディス</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><a href="https://skeb.jp/@7name_" rel="noopener">skeb<span aria-hidden="true"> ↗</span></a> <b>山田すずめ</b> イラスト</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>唯恋ひな</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>夜十神封魔</b> 新衣装Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>紅月夢叶</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト・Live2D担当" title="イラスト・Live2D担当"><i class="dot g" aria-hidden="true"></i><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>蜘蛛糸まな</b> ver2.0 キャラクターデザイン＋Live2D担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><b>樫野創音</b> キービジュアルイラスト制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><a href="https://skeb.jp/@7name_" rel="noopener">skeb<span aria-hidden="true"> ↗</span></a> <b>こまちゃん</b> イラスト</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="アニメーション・イラスト担当" title="アニメーション・イラスト担当"><i class="dot g" aria-hidden="true"></i><i class="dot gr" aria-hidden="true"></i></span><span class="w-line"><b>雨水れいや</b> 自己紹介動画 イラスト＋アニメーション制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>恋葉めもわ</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="デザイン担当" title="デザイン担当"><i class="dot gr" aria-hidden="true"></i></span><span class="w-line"><b>恋葉めもわ</b> 配信画面デザイン制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>夜十神封魔</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>岸堂天真</b> 新衣装Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>影山シエン</b> 新衣装Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">Priject Blue</span> <b>真名瀬ゆあ</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>Watson Amelia</b> 新衣装Live2Dモデリング担当</span></div>
+</div></details>
+<details class="works-year"><summary>2021</summary>
+<div class="rows works">
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><b>スラヲ</b> <a href="https://youtu.be/1y5dwlOYd74?si=X2-3l5QS-jJwViHS" rel="noopener">1st miniAlbum『ReAction』<span aria-hidden="true"> ↗</span></a> ジャケットイラスト制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="デザイン担当" title="デザイン担当"><i class="dot gr" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>アステル</b> 配信画面デザイン制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="デザイン担当" title="デザイン担当"><i class="dot gr" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>アステル</b> 配信画面の追加背景制作（クリスマス）</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト・デザイン担当" title="イラスト・デザイン担当"><i class="dot g" aria-hidden="true"></i><i class="dot gr" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">高専プロコン</span> <a href="https://ost2021.procon-online.net/" rel="noopener">競技部門サウンドトラックCD『Virtual Your Beats』<span aria-hidden="true"> ↗</span></a> ジャケットイラスト制作＋CD／サイトデザイン監修</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>夏色まつり</b> 新衣装Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">ZONe</span> <b>ぞん子</b>（公式アンバサダー）Live2Dモデリング＆モーション担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><b>樫野創音</b><a href="https://youtu.be/DHmH7o3rvAw?si=Mxp3wGDbSr8Cze7Y" rel="noopener">『潮騒がきこえる』<span aria-hidden="true"> ↗</span></a> MVイラスト制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>荒咬オウガ</b> 新衣装Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">Priject Blue</span> <b>リリヲ</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="デザイン担当" title="デザイン担当"><i class="dot gr" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>紫咲シオン</b> 配信用素材制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="デザイン担当" title="デザイン担当"><i class="dot gr" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>ロボ子さん</b> 配信画面デザイン制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>Watson Amelia</b> 新衣装Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="デザイン担当" title="デザイン担当"><i class="dot gr" aria-hidden="true"></i></span><span class="w-line"><b>杜咲なゆた</b> 配信画面デザイン制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト・デザイン担当" title="イラスト・デザイン担当"><i class="dot g" aria-hidden="true"></i><i class="dot gr" aria-hidden="true"></i></span><span class="w-line"><b>「SML+」</b> クリアファイルのイラスト＆デザイン制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト・Live2D担当" title="イラスト・Live2D担当"><i class="dot g" aria-hidden="true"></i><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><a href="https://x.com/amezari_hirai" rel="noopener">アメリカザリガニ ひらい<span aria-hidden="true"> ↗</span></a> キャラクターデザイン＋Live2D担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト・Live2D担当" title="イラスト・Live2D担当"><i class="dot g" aria-hidden="true"></i><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>金平あめ</b> 新衣装デザイン＋Live2D担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト・Live2D担当" title="イラスト・Live2D担当"><i class="dot g" aria-hidden="true"></i><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><a href="https://x.com/kashino_tsukune" rel="noopener">樫野創音<span aria-hidden="true"> ↗</span></a> イラスト＋Live2D担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="デザイン担当" title="デザイン担当"><i class="dot gr" aria-hidden="true"></i></span><span class="w-line"><b>鷹森ツヅル</b> 配信画面デザイン制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>荒咬オウガ</b> お正月新衣装Live2D担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>夕刻ロベル</b> お正月新衣装Live2D＋顔調整担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>リリモネ</b> Live2Dモデリング担当</span></div>
+</div></details>
+<details class="works-year"><summary>2020</summary>
+<div class="rows works">
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>Civia</b> 新衣装Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="デザイン担当" title="デザイン担当"><i class="dot gr" aria-hidden="true"></i></span><span class="w-line"><b>諸星ツキナ</b> 配信画面デザイン制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト・Live2D担当" title="イラスト・Live2D担当"><i class="dot g" aria-hidden="true"></i><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>はちゅん</b> 新衣装デザイン＋Live2D担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>ニーさん</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>時音カル</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>Watson Amelia</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="デザイン担当" title="デザイン担当"><i class="dot gr" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>奏手イヅル</b> 配信画面デザイン制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="デザイン担当" title="デザイン担当"><i class="dot gr" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>ロボ子さん</b> 配信画面デザイン制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト・Live2D担当" title="イラスト・Live2D担当"><i class="dot g" aria-hidden="true"></i><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>月島バトラ</b> イラスト＋Live2D担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="デザイン担当" title="デザイン担当"><i class="dot gr" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>アステル</b> 配信画面デザイン制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>月下カオル</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>荒咬オウガ</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>ななひら</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>金平あめ</b> Live2Dモデリング担当（イラスト：由持もに）</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>百鬼あやめ</b> 新衣装Live2Dモデリング担当</span></div>
+</div></details>
+<details class="works-year"><summary>2019</summary>
+<div class="rows works">
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>夕刻ロベル</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><b>樫野創音</b> <a href="https://youtu.be/AjMb7a0BhWM?si=s2X-_5NbkaQPLV2M" rel="noopener">1stAlbum『夢から覚める前に』<span aria-hidden="true"> ↗</span></a> ジャケットイラスト制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト・Live2D・アニメーション担当" title="イラスト・Live2D・アニメーション担当"><i class="dot g" aria-hidden="true"></i><i class="dot b" aria-hidden="true"></i><i class="dot gr" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">ANYCOLOR</span> <b>にじさんじ</b>「にじぱちぱち」サボテン（クリスマス）イラスト＋Live2D＋アニメーション制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>アステル</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>不知火フレア</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">カバー</span> <b>Civia</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト・Live2D担当" title="イラスト・Live2D担当"><i class="dot g" aria-hidden="true"></i><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><a href="https://x.com/hachuuun_" rel="noopener">はちゅん<span aria-hidden="true"> ↗</span></a> キャラクターデザイン＋Live2D担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト担当" title="イラスト担当"><i class="dot g" aria-hidden="true"></i></span><span class="w-line"><b>柚子花</b> FANBOX カバーイラスト制作</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト・Live2D担当" title="イラスト・Live2D担当"><i class="dot g" aria-hidden="true"></i><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><a href="https://x.com/anzyoteita" rel="noopener">安上定太<span aria-hidden="true"> ↗</span></a> キャラクターデザイン＋Live2D担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>じーえふちゃん</b> Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト・Live2D担当" title="イラスト・Live2D担当"><i class="dot g" aria-hidden="true"></i><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><a href="https://www.youtube.com/live/1Zhh5svVpCg?si=kgSr0eiDikMHjuXv" rel="noopener">蜘蛛糸まな<span aria-hidden="true"> ↗</span></a> キャラクターデザイン＋Live2D担当</span></div>
+</div></details>
+<details class="works-year"><summary>2018</summary>
+<div class="rows works">
+<div class="wrow"><span class="dots" role="img" aria-label="デザイン・その他（UI）・Live2D担当" title="デザイン・その他（UI）・Live2D担当"><i class="dot gr" aria-hidden="true"></i><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">スクウェア・エニックス×Aiming</span><b>『GESTALT ODIN』</b> UI業務とLive2D業務</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="イラスト・Live2D担当" title="イラスト・Live2D担当"><i class="dot g" aria-hidden="true"></i><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><a href="https://www.youtube.com/@meteora717" rel="noopener">メテオラ<span aria-hidden="true"> ↗</span></a> キャラクターデザイン＋Live2Dモデリング担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><span class="w-client">非公開</span> <b>ゲーム案件</b> Live2Dモデリング＋モーション担当</span></div>
+<div class="wrow"><span class="dots" role="img" aria-label="Live2D担当" title="Live2D担当"><i class="dot b" aria-hidden="true"></i></span><span class="w-line"><b>堕神ハデス</b> Live2Dモデリング担当</span></div>
+</div></details>
+</div>
 
-    <footer>
-        <hr>
-        <a href="https://twitter.com/intent/tweet?button" class="twitter-hashtag-button" data-text="いいね👍 #ナナメv" data-url="https://7name.site/" data-related="" data-dnt="true" data-show-count="false">Tweet</a>
-        <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-        <p><small>© 2018 7name.</small></p>
-    </footer>
+<div class="profile-sec">
+<h3>Media<small>掲載情報</small></h3>
+<div class="rows media-rows">
+<div class="wrow"><span class="media-year">2026</span><span class="w-line"><a href="https://www.moguravr.com/vtuber-weekly-2026-08-10/" rel="noopener">この動画がすごい！ 今週のおすすめVTuber動画(～8月7日）<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year">2026</span><span class="w-line"><a href="https://www.moguravr.com/vtuber-weekly-2026-0203/" rel="noopener">この動画がすごい！ 今週のおすすめVTuber動画(～1月23日）<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year">2025</span><span class="w-line"><a href="https://natalie.mu/comic/news/645701" rel="noopener">燃え尽きた吸血鬼が再び音楽の道へ！滝本竜彦が原案の音楽コメディ「キュージック！」 - コミックナタリー<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year">2024</span><span class="w-line"><a href="https://www.youtube.com/watch?v=ec_IAwG4fKE" rel="noopener">プロのLive2D添削！ #2　ゲスト:ナナメさん【#Live2DJUKU】<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year">2023</span><span class="w-line"><a href="https://www.moguravr.com/vtuber-weekly-23-10-8/" rel="noopener">この動画がすごい！今週のおすすめVTuber動画(～10月6日）<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year">2022</span><span class="w-line"><a href="https://www.youtube.com/live/x_l1ZOg4ZsE?si=uYnVXJVqaOog35OO" rel="noopener">【Live2D Creator’s Talk】VTuberのパパに聞く！ #8 ゲスト:ナナメさん[前編]【#Live2DJUKU】<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year">2022</span><span class="w-line"><a href="https://www.youtube.com/live/QiC4iVB-Wzk?si=G2qkBauFbKZK3TFI" rel="noopener">１周年記念　Live2Dクリエイター座談会 PART2【#Live2DJUKU】<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year">2022</span><span class="w-line"><a href="https://amzn.to/3WGJeHk" rel="noopener">VTuberスタイル 2022年12月号 連載企画『このLive2Dがすごい！！』<span aria-hidden="true"> ↗</span></a> / 記事掲載</span></div>
+<div class="wrow"><span class="media-year">2022</span><span class="w-line"><a href="https://twitter.com/V_Jump/status/1570683910094217216?s=20&t=BDfZR5WV3boiZuYfKdE-2g" rel="noopener">Vジャンプ11月特大号 VTuber特集 アメザリひらい<span aria-hidden="true"> ↗</span></a> / イラスト掲載</span></div>
+<div class="wrow"><span class="media-year">2022</span><span class="w-line">週刊少年ジャンプ25号 VTuber特集 アメザリひらい / イラスト掲載</span></div>
+<div class="wrow"><span class="media-year">2022</span><span class="w-line"><a href="https://www.moguravr.com/vtuber-weekly-22-7-4/" rel="noopener">この動画がすごい！今週のおすすめVTuber動画(7月15日～7月22日）<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year">2021</span><span class="w-line"><a href="https://www.inside-games.jp/article/2021/12/29/136042.html" rel="noopener">Live2Dの学習方法、案件獲得の経緯は？ 最前線で活躍するLive2Dプロクリエイター3人が語る【alive2021 レポート】 | インサイド<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year">2021</span><span class="w-line"><a href="https://youtu.be/iccpl_TaK94" rel="noopener">【alive 2021】Live2Dを仕事にする –Live2Dプロクリエイターはこうして生まれた！– #Live2D_alive2021<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year">2021</span><span class="w-line"><a href="https://media.muevo.jp/articles/8734" rel="noopener">おつかれベイビーズ　様々なクリエイティビティが生み出す、心を刺激する音楽<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year">2021</span><span class="w-line"><a href="https://www.moguravr.com/vtuber-weekly-21-10-4/" rel="noopener">この動画がすごい！今週のおすすめVTuber動画(10月16日～10月22日）<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year">2021</span><span class="w-line"><a href="https://www.moguravr.com/vtuber-weekly-31-3-2/" rel="noopener">この動画がすごい！今週のおすすめVTuber動画(3月6日～3月12日）<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year">2020</span><span class="w-line"><a href="https://note.com/live2dnote/n/nb7e759b362b6" rel="noopener">Live2Dクリエイター表彰プログラム 2020年7月分受賞者発表！｜Live2D公式<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year">2020</span><span class="w-line"><a href="https://vtub0.com/news/vtuber/38718" rel="noopener">ナナメ、レグナ、桜葉どらいぶ、樫野創音、鷹森ツヅルによる5人組バンド「おつかれベイビーズ」が結成 デビュー曲「夢の中へ」MVが公開 | V-Tuber ZERO<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year">2020</span><span class="w-line"><a href="https://www.moguravr.com/otsukare-babys-debut/" rel="noopener">レグナ・鷹森ツヅルら5人組VTuberバンド「おつかれベイビーズ」デビュー<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year">2020</span><span class="w-line"><a href="https://www.moguravr.com/maurun-vtuber-collabo/" rel="noopener">横スクロールランゲーム「MAURUN」MonsterZ MATE・魔宮ベルとコラボ<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year">2020</span><span class="w-line"><a href="https://www.moguravr.com/maurun-natori-sana/" rel="noopener">VTuberが制作のゲーム「MAURUN」と名取さながコラボ！<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year">2019</span><span class="w-line"><a href="https://note.com/live2dnote/n/nf51aae293ffd" rel="noopener">Live2Dクリエイター紹介#2 ナナメさん｜Live2D公式<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year">2019</span><span class="w-line"><a href="https://developer.aiming-inc.com/design/live2d-1/" rel="noopener">ゲーム「ゲシュタルト・オーディン」におけるLive2Dの活用<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year">2018</span><span class="w-line"><a href="https://youtu.be/njUkJToZJZQ?si=mCU7Qmdu45QzP3vO" rel="noopener">『Live2D Creative Awards 2018』<span aria-hidden="true"> ↗</span></a> / 最終候補作品選出・参加賞受賞</span></div>
+</div>
+</div>
 
-    <a href="#" class="to-top" aria-label="上に戻る">↑</a>
+<div class="back-row flush"><button type="button" class="pill cream" data-profile-back>← トップへ戻る</button></div>
+</div>
+</section>
 
+<div class="news-modal" id="news-modal" hidden>
+<div class="backdrop" data-close></div>
+<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="news-modal-title">
+<button type="button" class="close" id="news-modal-close" aria-label="閉じる">×</button>
+<img class="big" id="news-modal-img" alt="" decoding="async">
+<p class="news-meta"><span class="news-cat" id="news-modal-cat"></span><time class="news-date" id="news-modal-date"></time></p>
+<h3 id="news-modal-title"></h3>
+<p id="news-modal-text"></p>
+<a class="pill more" id="news-modal-link">関連作品を見る</a>
+</div>
+</div>
+
+<div class="g-modal" id="g-modal" hidden>
+<div class="backdrop" data-g-close></div>
+<div class="dialog" role="dialog" aria-modal="true" aria-labelledby="g-modal-title">
+<button type="button" class="close" id="g-modal-close" aria-label="閉じる">×</button>
+<div id="g-modal-media"></div>
+<div class="g-nav-row" id="g-modal-nav" hidden>
+<button type="button" class="g-nav prev" id="g-modal-prev" aria-label="前の画像" hidden>&lt;</button>
+<button type="button" class="g-nav next" id="g-modal-next" aria-label="次の画像" hidden>&gt;</button>
+</div>
+<p class="meta-line" id="g-modal-meta"></p>
+<h3 id="g-modal-title"></h3>
+<p class="desc" id="g-modal-desc"></p>
+<div class="link-row" id="g-modal-link-row" hidden></div>
+</div>
+</div>
+
+<footer class="sfoot">
+<div class="sfoot-in">
+<button type="button" class="logo nav-link" data-nav="#top" data-home aria-label="7name トップへ戻る">7name</button>
+<nav><button type="button" class="nav-link" data-nav="#about" data-open-page="profile">Profile</button><button type="button" class="nav-link" data-nav="#gallery" data-open-page="gallery">Gallery</button><button type="button" class="nav-link" data-nav="#skill">Category</button><button type="button" class="nav-link" data-nav="#news">News</button></nav>
+<button type="button" class="cta nav-link" data-nav="#contact">Contact</button>
+</div>
+<div class="bottom">
+<span>Copyright © ナナメ (naname)</span>
+<span class="sns"><a href="https://x.com/7name_" rel="noopener">X</a><a href="https://www.youtube.com/@7name_" rel="noopener">YouTube</a><a href="https://naname.fanbox.cc/" rel="noopener">FANBOX</a><a href="https://skeb.jp/@7name_" rel="noopener">skeb</a></span>
+</div>
+</footer>
+
+<script src="js/works-data.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
