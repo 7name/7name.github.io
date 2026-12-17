@@ -4,7 +4,7 @@
    → Newsletter → Contact（相談フォーム） → フッター
    CSSの並び：基本 → ナビ → トップ → Profile → できること
    → Gallery → Newsletter → Contact → フッター
-   → 詳細ページ（Profile/Gallery） → ポップアウト
+   → 詳細ページ（Profile/Gallery/配信素材） → ポップアウト
    → スマホ用（860px以下） → タッチ端末用ホバー無効化
    → ギャラリー色分け・年見出し → 簡素な画像ポップアップ・設問枠
    → アニメーション演出（画像出現・斜め色面・ボタン）
@@ -121,6 +121,67 @@ img.art,video.art{display:block;width:100%;height:100%;object-fit:cover;object-p
 .combo-tech .tech.live2d{background:#6fd3d8;color:#141414}
 .combo-tech .plus{font-weight:700;font-size:13px}
 .combo-row p{grid-column:2;margin:0;font-size:13.5px;color:#5c5c58;line-height:1.7}
+/* 配信素材ページ（入口は「できること」の組み合わせ欄の中）。頭の説明は置かず、01の待機・ED画面から始める */
+.asset-demo{padding:0 var(--card-x) 24px}
+.demo-note{max-width:920px;margin:0 auto 16px;font-size:14.5px;color:#444}
+.demo-note b{color:#141414;margin-right:12px}
+.stream{overflow:hidden;background:#fff;max-width:920px;margin:0 auto;border:1px solid #141414}
+.stream .bar{display:flex;gap:6px;align-items:center;padding:12px 16px;border-bottom:1px solid #141414;font-size:12px;letter-spacing:.1em;color:#5c5c58;font-weight:700;text-transform:uppercase}
+.stream .bar i{width:9px;height:9px;border:1px solid #141414;border-radius:50%}
+.stream .bar i:nth-child(1){background:#3f9e4d}
+.stream .bar i:nth-child(2){background:#f5e663}
+.stream .bar i:nth-child(3){background:#6fd3d8}
+.stream .screen{position:relative;aspect-ratio:16/9;background:#3a3a3a}
+.stream .chat b{color:#141414;margin-right:6px}
+.streampop{position:absolute;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:#141414;transition:all .24s ease;pointer-events:none;line-height:1.45;max-width:calc(100% - 28px);right:20px;top:20px;width:min(220px,42%);padding:0;background:transparent;border:none;opacity:0;transform:none;white-space:normal}
+.streampop.show{transform:none;opacity:1;animation:pop-in .36s cubic-bezier(.2,1.6,.4,1)}
+.streampop small{display:block;color:#3f9e4d;font-size:11px;letter-spacing:.1em}
+.demo-btns{display:flex;gap:0;flex-wrap:wrap;justify-content:center;max-width:920px;margin:0 auto}
+.demo-btns button{flex:1 1 0;border:1px solid #141414;margin:-1px 0 0 -1px;background:#fff;color:#141414;padding:12px 16px;font-weight:700;font-size:13.5px;letter-spacing:.04em;line-height:1.5}
+.demo-btns button:first-child{margin-left:0}
+.demo-btns button:hover{background:#f5e663}
+.demo-btns button.active{background:#141414;color:#f2f1ed}
+.asset-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.asset-card.wide{grid-column:1/-1}
+.asset-visual-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid #141414}
+.asset-visual-pair .asset-visual{border-bottom:none;min-height:340px;min-width:0;aspect-ratio:16/10}
+.asset-visual-pair .asset-visual+.asset-visual{border-left:1px solid #141414}
+.asset-card{border:1px solid #141414;background:#f2f1ed;display:flex;flex-direction:column;min-width:0}
+.asset-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px var(--card-x);border-bottom:1px solid #141414;font-size:11.5px;font-weight:700;letter-spacing:.18em}
+.asset-top .no{font-family:"Archivo",sans-serif;font-weight:500;font-size:15px;letter-spacing:.1em}
+.asset-top .when{background:#f5e663;border:1px solid #141414;padding:3px 12px;letter-spacing:.06em;text-align:center;line-height:1.6}
+.asset-visual{position:relative;min-height:196px;background:#3a3a3a;border-bottom:1px solid #141414;display:grid;place-items:center;overflow:hidden;padding:64px 24px 24px}
+.mock-msg{background:#f2f1ed;color:#141414;border:1px solid #141414;padding:12px 26px;font-weight:700;font-size:19px;line-height:1.5;text-align:center;margin-top:0}
+.mock-msg small{display:block;font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#5c5c58}
+.asset-card h4{margin:0;padding:24px var(--card-x) 0;font-size:26px;line-height:1.35}
+.asset-card h4 small{display:block;font-family:"Archivo",sans-serif;font-weight:500;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#5c5c58;margin-bottom:6px}
+.asset-card>p{margin:0;padding:12px var(--card-x) 24px;font-size:14.5px;color:#444;line-height:1.85}
+.asset-card>p b{color:#141414}
+.asset-note{display:flex;justify-content:space-between;gap:20px 36px;flex-wrap:wrap;margin-top:32px;flex-direction:column;align-items:flex-start}
+.asset-note p{margin:0;font-size:15.5px;font-weight:700;line-height:1.8;max-width:none;width:100%}
+.asset-note p small{display:block;font-size:13.5px;font-weight:500;color:#333}
+.stream .screen img.screen-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.streampop .face img{width:100%;height:100%;object-fit:cover;display:block}
+.asset-visual img.asset-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+.asset-visual>*{position:relative;z-index:1}
+.asset-label{font-weight:700;letter-spacing:.22em;font-size:11px;text-transform:uppercase;border-bottom:1px solid #141414;background:#f2f1ed;color:#141414;padding:7px var(--card-x);text-align:left}
+.asset-visual .asset-label{z-index:2;position:absolute;top:0;left:0;right:0;border-top:none;border-left:none;border-right:none}
+.combo-action{grid-column:2}
+.combo-more{padding:11px 24px;font-size:12.5px}
+.combo-body .combo-action{margin:0}
+.text-link{font-weight:700;text-underline-offset:3px}
+.text-link:hover{background:#f5e663}
+.asset-visual-pair .asset-visual:nth-child(2) img.asset-bg{object-position:50% 12%}
+.streampop img{display:block;width:100%;height:auto}
+.anim-head{font-size:clamp(32px,5vw,56px);font-weight:700;line-height:1.3;margin:0 0 32px}
+.anim-head small{display:block;font-family:"Archivo",sans-serif;font-weight:500;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#5c5c58;margin-bottom:8px}
+.asset-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 var(--card-x) 24px}
+.asset-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 var(--card-x) 24px}
+.asset-trio img,.asset-pair img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid #141414;background:#fff}
+.asset-pair img{aspect-ratio:54/43}
+.asset-trio img.contain{object-fit:contain}
+.asset-trio img.bare,.asset-pair img.bare{width:min(74%,210px);height:auto;aspect-ratio:auto;border:none;background:transparent;align-self:center;justify-self:center}
+@keyframes pop-in{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
 .more-row{text-align:center;margin-top:40px}
 /* Gallery（トップ：代表作だけ大きく） */
 .gallery{padding:var(--section-y) 0;border-bottom:1px solid #141414}
@@ -264,10 +325,10 @@ body.modal-open{overflow:hidden}
 .sfoot .sns{display:flex;gap:12px 24px;flex-wrap:wrap}
 .sfoot .sns a{text-decoration:none}
 .sfoot .sns a:hover{color:#141414;text-decoration:underline;text-underline-offset:4px}
-/* Profile / Gallery 詳細ページ（一階層入った画面） */
-.profile-page,.gallery-page{display:none;padding:48px 0 var(--section-y)}
-body.profile-open .profile-page,body.gallery-open .gallery-page{display:block}
-body:is(.profile-open,.gallery-open) .hero,body:is(.profile-open,.gallery-open) .about,body:is(.profile-open,.gallery-open) .skill,body:is(.profile-open,.gallery-open) .gallery,body:is(.profile-open,.gallery-open) .news,body:is(.profile-open,.gallery-open) .contact{display:none}
+/* Profile / Gallery / 配信素材 詳細ページ（一階層入った画面） */
+.profile-page,.gallery-page,.anim-page{display:none;padding:48px 0 var(--section-y)}
+body.profile-open .profile-page,body.gallery-open .gallery-page,body.anim-open .anim-page{display:block}
+body:is(.profile-open,.gallery-open,.anim-open) .hero,body:is(.profile-open,.gallery-open,.anim-open) .about,body:is(.profile-open,.gallery-open,.anim-open) .skill,body:is(.profile-open,.gallery-open,.anim-open) .gallery,body:is(.profile-open,.gallery-open,.anim-open) .news,body:is(.profile-open,.gallery-open,.anim-open) .contact{display:none}
 .back-row{margin-bottom:32px}
 /* 戻るボタン（ページ下部用） */
 .back-row.bottom{margin:48px 0 0}
@@ -430,7 +491,8 @@ body:is(.profile-open,.gallery-open) .hero,body:is(.profile-open,.gallery-open) 
 .guide .g-body p.note{margin-top:16px}
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
-.pill,.menu-btn span{transition:none}
+.pill,.streampop,.menu-btn span{transition:none}
+.streampop.show{animation:none}
 .reveal{opacity:1;transform:none;transition:none}
 .reveal::after{transform:scaleX(1);transition:none}
 }
@@ -466,7 +528,7 @@ html{scroll-behavior:auto}
 .g-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px}
 .g-grid .work.lead{grid-column:span 2;grid-row:span 2}
 .g-grid .work.wide{grid-column:span 2}
-.gallery-page,.profile-page{padding:32px 0 var(--section-y)}
+.gallery-page,.anim-page,.profile-page{padding:32px 0 var(--section-y)}
 .gp-tabs button{padding:16px 10px}
 .gp-tabs .ja{font-size:17px;white-space:nowrap}
 .gp-tabs .en{font-size:10px;letter-spacing:.04em;white-space:nowrap}
@@ -527,6 +589,23 @@ html{scroll-behavior:auto}
 .hero .btns .pill{justify-content:center;text-align:center}
 .status{justify-content:center}
 .combo-row p,.combo-action{grid-column:auto}
+.demo-btns{flex-direction:column}
+.demo-btns button{margin-left:0;width:100%}
+.asset-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+.asset-visual{min-height:176px;padding:60px 16px 20px}
+.mock-msg{font-size:17px;padding:10px 18px}
+.asset-card h4{padding:20px var(--card-x) 0;font-size:23px}
+.asset-card>p{padding:12px var(--card-x) 20px}
+.asset-note{flex-direction:column;align-items:flex-start}
+.asset-visual-pair .mock-msg{font-size:14px;padding:8px 10px}
+.asset-visual-pair{grid-template-columns:minmax(0,1fr)}
+.asset-visual-pair .asset-visual+.asset-visual{border-left:none;border-top:1px solid #141414}
+.asset-visual-pair .asset-visual{min-height:240px;min-width:0;aspect-ratio:auto}
+.asset-visual-pair .mock-msg{max-width:100%}
+.asset-trio{gap:4px;margin:0 12px 20px}
+.asset-trio img.bare{width:100%}
+.asset-pair{gap:8px;margin:0 var(--card-x) 20px}
+.streampop{right:12px;top:12px}
 }
 @media (hover:none){
 /* タッチ端末ではタップ後にホバー色が残らないようにする */
@@ -559,6 +638,8 @@ html{scroll-behavior:auto}
 .gp-item:hover .cap{background:transparent}
 .chips button:hover{background:#fff}
 .chips button[aria-pressed="true"]:hover{background:#141414;color:#f2f1ed}
+.demo-btns button:hover{background:#fff}
+.demo-btns button.active:hover{background:#141414;color:#f2f1ed}
 }
 .gallery-page .sec-head{margin-bottom:20px}
 .about .role,.profile-intro .role{margin-top:14px;padding-bottom:14px}
@@ -608,7 +689,7 @@ html{scroll-behavior:auto}
 .about-art img.art,.profile-icon img.art{object-position:50% 38%}
 .profile-icon{min-height:320px}
 .combo-head h3{margin-bottom:10px}
-.combo-body p{margin:0}
+.combo-body p{margin:0 0 14px}
 .activity-text{margin-bottom:36px;max-width:none;width:100%}
 .activity-text p{margin:0 0 12px;font-size:14.5px;color:#444;line-height:1.85}
 .activity-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
@@ -778,6 +859,18 @@ html{scroll-behavior:auto}
 .pill,.snav :is(a,.nav-link):not(.logo),.sfoot nav :is(a,.nav-link),.sfoot .cta{transition:none}
 .pill::before,.snav :is(a,.nav-link):not(.logo)::before,.sfoot nav :is(a,.nav-link)::before,.sfoot .cta::before{transition:none}
 }
+/* マウスカーソル：CSSの cursor:url() ではGIFがアニメーションしないため、
+   マウスカーソルを持ったデフォルメGIF（assets/cursor@2x.gif、表示は64px幅）を
+   画像としてマウスに追従させ、本来のカーソルは隠す（末尾のスクリプト）。
+   矢印の先端（画像左上から約1px）がクリック位置に合うよう配置する。
+   リンク・ボタンの上でも同じ見た目。文字入力の場所だけ通常のテキストカーソルに戻し、
+   追従画像は隠す。マウスのある環境（hover可・細かいポインタ）でのみ有効で、
+   スクリプトが動いたときだけ html.cursor-follow-on が付いてカーソルが消える */
+.cursor-follower{position:fixed;left:0;top:0;width:64px;height:auto;pointer-events:none;z-index:99999;opacity:0;will-change:transform;user-select:none;-webkit-user-drag:none}
+html.cursor-follow-on body,html.cursor-follow-on body *{cursor:none!important}
+html.cursor-follow-on body :is(textarea,input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="date"]),[contenteditable="true"]){cursor:text!important}
+html.cursor-follow-on body input[type="date"]{cursor:auto!important}
+@media print{.cursor-follower{display:none}}
 @media print{
 .float-in{opacity:1;transform:none}
 .hero-in::before,.hero .name .name-ch,.hero .name .name-en,.hero .btns .pill,.hero .btns .status{animation:none}

@@ -640,14 +640,17 @@ if(document.body.classList.contains('gallery-open')){cancelPendingWipeSwap();ope
 pageWipe(openGalleryNow);
 }
 function openGalleryNow(){
-if(document.body.classList.contains('profile-open')){
+if(document.body.classList.contains('anim-open')){
+savedGalleryScrollY=savedAnimScrollY;
+animMore.setAttribute('aria-expanded','false');
+}else if(document.body.classList.contains('profile-open')){
 savedGalleryScrollY=savedScrollY;
 profileMore.setAttribute('aria-expanded','false');
 }else if(!document.body.classList.contains('gallery-open')){
 savedGalleryScrollY=window.scrollY;
 }
 if(!gpGrid.children.length)renderGallery();
-document.body.classList.remove('profile-open');
+document.body.classList.remove('profile-open','anim-open');
 document.body.classList.add('gallery-open');
 galleryMore.setAttribute('aria-expanded','true');
 instantScrollTo(0);
@@ -666,6 +669,65 @@ galleryMore.addEventListener('click',openGallery);
 document.querySelectorAll('[data-gallery-back]').forEach(function(b){
 b.addEventListener('click',closeGallery);
 });
+
+/* 配信素材ページの開閉（Profile詳細・Galleryと同じく、戻ると元の位置へ復帰） */
+var animMore=document.getElementById('anim-more');
+var savedAnimScrollY=0;
+function openAnim(){
+if(document.body.classList.contains('anim-open')){cancelPendingWipeSwap();openAnimNow();return;}
+pageWipe(openAnimNow);
+}
+function openAnimNow(){
+if(document.body.classList.contains('profile-open')){
+savedAnimScrollY=savedScrollY;
+profileMore.setAttribute('aria-expanded','false');
+}else if(document.body.classList.contains('gallery-open')){
+savedAnimScrollY=savedGalleryScrollY;
+galleryMore.setAttribute('aria-expanded','false');
+}else if(!document.body.classList.contains('anim-open')){
+savedAnimScrollY=window.scrollY;
+}
+document.body.classList.remove('profile-open','gallery-open');
+document.body.classList.add('anim-open');
+animMore.setAttribute('aria-expanded','true');
+instantScrollTo(0);
+document.querySelector('[data-anim-back]').focus({preventScroll:true});
+}
+function closeAnim(){
+pageWipe(closeAnimNow);
+}
+function closeAnimNow(){
+document.body.classList.remove('anim-open');
+animMore.setAttribute('aria-expanded','false');
+instantScrollTo(savedAnimScrollY);
+animMore.focus({preventScroll:true});
+}
+animMore.addEventListener('click',openAnim);
+document.querySelector('[data-anim-contact]').addEventListener('click',function(){
+pageWipe(function(){
+document.body.classList.remove('profile-open','gallery-open','anim-open','modal-open');
+profileMore.setAttribute('aria-expanded','false');
+galleryMore.setAttribute('aria-expanded','false');
+animMore.setAttribute('aria-expanded','false');
+setMenu(false);
+try{history.replaceState(null,'','#contact');}catch(err){}
+scrollToSection(document.getElementById('contact'));
+});
+});
+document.querySelectorAll('[data-anim-back]').forEach(function(b){
+b.addEventListener('click',closeAnim);
+});
+
+var popEl=document.getElementById('stream-pop');
+var popImg=popEl.querySelector('img');
+document.querySelectorAll('[data-pop]').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('[data-pop]').forEach(function(x){x.classList.remove('active');});
+b.classList.add('active');
+/* GIFアニメーションを毎回最初から再生する */
+var popSrc=popImg.getAttribute('src');popImg.removeAttribute('src');popImg.setAttribute('src',popSrc);
+popEl.classList.remove('show');void popEl.offsetWidth;popEl.classList.add('show');
+clearTimeout(popEl._t);popEl._t=setTimeout(function(){popEl.classList.remove('show');b.classList.remove('active');},2000);
+})});
 
 var newsModal=document.getElementById('news-modal');
 /* ギャラリー詳細を開かない記事（個人活動など）のリンク先。記事IDをキーにする */
@@ -826,7 +888,7 @@ var BRANCH={
 '配信画面に使える素材':{title:'配信素材の内容',note:'配信素材はイラスト・デフォルメ・Live2Dを組み合わせて作れます。作りたいものをチェックすると、詳しい選択肢が出ます。',placeholder:'ご相談内容を記載ください',groups:[
 {key:'use',label:'作りたい素材（複数選べます）',type:'checks',categories:[
 {key:'waiting',label:'待機画面／ED画面',items:['待機画面','ED画面'],sub:{key:'style',label:'使う絵',options:['デフォルメイラスト','イラスト（通常頭身）','イラスト＋デフォルメ両方','未定・相談したい']}},
-{key:'comment',label:'コメントによる画面演出',items:['スパチャ','メンバー加入','初見コメント','その他']},
+{key:'comment',label:'配信中の画面演出',items:['スパチャ','メンバー加入','初見コメント','その他']},
 {key:'anim',label:'用途に応じたアニメーション',type:'check-text',placeholder:'例：チャンネル登録誘導アニメーション、離席中のアニメーション、画面の隅に置いておくアニメーション など'},
 {key:'stamp',label:'スタンプ・カスタム絵文字',items:['メンバーシップスタンプ','カスタム絵文字','その他']}
 ]}
@@ -903,8 +965,8 @@ renderOutput();
 }
 /* 料金目安は大きな表にせず、02で選んだ項目のものだけを小さく出す（その他・未選択では出さない） */
 var PRICE_HINT={
-'イラスト':'通常頭身（全身） 3万円〜 ／ デフォルメ 5,000円〜',
-'配信画面に使える素材':'待機アニメーション 通常頭身4万円〜／デフォルメ2万円〜、配信中に出すアニメーション1点1万円〜',
+'イラスト':'通常頭身3万円〜 ／ デフォルメ 8,000円〜',
+'配信画面に使える素材':'デフォルメイラスト（スタンプ）1点5,000円〜、アニメーション1点15,000円〜',
 'VTuberデザイン＋お仕立て一式':'キャラクターデザイン＆原画（パーツ分け込み）10万円〜 + Live2Dモデリング 20万円〜',
 'Live2Dモデリング':'VTuber用配信モデリング 30万円〜 ／ その他 応相談'
 };
@@ -1487,13 +1549,16 @@ if(document.body.classList.contains('profile-open')){cancelPendingWipeSwap();ope
 pageWipe(function(){openProfileNow(dest);});
 }
 function openProfileNow(destId){
-if(document.body.classList.contains('gallery-open')){
+if(document.body.classList.contains('anim-open')){
+savedScrollY=savedAnimScrollY;
+animMore.setAttribute('aria-expanded','false');
+}else if(document.body.classList.contains('gallery-open')){
 savedScrollY=savedGalleryScrollY;
 galleryMore.setAttribute('aria-expanded','false');
 }else if(!document.body.classList.contains('profile-open')){
 savedScrollY=window.scrollY;
 }
-document.body.classList.remove('gallery-open');
+document.body.classList.remove('gallery-open','anim-open');
 document.body.classList.add('profile-open');
 profileMore.setAttribute('aria-expanded','true');
 var dest=destId?document.getElementById(destId):null;
@@ -1528,11 +1593,12 @@ a.addEventListener('click',function(e){
 if(a.dataset.home!==undefined){
 e.preventDefault();
 gModal.hidden=true;newsModal.hidden=true;
-var wasDetailHome=document.body.classList.contains('profile-open')||document.body.classList.contains('gallery-open');
+var wasDetailHome=document.body.classList.contains('profile-open')||document.body.classList.contains('gallery-open')||document.body.classList.contains('anim-open');
 var goHome=function(){
-document.body.classList.remove('profile-open','gallery-open','modal-open');
+document.body.classList.remove('profile-open','gallery-open','anim-open','modal-open');
 profileMore.setAttribute('aria-expanded','false');
 galleryMore.setAttribute('aria-expanded','false');
+animMore.setAttribute('aria-expanded','false');
 setMenu(false);
 if(a.blur)a.blur();
 instantScrollTo(0);
@@ -1549,14 +1615,16 @@ setMenu(false);
 if(a.blur)a.blur();
 if(a.dataset.openPage==='profile')openProfile();
 else if(a.dataset.openPage==='gallery')openGallery();
+else if(a.dataset.openPage==='anim')openAnim();
 return;
 }
 var hash=a.dataset.nav;
 if(hash==='#profile-page'){e.preventDefault();return;}
+if(hash==='#anim-page'){e.preventDefault();gModal.hidden=true;newsModal.hidden=true;document.body.classList.remove('modal-open');setMenu(false);if(a.blur)a.blur();openAnim();return;}
 if(!hash||hash.charAt(0)!=='#')return;
 var target=hash.length>1?document.querySelector(hash):null;
 if(!target)return;
-var wasDetail=document.body.classList.contains('profile-open')||document.body.classList.contains('gallery-open');
+var wasDetail=document.body.classList.contains('profile-open')||document.body.classList.contains('gallery-open')||document.body.classList.contains('anim-open');
 if(!wasDetail){
 /* ホーム内（News・Contactなど）はなめらかにスクロールする。
    色面遷移の予約が残っていたら取り消す。残したままだと、Newsへ移動した直後に
@@ -1574,9 +1642,10 @@ return;
 e.preventDefault();
 gModal.hidden=true;newsModal.hidden=true;
 var goTarget=function(){
-document.body.classList.remove('profile-open','gallery-open','modal-open');
+document.body.classList.remove('profile-open','gallery-open','anim-open','modal-open');
 profileMore.setAttribute('aria-expanded','false');
 galleryMore.setAttribute('aria-expanded','false');
+animMore.setAttribute('aria-expanded','false');
 setMenu(false);
 if(a.blur)a.blur();
 try{history.replaceState(null,'',hash);}catch(err){}
@@ -1691,7 +1760,64 @@ floatObserver.unobserve(entry.target);
 '.g-grid .work img,.g-grid .work video',
 '.news-list .thumb',
 '.profile-icon img',
-'.ref-grid button'
+'.ref-grid button',
+'.asset-visual',
+'.stream',
+'.asset-trio img,.asset-pair img'
 ].forEach(function(sel){observeFloatItems(document.querySelectorAll(sel));});
 }
+})();
+
+/* 動くマウスカーソル：GIF画像をマウスに追従させる。
+   タッチ端末（hover不可・粗いポインタ）では何もしない */
+(function(){
+var mq=window.matchMedia('(hover:hover) and (pointer:fine)');
+var img=null,rafId=0,lastX=0,lastY=0,visible=false;
+var textSel='textarea,input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="reset"]),[contenteditable="true"]';
+function render(){
+rafId=0;
+if(!img)return;
+/* 矢印の先端は画像の左上から約1pxの位置にあるので、その分ずらしてクリック位置に合わせる */
+img.style.transform='translate3d('+(lastX-1)+'px,'+(lastY-1)+'px,0)';
+img.style.opacity=visible?'1':'0';
+}
+function queue(){if(!rafId)rafId=requestAnimationFrame(render);}
+function onMove(e){
+if(e.pointerType&&e.pointerType==='touch'){visible=false;queue();return;}
+lastX=e.clientX;lastY=e.clientY;
+/* 文字入力欄・日付入力の上では追従画像を隠し、通常のカーソルに戻す（CSS側） */
+visible=!(e.target&&e.target.closest&&e.target.closest(textSel));
+queue();
+}
+function onLeave(){visible=false;queue();}
+function enable(){
+if(img)return;
+img=document.createElement('img');
+img.className='cursor-follower';
+img.src='assets/cursor@2x.gif';
+img.alt='';
+img.setAttribute('aria-hidden','true');
+img.draggable=false;
+document.body.appendChild(img);
+document.documentElement.classList.add('cursor-follow-on');
+document.addEventListener('pointermove',onMove,{passive:true});
+document.addEventListener('pointerdown',onMove,{passive:true});
+document.documentElement.addEventListener('mouseleave',onLeave);
+window.addEventListener('blur',onLeave);
+}
+function disable(){
+if(!img)return;
+document.removeEventListener('pointermove',onMove);
+document.removeEventListener('pointerdown',onMove);
+document.documentElement.removeEventListener('mouseleave',onLeave);
+window.removeEventListener('blur',onLeave);
+document.documentElement.classList.remove('cursor-follow-on');
+if(rafId)cancelAnimationFrame(rafId);
+rafId=0;visible=false;
+img.remove();
+img=null;
+}
+function sync(){if(mq.matches)enable();else disable();}
+if(mq.addEventListener)mq.addEventListener('change',sync);
+sync();
 })();
