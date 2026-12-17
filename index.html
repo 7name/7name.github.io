@@ -253,7 +253,7 @@ body.modal-open{overflow:hidden}
 .chips button:hover{background:#f5e663}
 .chips button[aria-pressed="true"]{background:#141414;color:#f2f1ed}
 /* ジャンルボタン：上段3つ・下段2つで両端をそろえる（6分割グリッド）。
-   分類は左上の色付き●で示す（実績一覧と同じ色：緑＝イラスト／黄＝デフォルメ／水色＝Live2D／グレー＝その他）。
+   分類は左上の色付き●で示す（実績一覧と同じ色：緑＝イラスト／黄＝デフォルメ／水色＝Live2D／白＝その他）。
    ●が複数＝複数組み合わせで横並び。文字は●の下から始めて色と被らないようにする */
 .type-chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .type-chips button{grid-column:span 2;position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px;text-align:left;line-height:1.45;min-height:84px;padding:28px 42px 12px 14px;font-size:14px}
@@ -324,7 +324,7 @@ body:is(.profile-open,.gallery-open) .hero,body:is(.profile-open,.gallery-open) 
 .profile-sec>h3{font-family:"Archivo",sans-serif;font-weight:500;text-transform:uppercase;font-size:clamp(34px,4.5vw,52px);line-height:1.05;margin:0 0 32px;margin-bottom:28px}
 .profile-sec>h3 small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:15px;color:#5c5c58;font-weight:700;margin-left:12px;letter-spacing:.1em}
 .rows{border-top:1px solid #141414}
-/* 実績一覧：ジャンルは色付き●の印だけ（緑＝イラスト／黄＝デフォルメ／水色＝Live2D／グレー＝デザイン・その他）。
+/* 実績一覧：ジャンルは色付き●の印だけ（緑＝イラスト／黄＝デフォルメ／水色＝Live2D／白＝その他）。
    列には分けず、クライアント・名前・タイトル・内容を自然につないだ1行で示す（重複する名前・クライアントは繰り返さない）。●が2つ以上＝複数担当 */
 .works-note{font-size:12.5px;font-weight:700;letter-spacing:.1em;color:#5c5c58;margin:-8px 0 12px}
 .works-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:0 0 28px;font-size:12.5px;font-weight:700;color:#333;margin-bottom:24px}
@@ -333,7 +333,7 @@ body:is(.profile-open,.gallery-open) .hero,body:is(.profile-open,.gallery-open) 
 .dot.g{background:#3f9e4d}
 .dot.y{background:#f5e663}
 .dot.b{background:#6fd3d8}
-.dot.gr{background:#9a9890}
+.dot.gr{background:#fff}
 .rows.works{border-top:1px solid #141414}
 .wrow{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;padding:9px 4px;border-bottom:1px solid #d8d6cf;font-size:13.5px;line-height:1.6;color:#333;overflow-wrap:anywhere}
 .wrow .dots{display:flex;gap:4px;align-items:center;min-height:11px;margin-top:5px}
@@ -352,7 +352,7 @@ body:is(.profile-open,.gallery-open) .hero,body:is(.profile-open,.gallery-open) 
 .works-year[open] summary::after{content:"閉じる −"}
 .works-year summary:hover{background:#f5e663}
 .works-year .rows{margin-bottom:16px}
-/* 掲載情報：年で分けず1つの一覧にまとめ、年は各行の左に出す */
+/* 掲載情報：年で分けず1つの一覧にまとめ、年は切り替わる行だけ左に出す（同じ年の2件目以降は空欄） */
 .media-rows .wrow{grid-template-columns:48px minmax(0,1fr);padding:9px 4px}
 .media-year{font-family:"Archivo",sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.08em;color:#5c5c58;line-height:1.6}
 .link-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
@@ -1066,7 +1066,7 @@ html{scroll-behavior:auto}
 <div class="profile-sec activity-sec" id="activity">
 <h3 tabindex="-1">Activity<small>ナナメv の活動</small></h3>
 <div class="activity-text">
-<p>vlogや手帳の動画の投稿、お絵描き配信の他に、「おつかれベイビーズ」と「道草週間」としての音楽活動もしています。</p>
+<p>YouTubeでvlogや手帳の動画の投稿、お絵描き配信のほかに、「おつかれベイビーズ」と「道草週間」として音楽活動もしています。</p>
 <div class="activity-links">
 <a class="pill more" href="https://www.youtube.com/@7name_" rel="noopener">YouTubeチャンネルを見る　↗</a>
 <a class="pill more" href="https://www.youtube.com/@Otsukare_Babys" rel="noopener">おつかれベイビーズ YouTube　↗</a>
@@ -1173,8 +1173,8 @@ html{scroll-behavior:auto}
 <div class="profile-sec">
 <h3>Works List<small>実績一覧</small></h3>
 <p class="works-note">敬称略</p>
-<p class="works-legend"><span><i class="dot g" aria-hidden="true"></i>イラスト</span><span><i class="dot y" aria-hidden="true"></i>デフォルメ</span><span><i class="dot b" aria-hidden="true"></i>Live2D</span><span><i class="dot gr" aria-hidden="true"></i>デザイン・その他</span></p>
-<!-- 実績追加：wrowを1行コピー。●の色は g=イラスト / y=デフォルメ / b=Live2D / gr=デザイン・その他 -->
+<p class="works-legend"><span><i class="dot g" aria-hidden="true"></i>イラスト</span><span><i class="dot y" aria-hidden="true"></i>デフォルメ</span><span><i class="dot b" aria-hidden="true"></i>Live2D</span><span><i class="dot gr" aria-hidden="true"></i>その他</span></p>
+<!-- 実績追加：wrowを1行コピー。●の色は g=イラスト / y=デフォルメ / b=Live2D / gr=その他（白） -->
 <h4 class="works-sub">2026</h4>
 <div class="rows works">
 <div class="wrow"><span class="dots" role="img" aria-label="デフォルメ担当" title="デフォルメ担当"><i class="dot y" aria-hidden="true"></i></span><span class="w-line"><a href="https://x.com/paa_vtuber" rel="noopener"><b>僵尸パア</b><span aria-hidden="true"> ↗</span></a> 新モデル用デフォルメイラスト制作</span></div>
@@ -1338,28 +1338,28 @@ html{scroll-behavior:auto}
 <h3>Media<small>掲載情報</small></h3>
 <div class="rows media-rows">
 <div class="wrow"><span class="media-year">2026</span><span class="w-line"><a href="https://www.moguravr.com/vtuber-weekly-2026-08-10/" rel="noopener">この動画がすごい！ 今週のおすすめVTuber動画(～8月7日）<span aria-hidden="true"> ↗</span></a></span></div>
-<div class="wrow"><span class="media-year">2026</span><span class="w-line"><a href="https://www.moguravr.com/vtuber-weekly-2026-0203/" rel="noopener">この動画がすごい！ 今週のおすすめVTuber動画(～1月23日）<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year" aria-hidden="true"></span><span class="w-line"><a href="https://www.moguravr.com/vtuber-weekly-2026-0203/" rel="noopener">この動画がすごい！ 今週のおすすめVTuber動画(～1月23日）<span aria-hidden="true"> ↗</span></a></span></div>
 <div class="wrow"><span class="media-year">2025</span><span class="w-line"><a href="https://natalie.mu/comic/news/645701" rel="noopener">燃え尽きた吸血鬼が再び音楽の道へ！滝本竜彦が原案の音楽コメディ「キュージック！」 - コミックナタリー<span aria-hidden="true"> ↗</span></a></span></div>
 <div class="wrow"><span class="media-year">2024</span><span class="w-line"><a href="https://www.youtube.com/watch?v=ec_IAwG4fKE" rel="noopener">プロのLive2D添削！ #2　ゲスト:ナナメさん【#Live2DJUKU】<span aria-hidden="true"> ↗</span></a></span></div>
 <div class="wrow"><span class="media-year">2023</span><span class="w-line"><a href="https://www.moguravr.com/vtuber-weekly-23-10-8/" rel="noopener">この動画がすごい！今週のおすすめVTuber動画(～10月6日）<span aria-hidden="true"> ↗</span></a></span></div>
 <div class="wrow"><span class="media-year">2022</span><span class="w-line"><a href="https://www.youtube.com/live/x_l1ZOg4ZsE?si=uYnVXJVqaOog35OO" rel="noopener">【Live2D Creator’s Talk】VTuberのパパに聞く！ #8 ゲスト:ナナメさん[前編]【#Live2DJUKU】<span aria-hidden="true"> ↗</span></a></span></div>
-<div class="wrow"><span class="media-year">2022</span><span class="w-line"><a href="https://www.youtube.com/live/QiC4iVB-Wzk?si=G2qkBauFbKZK3TFI" rel="noopener">１周年記念　Live2Dクリエイター座談会 PART2【#Live2DJUKU】<span aria-hidden="true"> ↗</span></a></span></div>
-<div class="wrow"><span class="media-year">2022</span><span class="w-line"><a href="https://amzn.to/3WGJeHk" rel="noopener">VTuberスタイル 2022年12月号 連載企画『このLive2Dがすごい！！』<span aria-hidden="true"> ↗</span></a> / 記事掲載</span></div>
-<div class="wrow"><span class="media-year">2022</span><span class="w-line"><a href="https://twitter.com/V_Jump/status/1570683910094217216?s=20&t=BDfZR5WV3boiZuYfKdE-2g" rel="noopener">Vジャンプ11月特大号 VTuber特集 アメザリひらい<span aria-hidden="true"> ↗</span></a> / イラスト掲載</span></div>
-<div class="wrow"><span class="media-year">2022</span><span class="w-line">週刊少年ジャンプ25号 VTuber特集 アメザリひらい / イラスト掲載</span></div>
-<div class="wrow"><span class="media-year">2022</span><span class="w-line"><a href="https://www.moguravr.com/vtuber-weekly-22-7-4/" rel="noopener">この動画がすごい！今週のおすすめVTuber動画(7月15日～7月22日）<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year" aria-hidden="true"></span><span class="w-line"><a href="https://www.youtube.com/live/QiC4iVB-Wzk?si=G2qkBauFbKZK3TFI" rel="noopener">１周年記念　Live2Dクリエイター座談会 PART2【#Live2DJUKU】<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year" aria-hidden="true"></span><span class="w-line"><a href="https://amzn.to/3WGJeHk" rel="noopener">VTuberスタイル 2022年12月号 連載企画『このLive2Dがすごい！！』<span aria-hidden="true"> ↗</span></a> / 記事掲載</span></div>
+<div class="wrow"><span class="media-year" aria-hidden="true"></span><span class="w-line"><a href="https://twitter.com/V_Jump/status/1570683910094217216?s=20&t=BDfZR5WV3boiZuYfKdE-2g" rel="noopener">Vジャンプ11月特大号 VTuber特集 アメザリひらい<span aria-hidden="true"> ↗</span></a> / イラスト掲載</span></div>
+<div class="wrow"><span class="media-year" aria-hidden="true"></span><span class="w-line">週刊少年ジャンプ25号 VTuber特集 アメザリひらい / イラスト掲載</span></div>
+<div class="wrow"><span class="media-year" aria-hidden="true"></span><span class="w-line"><a href="https://www.moguravr.com/vtuber-weekly-22-7-4/" rel="noopener">この動画がすごい！今週のおすすめVTuber動画(7月15日～7月22日）<span aria-hidden="true"> ↗</span></a></span></div>
 <div class="wrow"><span class="media-year">2021</span><span class="w-line"><a href="https://www.inside-games.jp/article/2021/12/29/136042.html" rel="noopener">Live2Dの学習方法、案件獲得の経緯は？ 最前線で活躍するLive2Dプロクリエイター3人が語る【alive2021 レポート】 | インサイド<span aria-hidden="true"> ↗</span></a></span></div>
-<div class="wrow"><span class="media-year">2021</span><span class="w-line"><a href="https://youtu.be/iccpl_TaK94" rel="noopener">【alive 2021】Live2Dを仕事にする –Live2Dプロクリエイターはこうして生まれた！– #Live2D_alive2021<span aria-hidden="true"> ↗</span></a></span></div>
-<div class="wrow"><span class="media-year">2021</span><span class="w-line"><a href="https://media.muevo.jp/articles/8734" rel="noopener">おつかれベイビーズ　様々なクリエイティビティが生み出す、心を刺激する音楽<span aria-hidden="true"> ↗</span></a></span></div>
-<div class="wrow"><span class="media-year">2021</span><span class="w-line"><a href="https://www.moguravr.com/vtuber-weekly-21-10-4/" rel="noopener">この動画がすごい！今週のおすすめVTuber動画(10月16日～10月22日）<span aria-hidden="true"> ↗</span></a></span></div>
-<div class="wrow"><span class="media-year">2021</span><span class="w-line"><a href="https://www.moguravr.com/vtuber-weekly-31-3-2/" rel="noopener">この動画がすごい！今週のおすすめVTuber動画(3月6日～3月12日）<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year" aria-hidden="true"></span><span class="w-line"><a href="https://youtu.be/iccpl_TaK94" rel="noopener">【alive 2021】Live2Dを仕事にする –Live2Dプロクリエイターはこうして生まれた！– #Live2D_alive2021<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year" aria-hidden="true"></span><span class="w-line"><a href="https://media.muevo.jp/articles/8734" rel="noopener">おつかれベイビーズ　様々なクリエイティビティが生み出す、心を刺激する音楽<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year" aria-hidden="true"></span><span class="w-line"><a href="https://www.moguravr.com/vtuber-weekly-21-10-4/" rel="noopener">この動画がすごい！今週のおすすめVTuber動画(10月16日～10月22日）<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year" aria-hidden="true"></span><span class="w-line"><a href="https://www.moguravr.com/vtuber-weekly-31-3-2/" rel="noopener">この動画がすごい！今週のおすすめVTuber動画(3月6日～3月12日）<span aria-hidden="true"> ↗</span></a></span></div>
 <div class="wrow"><span class="media-year">2020</span><span class="w-line"><a href="https://note.com/live2dnote/n/nb7e759b362b6" rel="noopener">Live2Dクリエイター表彰プログラム 2020年7月分受賞者発表！｜Live2D公式<span aria-hidden="true"> ↗</span></a></span></div>
-<div class="wrow"><span class="media-year">2020</span><span class="w-line"><a href="https://vtub0.com/news/vtuber/38718" rel="noopener">ナナメ、レグナ、桜葉どらいぶ、樫野創音、鷹森ツヅルによる5人組バンド「おつかれベイビーズ」が結成 デビュー曲「夢の中へ」MVが公開 | V-Tuber ZERO<span aria-hidden="true"> ↗</span></a></span></div>
-<div class="wrow"><span class="media-year">2020</span><span class="w-line"><a href="https://www.moguravr.com/otsukare-babys-debut/" rel="noopener">レグナ・鷹森ツヅルら5人組VTuberバンド「おつかれベイビーズ」デビュー<span aria-hidden="true"> ↗</span></a></span></div>
-<div class="wrow"><span class="media-year">2020</span><span class="w-line"><a href="https://www.moguravr.com/maurun-vtuber-collabo/" rel="noopener">横スクロールランゲーム「MAURUN」MonsterZ MATE・魔宮ベルとコラボ<span aria-hidden="true"> ↗</span></a></span></div>
-<div class="wrow"><span class="media-year">2020</span><span class="w-line"><a href="https://www.moguravr.com/maurun-natori-sana/" rel="noopener">VTuberが制作のゲーム「MAURUN」と名取さながコラボ！<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year" aria-hidden="true"></span><span class="w-line"><a href="https://vtub0.com/news/vtuber/38718" rel="noopener">ナナメ、レグナ、桜葉どらいぶ、樫野創音、鷹森ツヅルによる5人組バンド「おつかれベイビーズ」が結成 デビュー曲「夢の中へ」MVが公開 | V-Tuber ZERO<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year" aria-hidden="true"></span><span class="w-line"><a href="https://www.moguravr.com/otsukare-babys-debut/" rel="noopener">レグナ・鷹森ツヅルら5人組VTuberバンド「おつかれベイビーズ」デビュー<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year" aria-hidden="true"></span><span class="w-line"><a href="https://www.moguravr.com/maurun-vtuber-collabo/" rel="noopener">横スクロールランゲーム「MAURUN」MonsterZ MATE・魔宮ベルとコラボ<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year" aria-hidden="true"></span><span class="w-line"><a href="https://www.moguravr.com/maurun-natori-sana/" rel="noopener">VTuberが制作のゲーム「MAURUN」と名取さながコラボ！<span aria-hidden="true"> ↗</span></a></span></div>
 <div class="wrow"><span class="media-year">2019</span><span class="w-line"><a href="https://note.com/live2dnote/n/nf51aae293ffd" rel="noopener">Live2Dクリエイター紹介#2 ナナメさん｜Live2D公式<span aria-hidden="true"> ↗</span></a></span></div>
-<div class="wrow"><span class="media-year">2019</span><span class="w-line"><a href="https://developer.aiming-inc.com/design/live2d-1/" rel="noopener">ゲーム「ゲシュタルト・オーディン」におけるLive2Dの活用<span aria-hidden="true"> ↗</span></a></span></div>
+<div class="wrow"><span class="media-year" aria-hidden="true"></span><span class="w-line"><a href="https://developer.aiming-inc.com/design/live2d-1/" rel="noopener">ゲーム「ゲシュタルト・オーディン」におけるLive2Dの活用<span aria-hidden="true"> ↗</span></a></span></div>
 <div class="wrow"><span class="media-year">2018</span><span class="w-line"><a href="https://youtu.be/njUkJToZJZQ?si=mCU7Qmdu45QzP3vO" rel="noopener">『Live2D Creative Awards 2018』<span aria-hidden="true"> ↗</span></a> / 最終候補作品選出・参加賞受賞</span></div>
 </div>
 </div>
