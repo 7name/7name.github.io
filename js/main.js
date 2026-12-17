@@ -2,7 +2,7 @@
 var gpTab='work',gpSub='all',gpVisible=[];
 var gpGrid=document.getElementById('gp-grid');
 var gpSubRow=document.getElementById('gp-sub');
-/* 色分けの種類：イラスト=緑／デフォルメ=黄色／Live2D=水色／マンガ・その他=白。
+/* 色分けの種類：イラスト=緑／デフォルメ=黄色／Live2D=水色／その他=白（マンガも白）。
    デフォルメはタグがないので、サムネイルで2〜3頭身・マスコット・SDのものをここで指定する */
 /* 金平あめ（w040・p027・p110）とザオ（p026）、ナナメバニー（p002）はデフォルメではない（2026-12-16 本人確認）。ナナメバニーはイラスト（緑） */
 /* 夜十神封魔 変化姿（w009）とアルランディス マスコット（w045）はデフォルメだが、絵は描いておらずLive2Dのみ担当のためデフォルメには入れず、Live2Dだけにする（2026-12-17 本人確認） */
@@ -30,10 +30,10 @@ function gpDateLabel(item){
 if(item.d){var p=item.d.split('-');return p[0]+'年'+parseInt(p[1],10)+'月'+parseInt(p[2],10)+'日';}
 return item.y||'';
 }
-/* 一覧キャプション用の短い日付 */
+/* 一覧キャプション用の短い日付：年別に並んでいるので月日だけ（詳細では年月日を出す） */
 function gpDateShort(item){
-if(item.d){var p=item.d.split('-');return p[0]+'.'+parseInt(p[1],10)+'.'+parseInt(p[2],10);}
-return item.y||'';
+if(item.d){var p=item.d.split('-');return parseInt(p[1],10)+'/'+parseInt(p[2],10);}
+return '';
 }
 /* 並び順のキー：月日まで分かるものはその日付、年のみのものはその年の最後（1月1日扱い） */
 function gpSortKey(item){
@@ -78,8 +78,8 @@ try{var u=new URL(url);host=u.hostname.replace(/^www\./,'');path=u.pathname;}cat
 if(/\.mp4($|\?)/i.test(url)||host.indexOf('prod-files')===0||host==='file.notion.com')return null;
 var m;
 if(host==='x.com'||host==='twitter.com'||host==='mobile.twitter.com'){
-m=path.match(/^\/([^\/]+)\/status\//);
-if(m)return m[1]==='7name_'?'告知ポスト（X）':'@'+m[1]+'のポスト（X）';
+/* Xのポスト（告知ポスト含む）へのボタンは出さない。ポスト自体は埋め込みで出す */
+if(/^\/[^\/]+\/status\//.test(path))return null;
 m=path.match(/^\/([^\/]+)\/?$/);
 if(m)return m[1]==='7name_'?'ナナメのX':'X（@'+m[1]+'）';
 return 'Xで見る';
@@ -139,7 +139,7 @@ return (item.desc||'').replace(/^[\s　]+/,'').replace(/[\s　]+$/,'');
    「イラスト：」の表記はリンクに含めず、別に表示する。
    対応するリンクは、作品のリンクの中でクレジットの並び順に現れるXプロフィール／pixiv
    （キャラクター本人のXより前に並んでいる） */
-var GP_CREDIT_RE=/(新衣装イラスト|ベースイラスト|イラスト|ベースモデル|装丁デザイン|音楽)：([^\s　]+)/g;
+var GP_CREDIT_RE=/(新衣装イラスト|ベースイラスト|イラスト|ベースモデル|装丁デザイン|音楽|原案|構成|著)：([^\s　]+)/g;
 /* 堕神ハデス（w125）はイラストレーターのリンクがなく、Xはキャラクター本人のものなので付けない */
 var GP_NO_CREDIT_LINK={w125:true};
 function gpCreditLinks(item){
@@ -280,8 +280,11 @@ b.title=item.t;
 b.setAttribute('aria-label',item.t+(item.y?'（'+gpDateLabel(item)+'・'+kindLabel+'）':'')+'を大きく見る');
 var img=document.createElement('img');
 img.className='thumb';
-/* 一覧も大きめの画像を使う（小さいサムネイルはガビガビになるため）。遅延読み込み */
-img.src=item.noimg?NO_IMAGE:'assets/gallery/'+item.id+'.webp';
+/* 一覧も大きめの画像を使う（小さいサムネイルはガビガビになるため）。遅延読み込み。
+   GIFアニメーションの作品（#お目覚めナナメ 2026-09-08）はカード状態でも再生する。
+   動きを減らす設定では静止画のサムネイルにする */
+var animatedGif=item.img&&/\.gif$/i.test(item.img)&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+img.src=item.noimg?NO_IMAGE:(animatedGif?item.img:(item.thumb||'assets/gallery/'+item.id+'.webp'));
 img.alt='';
 img.loading='lazy';
 img.decoding='async';
@@ -296,13 +299,12 @@ cap.appendChild(title);cap.appendChild(date);
 b.appendChild(img);
 var media=GP_MEDIA[item.id]||[];
 var hasVideo=media.some(function(m){return m[0]==='v'||m[0]==='y';})||!!gpYouTubeId(item);
-var hasTweet=media.some(function(m){return m[0]==='x';});
-if(hasVideo||hasTweet){
+if(hasVideo){
 var badge=document.createElement('span');
 badge.className='gp-badge';
-badge.textContent=hasVideo?'▶ 動画':'Xポスト';
+badge.textContent='▶ 動画';
 b.appendChild(badge);
-b.setAttribute('aria-label',item.t+(item.y?'（'+gpDateLabel(item)+'・'+kindLabel+'）':'')+(hasVideo?'、動画あり':'、Xポストあり')+'。大きく見る');
+b.setAttribute('aria-label',item.t+(item.y?'（'+gpDateLabel(item)+'・'+kindLabel+'）':'')+'、動画あり。大きく見る');
 }
 b.appendChild(cap);
 b.addEventListener('click',function(){openGalleryModal(item,b);});
@@ -571,11 +573,14 @@ if(e.key==='Escape')closeGalleryModal();
 else if(simpleList&&e.key==='ArrowLeft')stepSimple(-1);
 else if(simpleList&&e.key==='ArrowRight')stepSimple(1);
 });
-/* トップのギャラリーは詳細なし。画像だけ大きく出して、下の「<」「>」で移動できる */
+/* トップのギャラリーは詳細なし。画像だけ大きく出して、下の「<」「>」で移動できる。
+   動画（アップロードMP4）がある作品はカード状態でも無音・ループで自動再生し、
+   大きく開いたときも動画で出す（data-videoに動画パス、data-fullにポスター画像） */
 var repItems=Array.prototype.slice.call(document.querySelectorAll('#g-grid .work'));
 var repList=repItems.map(function(b){
 var img=b.querySelector('img');
-return{src:b.dataset.full||img.getAttribute('src'),alt:img.alt};
+var cap=b.querySelector('.cap>span');
+return{src:b.dataset.full||(img?img.getAttribute('src'):''),alt:img?img.alt:(cap?cap.textContent:''),video:b.dataset.video||null};
 });
 repItems.forEach(function(b,i){
 /* キャプションは1行省略なので、全文はホバーでも分かるようにする */
@@ -616,7 +621,7 @@ var refItems=Array.prototype.slice.call(document.querySelectorAll('#ref-grid but
 var refList=refItems.map(function(b){
 return{src:b.dataset.img,alt:b.dataset.ref,video:b.dataset.video||null};
 });
-/* 動きを減らす設定では、自動再生の動画（カテゴリーのLive2D）も止める */
+/* 動きを減らす設定では、自動再生の動画（ホームギャラリー・カテゴリーのLive2D）も止める */
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
 document.querySelectorAll('video[autoplay]').forEach(function(v){
 v.removeAttribute('autoplay');
@@ -807,7 +812,8 @@ toggle.classList.toggle('yellow',!open);
 if(e.detail>0)toggle.blur();
 });
 /* 相談文ビルダー：作りたいもの（用途）で設問が切り替わり、絵の形・動きなどの技術は設問の中で聞く。
-   記入欄はお名前・HP・SNSリンクと、最後のご相談内容。 */
+   記入欄はお名前・HP・SNSリンクと、最後のご相談内容。末尾のアンケートは任意で、
+   入力されたときだけ相談文に入れる（入力数のカウントにも入れない）。 */
 var BRANCH={
 'イラスト':{title:'イラストの内容',placeholder:'ご相談内容を記載ください',groups:[
 {key:'style',label:'使う絵（イラスト／デフォルメ）',options:['イラスト（通常頭身）','デフォルメイラスト','イラスト＋デフォルメ両方','未定・相談したい']},
@@ -895,7 +901,20 @@ updateBranchVisibility();
 updateSummaries();
 renderOutput();
 }
+/* 料金目安は大きな表にせず、02で選んだ項目のものだけを小さく出す（その他・未選択では出さない） */
+var PRICE_HINT={
+'イラスト':'通常頭身（全身） 3万円〜 ／ デフォルメ 5,000円〜',
+'配信画面に使える素材':'待機アニメーション 通常頭身4万円〜／デフォルメ2万円〜、配信中に出すアニメーション1点1万円〜',
+'VTuberデザイン＋お仕立て一式':'キャラクターデザイン＆原画（パーツ分け込み）10万円〜 + Live2Dモデリング 20万円〜',
+'Live2Dモデリング':'VTuber用配信モデリング 30万円〜 ／ その他 応相談'
+};
+function updatePriceHint(){
+var text=PRICE_HINT[bState.type]||'';
+document.getElementById('b-price').hidden=!text;
+document.getElementById('b-price-text').textContent=text;
+}
 function renderBranch(){
+updatePriceHint();
 var cfg=branchConfig();
 bBranch.textContent='';
 bBranchEmpty.hidden=!!cfg;
@@ -1269,7 +1288,7 @@ function groupSummary(group){
 return groupValueText(group,true);
 }
 function renderOutput(){
-var name=bVal('b-name'),url=bVal('b-url'),detail=bVal('b-detail'),budget=bVal('b-budget');
+var name=bVal('b-name'),url=bVal('b-url'),detail=bVal('b-detail'),budget=bVal('b-budget'),survey=bVal('b-survey');
 var cfg=branchConfig();
 var subjectParts=[];
 if(cfg){
@@ -1302,19 +1321,18 @@ lines.push(group.label.replace('（複数選べます）','')+'：'+groupValueTe
 });
 lines.push('');
 }
-/* 納品希望日は大まかな時期の選択肢に加えて、具体的な日付も入れられる。
-   両方ある場合は日付を主にして時期を括弧で添える */
+/* 納品希望日は日付か「急ぎではない／未定・相談したい」のどちらか一方 */
 var deadlineDateRaw=bVal('b-deadline-date');
 var deadlineText=bState.deadline;
 if(deadlineDateRaw){
 var dp=deadlineDateRaw.split('-');
-var deadlineDateText=dp.length===3?parseInt(dp[0],10)+'年'+parseInt(dp[1],10)+'月'+parseInt(dp[2],10)+'日':deadlineDateRaw;
-deadlineText=deadlineDateText+(bState.deadline?'（'+bState.deadline+'）':'');
+deadlineText=dp.length===3?parseInt(dp[0],10)+'年'+parseInt(dp[1],10)+'月'+parseInt(dp[2],10)+'日':deadlineDateRaw;
 }
 lines.push('納品希望日：'+(deadlineText||'（未選択）'));
 lines.push('ご予算：'+(budget||'（未記入）'),'');
 lines.push('ご相談内容：');
 lines.push(detail||'（未記入）');
+if(survey)lines.push('','きっかけとなった作品：'+survey);
 lines.push('','ご検討いただけますと幸いです。よろしくお願いいたします。');
 bOutput.value=lines.join('\n');
 var progress=document.getElementById('b-progress');
@@ -1335,15 +1353,25 @@ group.querySelectorAll('button').forEach(function(x){
 x.setAttribute('aria-pressed',!already&&x===b?'true':'false');
 });
 if(key==='type'){bState.answers={};bState.otherTexts={};renderBranch();}
+if(key==='deadline'&&!already)document.getElementById('b-deadline-date').value='';
 renderOutput();
 });
 });
 });
-['b-name','b-url','b-budget','b-detail','b-deadline-date'].forEach(function(id){
+['b-name','b-url','b-budget','b-detail','b-survey'].forEach(function(id){
 document.getElementById(id).addEventListener('input',renderOutput);
 });
-/* 日付入力はブラウザによってinputでなくchangeで知らせる場合がある */
-document.getElementById('b-deadline-date').addEventListener('change',renderOutput);
+/* 日付を入れたら「急ぎではない／未定・相談したい」の選択は外す。
+   日付入力はブラウザによってinputでなくchangeで知らせる場合があるため両方聞く */
+function onDeadlineDate(){
+if(document.getElementById('b-deadline-date').value){
+bState.deadline='';
+document.querySelectorAll('[data-group="deadline"] button').forEach(function(x){x.setAttribute('aria-pressed','false');});
+}
+renderOutput();
+}
+document.getElementById('b-deadline-date').addEventListener('input',onDeadlineDate);
+document.getElementById('b-deadline-date').addEventListener('change',onDeadlineDate);
 document.querySelectorAll('input[name="b-client"]').forEach(function(r){
 r.addEventListener('change',function(){
 bState.client=r.value;
@@ -1377,7 +1405,7 @@ document.getElementById('b-reset').addEventListener('click',function(){
 bState={type:'',client:'',answers:{},otherTexts:{},deadline:''};
 document.querySelectorAll('[data-group] button').forEach(function(b){b.setAttribute('aria-pressed','false');});
 document.querySelectorAll('input[name="b-client"]').forEach(function(r){r.checked=false;});
-['b-name','b-url','b-budget','b-detail','b-deadline-date'].forEach(function(id){document.getElementById(id).value='';});
+['b-name','b-url','b-budget','b-detail','b-deadline-date','b-survey'].forEach(function(id){document.getElementById(id).value='';});
 bNote.textContent='';
 renderBranch();
 renderOutput();
@@ -1660,7 +1688,7 @@ floatObserver.unobserve(entry.target);
 [
 '.about-art img',
 '.skill-item .icon img,.skill-item .icon video',
-'.g-grid .work img',
+'.g-grid .work img,.g-grid .work video',
 '.news-list .thumb',
 '.profile-icon img',
 '.ref-grid button'

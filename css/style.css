@@ -44,7 +44,7 @@ img.art,video.art{display:block;width:100%;height:100%;object-fit:cover;object-p
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(to top,rgba(20,20,20,.72),rgba(20,20,20,0));pointer-events:none}
 .hero-in{z-index:1;position:relative;width:100%;max-width:1240px;margin:0 auto;padding:0 var(--gutter) 48px}
 .hero .name{text-shadow:0 2px 18px rgba(20,20,20,.45);font-family:"Zen Kaku Gothic New","Archivo",sans-serif;font-size:clamp(44px,8vw,96px);letter-spacing:.01em;font-weight:500;color:#fff;margin:0 0 24px;line-height:1.05}
-.g-grid .work img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;display:block}
+.g-grid .work img,.g-grid .work video{width:100%;height:100%;object-fit:cover;object-position:50% 32%;display:block}
 .gp-item img.thumb{flex:1;min-height:0;width:100%;object-fit:cover;object-position:50% 32%;display:block;background:#3a3a3a}
 .g-modal .dialog img.big,.news-modal .dialog img.big{display:block;width:100%;height:auto;max-height:64dvh;object-fit:contain;background:#fff;border:1px solid #141414;margin-bottom:16px}
 .news-modal .dialog img.big{max-height:50dvh;margin-bottom:24px}
@@ -80,7 +80,7 @@ img.art,video.art{display:block;width:100%;height:100%;object-fit:cover;object-p
 /* トップ：メインビジュアル1枚 */
 .hero{position:relative;border-bottom:1px solid #141414;background:#3a3a3a;color:#f2f1ed;min-height:560px;height:calc(100svh - 58px);display:flex;align-items:flex-end;overflow:hidden}
 .hero-in::before{content:"ILLUSTRATOR / LIVE2D";display:block;font-size:12px;font-weight:700;letter-spacing:.28em;margin-bottom:10px;color:rgba(255,255,255,.85)}
-.hero .name span{font-family:"Archivo",sans-serif;font-size:.55em;letter-spacing:0}
+.hero .name .name-en{font-family:"Archivo",sans-serif;font-size:.55em;letter-spacing:0}
 .hero .btns{display:flex;gap:12px;justify-content:flex-start;flex-wrap:wrap;align-items:stretch}
 /* Profile */
 .about{border-bottom:1px solid #141414;padding:var(--section-y) 0}
@@ -99,7 +99,7 @@ img.art,video.art{display:block;width:100%;height:100%;object-fit:cover;object-p
 .skill-item::before{content:"CATEGORY 01";font-size:11.5px;font-weight:700;letter-spacing:.24em;padding:12px var(--card-x);border-bottom:1px solid #141414}
 .skill-item:nth-child(2)::before{content:"CATEGORY 02"}
 .skill-item:nth-child(3)::before{content:"CATEGORY 03"}
-.skill-item .icon{width:100%;height:180px;margin:0;border-bottom:1px solid #141414;font-size:12px}
+.skill-item .icon{width:100%;height:240px;margin:0;border-bottom:1px solid #141414;font-size:12px}
 .skill-item h3{margin:0;padding:24px var(--card-x) 0;font-size:29px;line-height:1.25;font-weight:700}
 .skill-item h3:first-of-type{font-family:"Archivo","Zen Kaku Gothic New",sans-serif;font-weight:500;text-transform:uppercase}
 .skill-item p{margin:0;padding:12px var(--card-x) 24px;font-size:14px;color:#444}
@@ -208,7 +208,7 @@ body.modal-open{overflow:hidden}
 .chips button:hover{background:#f5e663}
 .chips button[aria-pressed="true"]{background:#141414;color:#f2f1ed}
 /* ジャンルボタン：上段3つ・下段2つで両端をそろえる（6分割グリッド）。
-   分類は左上の色付き●で示す（実績一覧と同じ色：緑＝イラスト／黄＝デフォルメ／水色＝Live2D／グレー＝その他）。
+   分類は左上の色付き●で示す（実績一覧と同じ色：緑＝イラスト／黄＝デフォルメ／水色＝Live2D／白＝その他）。
    ●が複数＝複数組み合わせで横並び。文字は●の下から始めて色と被らないようにする */
 .type-chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .type-chips button{grid-column:span 2;position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px;text-align:left;line-height:1.45;min-height:84px;padding:28px 42px 12px 14px;font-size:14px}
@@ -220,6 +220,12 @@ body.modal-open{overflow:hidden}
 /* 選択の印：右端の四角。未選択は空の枠、選択中は黄色地に✓（場所は常に確保して文字が動かないようにする） */
 .type-chips button::after{content:"✓";position:absolute;transform:translateY(-50%);border:1px solid #141414;display:grid;place-items:center;font-weight:700;line-height:1;color:transparent;right:10px;top:50%;width:20px;height:20px;font-size:11px}
 .type-chips button[aria-pressed="true"]::after{background:#f5e663;border-color:#f5e663;color:#141414}
+/* 料金目安：02で依頼したいものを選んだときだけ、その項目の目安を小さく出す */
+.b-price{margin-top:12px;border:1px solid #d8d6cf;background:#fff;padding:10px 14px}
+.b-price[hidden]{display:none}
+.b-price-main{margin:0;font-size:13.5px;font-weight:700;line-height:1.6;color:#141414}
+.b-price-label{font-size:11px;font-weight:700;letter-spacing:.14em;color:#5c5c58;margin-right:12px}
+.b-price-note{margin:4px 0 0;font-size:11.5px;line-height:1.65;color:#5c5c58}
 @media(max-width:1100px) and (min-width:861px){
 .type-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
 .type-chips button{grid-column:span 1}
@@ -279,7 +285,7 @@ body:is(.profile-open,.gallery-open) .hero,body:is(.profile-open,.gallery-open) 
 .profile-sec>h3{font-family:"Archivo",sans-serif;font-weight:500;text-transform:uppercase;font-size:clamp(34px,4.5vw,52px);line-height:1.05;margin:0 0 32px;margin-bottom:28px}
 .profile-sec>h3 small{font-family:"Zen Kaku Gothic New",sans-serif;font-size:15px;color:#5c5c58;font-weight:700;margin-left:12px;letter-spacing:.1em}
 .rows{border-top:1px solid #141414}
-/* 実績一覧：ジャンルは色付き●の印だけ（緑＝イラスト／黄＝デフォルメ／水色＝Live2D／グレー＝デザイン・その他）。
+/* 実績一覧：ジャンルは色付き●の印だけ（緑＝イラスト／黄＝デフォルメ／水色＝Live2D／白＝その他）。
    列には分けず、クライアント・名前・タイトル・内容を自然につないだ1行で示す（重複する名前・クライアントは繰り返さない）。●が2つ以上＝複数担当 */
 .works-note{font-size:12.5px;font-weight:700;letter-spacing:.1em;color:#5c5c58;margin:-8px 0 12px}
 .works-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:0 0 28px;font-size:12.5px;font-weight:700;color:#333;margin-bottom:24px}
@@ -288,7 +294,7 @@ body:is(.profile-open,.gallery-open) .hero,body:is(.profile-open,.gallery-open) 
 .dot.g{background:#3f9e4d}
 .dot.y{background:#f5e663}
 .dot.b{background:#6fd3d8}
-.dot.gr{background:#9a9890}
+.dot.gr{background:#fff}
 .rows.works{border-top:1px solid #141414}
 .wrow{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;padding:9px 4px;border-bottom:1px solid #d8d6cf;font-size:13.5px;line-height:1.6;color:#333;overflow-wrap:anywhere}
 .wrow .dots{display:flex;gap:4px;align-items:center;min-height:11px;margin-top:5px}
@@ -307,7 +313,7 @@ body:is(.profile-open,.gallery-open) .hero,body:is(.profile-open,.gallery-open) 
 .works-year[open] summary::after{content:"閉じる −"}
 .works-year summary:hover{background:#f5e663}
 .works-year .rows{margin-bottom:16px}
-/* 掲載情報：年で分けず1つの一覧にまとめ、年は各行の左に出す */
+/* 掲載情報：年で分けず1つの一覧にまとめ、年は切り替わる行だけ左に出す（同じ年の2件目以降は空欄） */
 .media-rows .wrow{grid-template-columns:48px minmax(0,1fr);padding:9px 4px}
 .media-year{font-family:"Archivo",sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.08em;color:#5c5c58;line-height:1.6}
 .link-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
@@ -520,6 +526,7 @@ html{scroll-behavior:auto}
 .hero .btns{flex-direction:column;align-items:stretch}
 .hero .btns .pill{justify-content:center;text-align:center}
 .status{justify-content:center}
+.combo-row p,.combo-action{grid-column:auto}
 }
 @media (hover:none){
 /* タッチ端末ではタップ後にホバー色が残らないようにする */
@@ -561,7 +568,7 @@ html{scroll-behavior:auto}
 .skill-item .icon img.art{object-position:50% 10%}
 .skill-item .icon video.art{object-position:50% 15%}
 .hero .btns .pill{display:inline-flex;align-items:center}
-/* ギャラリー色分け：キャプション帯の色で分ける（イラスト=緑／デフォルメ=黄色／Live2D=水色／マンガ・その他=白。グレーは見辛いため使わない） */
+/* ギャラリー色分け：キャプション帯の色で分ける（イラスト=緑／デフォルメ=黄色／Live2D=水色／その他=白。マンガも白だが、案内は「その他」だけにする。グレーは見辛いため使わない） */
 .gp-legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px;font-weight:700;letter-spacing:.06em;margin:20px 0 28px}
 .gp-legend span{display:inline-flex;align-items:center;gap:8px}
 .gp-legend i{width:18px;height:12px;border:1px solid #141414;display:inline-block}
@@ -621,8 +628,7 @@ html{scroll-behavior:auto}
 .g-nav:hover{background:transparent;color:#f5e663}
 .g-nav:focus-visible,.g-modal .dialog.simple .close:focus-visible{outline-color:#f5e663}
 .g-nav[hidden]{display:none}
-/* ギャラリー：マンガの色 */
-.gp-legend .k-manga i{background:#fff}
+/* ギャラリー：マンガの色（その他と同じ白。色分け案内には出さない） */
 .gp-item.k-manga .cap{background:#fff;color:#141414}
 .b-text{font:inherit;font-size:16px;font-weight:500;border:1px solid #141414;border-radius:0;padding:14px 16px;background:#fff;min-height:52px;width:100%;color:#141414}
 .b-checks{border:1px solid #141414;background:#fff}
@@ -668,9 +674,18 @@ html{scroll-behavior:auto}
 .chips+.b-sublabel{margin-top:20px}
 .b-fields input,.b-fields textarea,.b-text{padding:10px 12px;min-height:44px}
 .b-deadline-label{margin-top:20px}
-.b-deadline-date{margin-top:12px}
+.b-deadline-date{margin-top:0}
+.b-deadline-chips{margin-top:12px}
+/* 日付入力はスマホ（特にiOS）で固有の最小幅を持ち、枠からはみ出しやすい。
+   ラベル・入力欄とも縮小を許可し、入力欄は親の幅を超えないようにする */
+.b-deadline-date label{min-width:0}
+.b-deadline-date input[type="date"]{display:block;min-width:0;max-width:100%}
+.b-deadline-date input[type="date"]::-webkit-date-and-time-value{text-align:left}
 .b-budget{margin-top:20px}
 .b-consult{margin-top:20px}
+.b-survey{margin-top:20px}
+/* アンケートの質問は文章なので、短い項目名用の字間・小ささは使わない */
+.b-fields label.survey-label{letter-spacing:normal;font-size:13px;line-height:1.6}
 /* 03の設問枠同士は間隔をなくし、境界線を共有してつながったグループとして見せる */
 .b-group+.b-group{margin-top:-1px}
 .b-group-body{padding:14px 12px}
@@ -692,6 +707,8 @@ html{scroll-behavior:auto}
 .type-chips button{padding:26px 40px 12px 12px}
 .type-chips .type-dots{left:12px;top:11px}
 .b-preview .head{padding:10px 14px}
+/* iOSの日付入力は標準の見た目のままだと幅指定を無視してはみ出すため、スマホでは標準表示を外す（タップで日付選択は開く） */
+.b-deadline-date input[type="date"]{-webkit-appearance:none;appearance:none}
 .b-preview textarea{padding:14px;min-height:380px}
 .b-preview .foot{padding:14px}
 }
@@ -701,6 +718,7 @@ html{scroll-behavior:auto}
 .type-chips .type-dots{left:14px;top:12px}
 }
 /* ===== アニメーション演出（控えめに） =====
+   トップ 肩書→名前（1文字ずつ）→ボタン→受付状況の順に、少しずつ遅れてふわっと出る
    3 画像がスクロールで下から浮かびながら順番に出る（ギャラリー以外も）
    4 ページ切り替え時に色面が斜めにすっと通る
    5 ボタンに触れると色が左から満ちる
@@ -709,6 +727,17 @@ html{scroll-behavior:auto}
    枠の中の画像（プロフィール・できること）は、枠からはみ出さないよう切り取る */
 .float-in{opacity:0;transform:translateY(18px)}
 .float-in.inview{opacity:1;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.22,.61,.36,1)}
+/* トップ：肩書（::before）→名前1文字ずつ→(naname)→ご依頼ボタン→受付状況。
+   全体で約1.3秒で出そろう控えめな速度・動き。名前の読み上げはpのaria-labelでまとめる */
+@keyframes hero-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero-in::before{animation:hero-rise .5s cubic-bezier(.22,.61,.36,1) .05s both}
+.hero .name .name-ch,.hero .name .name-en{display:inline-block;animation:hero-rise .5s cubic-bezier(.22,.61,.36,1) both}
+.hero .name .name-ch:nth-child(1){animation-delay:.22s}
+.hero .name .name-ch:nth-child(2){animation-delay:.31s}
+.hero .name .name-ch:nth-child(3){animation-delay:.4s}
+.hero .name .name-en{animation-delay:.55s}
+.hero .btns .pill{animation:hero-rise .5s cubic-bezier(.22,.61,.36,1) .7s both}
+.hero .btns .status{animation:hero-rise .5s cubic-bezier(.22,.61,.36,1) .8s both}
 .about-art,.profile-icon,.skill-item .icon{overflow:hidden}
 /* 4：緑の色面が斜め（-12度）に左から入り、画面の半分を過ぎてから黄色の色面が追従してくる。
    どちらも途中で止まらず、左の画面外から右の画面外まで一気に流れて抜けていく
@@ -744,11 +773,13 @@ html{scroll-behavior:auto}
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 .float-in{opacity:1;transform:none;transition:none}
+.hero-in::before,.hero .name .name-ch,.hero .name .name-en,.hero .btns .pill,.hero .btns .status{animation:none}
 .page-wipe{display:none}
 .pill,.snav :is(a,.nav-link):not(.logo),.sfoot nav :is(a,.nav-link),.sfoot .cta{transition:none}
 .pill::before,.snav :is(a,.nav-link):not(.logo)::before,.sfoot nav :is(a,.nav-link)::before,.sfoot .cta::before{transition:none}
 }
 @media print{
 .float-in{opacity:1;transform:none}
+.hero-in::before,.hero .name .name-ch,.hero .name .name-en,.hero .btns .pill,.hero .btns .status{animation:none}
 .page-wipe{display:none}
 }
