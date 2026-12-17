@@ -123,8 +123,6 @@ img.art,video.art{display:block;width:100%;height:100%;object-fit:cover;object-p
 .combo-row p{grid-column:2;margin:0;font-size:13.5px;color:#5c5c58;line-height:1.7}
 /* 配信素材ページ（入口は「できること」の組み合わせ欄の中）。頭の説明は置かず、01の待機・ED画面から始める */
 .asset-demo{padding:0 var(--card-x) 24px}
-.demo-note{max-width:920px;margin:0 auto 16px;font-size:14.5px;color:#444}
-.demo-note b{color:#141414;margin-right:12px}
 .stream{overflow:hidden;background:#fff;max-width:920px;margin:0 auto;border:1px solid #141414}
 .stream .bar{display:flex;gap:6px;align-items:center;padding:12px 16px;border-bottom:1px solid #141414;font-size:12px;letter-spacing:.1em;color:#5c5c58;font-weight:700;text-transform:uppercase}
 .stream .bar i{width:9px;height:9px;border:1px solid #141414;border-radius:50%}
@@ -181,6 +179,13 @@ img.art,video.art{display:block;width:100%;height:100%;object-fit:cover;object-p
 .asset-pair img{aspect-ratio:54/43}
 .asset-trio img.contain{object-fit:contain}
 .asset-trio img.bare,.asset-pair img.bare{width:min(74%,210px);height:auto;aspect-ratio:auto;border:none;background:transparent;align-self:center;justify-self:center}
+/* 静止画デフォルメは作例シート全体を見せるため、文章と画像を左右に分ける */
+.asset-split{display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr);align-items:stretch}
+.asset-copy{display:flex;flex-direction:column;justify-content:center;padding:32px 0}
+.asset-copy p{margin:0;padding:12px var(--card-x) 0;font-size:14.5px;color:#444;line-height:1.85}
+.asset-example{margin:0;border-left:1px solid #141414;background:#fff;min-width:0}
+.asset-example img{display:block;width:100%;height:auto}
+.asset-example figcaption{border-top:1px solid #141414;padding:10px 16px;font-size:12.5px;font-weight:700;line-height:1.6;color:#444}
 @keyframes pop-in{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}
 .more-row{text-align:center;margin-top:40px}
 /* Gallery（トップ：代表作だけ大きく） */
@@ -296,6 +301,7 @@ body.modal-open{overflow:hidden}
 .b-sublabel{margin:0 0 12px;font-weight:700;letter-spacing:.14em;color:#5c5c58;margin-bottom:8px;font-size:11.5px}
 .b-empty{margin:0;color:#5c5c58;font-size:13px;line-height:1.7}
 .b-branch-note{margin:0 0 20px;font-weight:700;color:#5c5c58;line-height:1.7;margin-bottom:14px;font-size:12px}
+.b-branch-note .text-link{color:#141414}
 .b-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .b-fields>*{min-width:0}
 .b-fields label{font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#141414;display:flex;flex-direction:column;font-size:11.5px;gap:6px}
@@ -605,6 +611,10 @@ html{scroll-behavior:auto}
 .asset-trio{gap:4px;margin:0 12px 20px}
 .asset-trio img.bare{width:100%}
 .asset-pair{gap:8px;margin:0 var(--card-x) 20px}
+.asset-split{grid-template-columns:minmax(0,1fr)}
+.asset-copy{padding:0 0 20px}
+.asset-copy p{padding-top:12px}
+.asset-example{border-left:none;border-top:1px solid #141414}
 .streampop{right:12px;top:12px}
 }
 @media (hover:none){
@@ -715,7 +725,7 @@ html{scroll-behavior:auto}
 .b-checks{border:1px solid #141414;background:#fff}
 .b-check+.b-check{border-top:1px solid #141414}
 .b-check-head{display:flex;align-items:center;cursor:pointer;font-weight:700;line-height:1.5;padding:12px;gap:10px;font-size:14px;min-height:46px}
-.b-check-head input,.b-check-item input{flex:none;accent-color:#141414;margin:0;cursor:pointer;width:18px;height:18px}
+.b-check-head input,.b-check-item input{flex:none;accent-color:#141414;margin:2px 0 0;cursor:pointer;width:18px;height:18px}
 .b-check.open>.b-check-head{background:#f5e663}
 .b-check-body[hidden]{display:none}
 .b-check-items{display:flex;flex-wrap:wrap;gap:6px 18px}
@@ -770,18 +780,26 @@ html{scroll-behavior:auto}
 /* 03の設問枠同士は間隔をなくし、境界線を共有してつながったグループとして見せる */
 .b-group+.b-group{margin-top:-1px}
 .b-group-body{padding:14px 12px}
-.b-check-body{padding:2px 12px 14px 40px}
+/* 配信素材の選択欄は枠が二重になるので、外枠との間は上下左右とも12pxにそろえる。
+   開いた中身も上だけ詰まらないよう余白を均し、左の字下げは少し浅くして入力欄の幅を確保する */
+.b-group-body:has(>.b-checks){padding:12px}
+.b-check-body{padding:8px 12px 12px 32px}
 .b-check-sub{margin-top:12px}
 .b-check-sub .b-sublabel{margin-bottom:6px}
-.b-other{margin-top:10px}
+.b-other{margin-top:12px}
+.b-check-body>.b-other:first-child{margin-top:0}
 .b-other .b-sublabel{margin-bottom:6px}
+.b-count-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.b-count-row .b-text{width:140px;max-width:100%}
+.b-count-row .b-text:disabled{background:#f2f1ed;color:#5c5c58}
+.b-count-unit{font-weight:700;font-size:13.5px}
 .b-preview .mail-addr .addr{font-size:17px}
 @media(max-width:860px){
 #form-panel{margin-top:20px}
 .builder{grid-template-columns:minmax(0,1fr);gap:24px}
 .b-step{margin-bottom:24px}
 .b-step+.b-step{padding-top:20px}
-.b-check-body{padding-left:40px}
+.b-check-body{padding-left:28px}
 .type-chips button::after{right:9px;width:20px;height:20px}
 .chips button{padding:9px 14px;font-size:13px}
 /* 作りたいものは左上の●の分だけ文字を下へ（上の.chips共通指定に上書きされないよう後ろに置く） */

@@ -673,6 +673,8 @@ b.addEventListener('click',closeGallery);
 /* 配信素材ページの開閉（Profile詳細・Galleryと同じく、戻ると元の位置へ復帰） */
 var animMore=document.getElementById('anim-more');
 var savedAnimScrollY=0;
+/* 戻ったときにフォーカスを返す先（Moreボタン／お問い合わせの「こちらから」） */
+var animReturnFocus=animMore;
 function openAnim(){
 if(document.body.classList.contains('anim-open')){cancelPendingWipeSwap();openAnimNow();return;}
 pageWipe(openAnimNow);
@@ -700,9 +702,9 @@ function closeAnimNow(){
 document.body.classList.remove('anim-open');
 animMore.setAttribute('aria-expanded','false');
 instantScrollTo(savedAnimScrollY);
-animMore.focus({preventScroll:true});
+animReturnFocus.focus({preventScroll:true});
 }
-animMore.addEventListener('click',openAnim);
+animMore.addEventListener('click',function(){animReturnFocus=animMore;openAnim();});
 document.querySelector('[data-anim-contact]').addEventListener('click',function(){
 pageWipe(function(){
 document.body.classList.remove('profile-open','gallery-open','anim-open','modal-open');
@@ -885,12 +887,13 @@ var BRANCH={
 {key:'range',label:'作画範囲',options:['顔アップ','バストアップ','腰上','全身','未定・相談したい']},
 {key:'background',label:'背景',options:['背景あり','簡易背景','背景なし（透過）','未定・相談したい']}
 ]},
-'配信画面に使える素材':{title:'配信素材の内容',note:'配信素材はイラスト・デフォルメ・Live2Dを組み合わせて作れます。作りたいものをチェックすると、詳しい選択肢が出ます。',placeholder:'ご相談内容を記載ください',groups:[
+'配信画面に使える素材':{title:'配信素材の内容',note:'配信画面に使える素材についてはこちらから。作りたいものをチェックすると詳しい選択肢が出ます。',noteLink:{text:'こちらから',page:'anim'},placeholder:'ご相談内容を記載ください',groups:[
 {key:'use',label:'作りたい素材（複数選べます）',type:'checks',categories:[
 {key:'waiting',label:'待機画面／ED画面',items:['待機画面','ED画面'],sub:{key:'style',label:'使う絵',options:['デフォルメイラスト','イラスト（通常頭身）','イラスト＋デフォルメ両方','未定・相談したい']}},
-{key:'comment',label:'配信中の画面演出',items:['スパチャ','メンバー加入','初見コメント','その他']},
-{key:'anim',label:'用途に応じたアニメーション',type:'check-text',placeholder:'例：チャンネル登録誘導アニメーション、離席中のアニメーション、画面の隅に置いておくアニメーション など'},
-{key:'stamp',label:'スタンプ・カスタム絵文字',items:['メンバーシップスタンプ','カスタム絵文字','その他']}
+{key:'comment',label:'配信中の画面演出',items:['スパチャ','メンバー加入','初見コメント','チャンネル登録','その他']},
+{key:'anim',label:'用途に応じたアニメーション',type:'check-text',placeholder:'使用用途をご記載ください'},
+{key:'thumbnail',label:'サムネやショートで使えるデフォルメイラスト',count:{label:'点数',placeholder:'例：3'},detail:{label:'差分の詳細（分かれば）',placeholder:'差分の内容が分かればご記入ください（例：笑顔・泣き顔・怒り顔）'}},
+{key:'stamp',label:'スタンプ・カスタム絵文字',items:['メンバーシップスタンプ','カスタム絵文字','その他'],count:{label:'点数',placeholder:'例：10'},detail:{label:'差分の詳細（分かれば）',placeholder:'差分の内容が分かればご記入ください（例：笑顔・泣き顔・怒り顔）'}}
 ]}
 ]},
 'VTuberデザイン＋お仕立て一式':{title:'お仕立ての内容',placeholder:'ご相談内容を記載ください',groups:[
@@ -988,7 +991,24 @@ if(!cfg)return;
 if(cfg.note){
 var note=document.createElement('p');
 note.className='b-branch-note';
+/* 説明文の一部（「こちらから」）だけを、配信素材ページへのリンクにする */
+var linkAt=cfg.noteLink?cfg.note.indexOf(cfg.noteLink.text):-1;
+if(linkAt>=0){
+note.appendChild(document.createTextNode(cfg.note.slice(0,linkAt)));
+var noteLink=document.createElement('a');
+noteLink.className='text-link';
+noteLink.href='#anim-page';
+noteLink.textContent=cfg.noteLink.text;
+noteLink.addEventListener('click',function(e){
+e.preventDefault();
+animReturnFocus=noteLink;
+openAnim();
+});
+note.appendChild(noteLink);
+note.appendChild(document.createTextNode(cfg.note.slice(linkAt+cfg.noteLink.text.length)));
+}else{
 note.textContent=cfg.note;
+}
 bBranch.appendChild(note);
 }
 cfg.groups.forEach(function(group){
@@ -1096,7 +1116,8 @@ cbody.hidden=!state[cat.key];
 row.classList.toggle('open',!!state[cat.key]);
 var items=document.createElement('div');
 items.className='b-check-items';
-cat.items.forEach(function(item){
+/* サムネ・ショート用デフォルメのように用途チェックがなく、点数と差分の詳細だけのものもある */
+(cat.items||[]).forEach(function(item){
 var lab=document.createElement('label');
 lab.className='b-check-item';
 var cb=document.createElement('input');
@@ -1116,9 +1137,9 @@ var tx=document.createElement('span');tx.textContent=item;
 lab.appendChild(cb);lab.appendChild(tx);
 items.appendChild(lab);
 });
-cbody.appendChild(items);
+if(cat.items&&cat.items.length)cbody.appendChild(items);
 var otherWrap=null,otherInput=null;
-if(cat.items.indexOf('その他')>=0){
+if(cat.items&&cat.items.indexOf('その他')>=0){
 otherWrap=document.createElement('div');
 otherWrap.className='b-other';
 var otherLabel=document.createElement('p');
@@ -1138,6 +1159,80 @@ otherWrap.appendChild(otherLabel);
 otherWrap.appendChild(otherInput);
 otherWrap.hidden=!(state[cat.key]&&state[cat.key].items.indexOf('その他')>=0);
 cbody.appendChild(otherWrap);
+}
+/* サムネ・ショート用デフォルメとスタンプ・カスタム絵文字のように点数が分かれるものは、
+   「点数」の入力欄と、イラストの差分と同じ「差分の詳細」の記入欄をそれぞれ出す */
+var countInput=null,countUndecidedBox=null;
+if(cat.count){
+var countWrap=document.createElement('div');
+countWrap.className='b-other';
+var countLabel=document.createElement('p');
+countLabel.className='b-sublabel';
+countLabel.textContent=cat.count.label;
+var countRow=document.createElement('div');
+countRow.className='b-count-row';
+countInput=document.createElement('input');
+countInput.className='b-text';
+countInput.type='number';
+countInput.min='1';
+countInput.step='1';
+countInput.inputMode='numeric';
+countInput.placeholder=cat.count.placeholder||'';
+countInput.setAttribute('aria-label',cat.label+'：'+cat.count.label);
+countInput.value=(state[cat.key]&&state[cat.key].count)||'';
+countInput.addEventListener('input',function(){
+if(!state[cat.key])state[cat.key]={items:[],sub:''};
+state[cat.key].count=countInput.value;
+refreshBuilder();
+});
+var countUnit=document.createElement('span');
+countUnit.className='b-count-unit';
+countUnit.textContent='点';
+countRow.appendChild(countInput);
+countRow.appendChild(countUnit);
+/* 点数が決まっていない場合は「未定・相談したい」も選べる（選ぶと数値入力は無効になる） */
+var undecidedLabel=document.createElement('label');
+undecidedLabel.className='b-check-item';
+countUndecidedBox=document.createElement('input');
+countUndecidedBox.type='checkbox';
+countUndecidedBox.setAttribute('aria-label',cat.label+'：点数は未定・相談したい');
+countUndecidedBox.checked=!!(state[cat.key]&&state[cat.key].countUndecided);
+countInput.disabled=countUndecidedBox.checked;
+countUndecidedBox.addEventListener('change',function(){
+if(!state[cat.key])state[cat.key]={items:[],sub:''};
+state[cat.key].countUndecided=countUndecidedBox.checked;
+countInput.disabled=countUndecidedBox.checked;
+refreshBuilder();
+});
+var undecidedText=document.createElement('span');
+undecidedText.textContent='未定・相談したい';
+undecidedLabel.appendChild(countUndecidedBox);
+undecidedLabel.appendChild(undecidedText);
+countRow.appendChild(undecidedLabel);
+countWrap.appendChild(countLabel);
+countWrap.appendChild(countRow);
+cbody.appendChild(countWrap);
+}
+var detailInput=null;
+if(cat.detail){
+var detailWrap=document.createElement('div');
+detailWrap.className='b-other';
+var detailLabel=document.createElement('p');
+detailLabel.className='b-sublabel';
+detailLabel.textContent=cat.detail.label;
+detailInput=document.createElement('input');
+detailInput.className='b-text';
+detailInput.placeholder=cat.detail.placeholder||'';
+detailInput.setAttribute('aria-label',cat.label+'：'+cat.detail.label);
+detailInput.value=(state[cat.key]&&state[cat.key].detail)||'';
+detailInput.addEventListener('input',function(){
+if(!state[cat.key])state[cat.key]={items:[],sub:''};
+state[cat.key].detail=detailInput.value;
+refreshBuilder();
+});
+detailWrap.appendChild(detailLabel);
+detailWrap.appendChild(detailInput);
+cbody.appendChild(detailWrap);
 }
 if(cat.sub){
 var subWrap=document.createElement('div');
@@ -1176,6 +1271,9 @@ items.querySelectorAll('input').forEach(function(x){x.checked=false;});
 cbody.querySelectorAll('.b-radio-items input').forEach(function(x){x.checked=false;});
 if(otherWrap)otherWrap.hidden=true;
 if(otherInput)otherInput.value='';
+if(countInput){countInput.value='';countInput.disabled=false;}
+if(countUndecidedBox)countUndecidedBox.checked=false;
+if(detailInput)detailInput.value='';
 }
 cbody.hidden=!headBox.checked;
 row.classList.toggle('open',headBox.checked);
@@ -1297,7 +1395,8 @@ if(group.type==='checks')return !!(cur&&Object.keys(cur).length);
 if(group.multi)return group.optional?true:!!(cur&&cur.length);
 return !!cur;
 }
-/* 計◯点：配信素材はチェックした素材の数、差分は選んだ差分の種類の数 */
+/* 計◯点：配信素材はチェックした素材の数、差分は選んだ差分の種類の数。
+   点数を入力した素材（サムネ・ショート用／スタンプ）は、その点数を数える */
 function groupCount(group){
 var cur=bState.answers[group.key];
 if(group.type==='checks'){
@@ -1305,6 +1404,10 @@ if(!cur)return 0;
 return Object.keys(cur).reduce(function(n,k){
 var cat=group.categories.filter(function(c){return c.key===k;})[0];
 if(cat&&cat.type==='check-text')return n+1;
+if(cat&&cat.count&&cur[k].countUndecided)return n;
+var entered=parseInt(cur[k].count,10);
+if(cat&&cat.count&&entered>0)return n+entered;
+if(cat&&cat.count&&!(cat.items&&cat.items.length))return n+1;
 return n+(cur[k].items?cur[k].items.length:0);
 },0);
 }
@@ -1317,10 +1420,14 @@ if(group.type==='checks'){
 if(!cur||!Object.keys(cur).length)return '（未選択）';
 var items=group.categories.filter(function(cat){return cur[cat.key];}).map(function(cat){
 var st=cur[cat.key];
-var parts=st.items.map(function(it){
+var parts=(st.items||[]).map(function(it){
 return it==='その他'&&st.other&&st.other.trim()?'その他（'+st.other.trim()+'）':it;
 });
 if(st.text&&st.text.trim())parts.push(st.text.trim());
+var enteredCount=parseInt(st.count,10);
+if(cat.count&&st.countUndecided)parts.push('点数：未定・相談したい');
+else if(cat.count&&enteredCount>0)parts.push('点数：'+enteredCount+'点');
+if(st.detail&&st.detail.trim())parts.push('差分の詳細：'+st.detail.trim());
 if(cat.sub&&st.sub)parts.push(cat.sub.label+'：'+st.sub);
 return cat.label+(parts.length?'（'+parts.join('、')+'）':'');
 });
@@ -1763,7 +1870,7 @@ floatObserver.unobserve(entry.target);
 '.ref-grid button',
 '.asset-visual',
 '.stream',
-'.asset-trio img,.asset-pair img'
+'.asset-trio img,.asset-pair img,.asset-example'
 ].forEach(function(sel){observeFloatItems(document.querySelectorAll(sel));});
 }
 })();
