@@ -89,7 +89,7 @@ img.art,video.art{display:block;width:100%;height:100%;object-fit:cover;object-p
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(to top,rgba(20,20,20,.72),rgba(20,20,20,0));pointer-events:none}
 .hero-in{z-index:1;position:relative;width:100%;max-width:1240px;margin:0 auto;padding:0 var(--gutter) 48px}
 .hero .name{text-shadow:0 2px 18px rgba(20,20,20,.45);font-family:"Zen Kaku Gothic New","Archivo",sans-serif;font-size:clamp(44px,8vw,96px);letter-spacing:.01em;font-weight:500;color:#fff;margin:0 0 24px;line-height:1.05}
-.g-grid .work img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;display:block}
+.g-grid .work img,.g-grid .work video{width:100%;height:100%;object-fit:cover;object-position:50% 32%;display:block}
 .gp-item img.thumb{flex:1;min-height:0;width:100%;object-fit:cover;object-position:50% 32%;display:block;background:#3a3a3a}
 .g-modal .dialog img.big,.news-modal .dialog img.big{display:block;width:100%;height:auto;max-height:64dvh;object-fit:contain;background:#fff;border:1px solid #141414;margin-bottom:16px}
 .news-modal .dialog img.big{max-height:50dvh;margin-bottom:24px}
@@ -125,7 +125,7 @@ img.art,video.art{display:block;width:100%;height:100%;object-fit:cover;object-p
 /* トップ：メインビジュアル1枚 */
 .hero{position:relative;border-bottom:1px solid #141414;background:#3a3a3a;color:#f2f1ed;min-height:560px;height:calc(100svh - 58px);display:flex;align-items:flex-end;overflow:hidden}
 .hero-in::before{content:"ILLUSTRATOR / LIVE2D";display:block;font-size:12px;font-weight:700;letter-spacing:.28em;margin-bottom:10px;color:rgba(255,255,255,.85)}
-.hero .name span{font-family:"Archivo",sans-serif;font-size:.55em;letter-spacing:0}
+.hero .name .name-en{font-family:"Archivo",sans-serif;font-size:.55em;letter-spacing:0}
 .hero .btns{display:flex;gap:12px;justify-content:flex-start;flex-wrap:wrap;align-items:stretch}
 /* Profile */
 .about{border-bottom:1px solid #141414;padding:var(--section-y) 0}
@@ -606,7 +606,7 @@ html{scroll-behavior:auto}
 .skill-item .icon img.art{object-position:50% 10%}
 .skill-item .icon video.art{object-position:50% 15%}
 .hero .btns .pill{display:inline-flex;align-items:center}
-/* ギャラリー色分け：キャプション帯の色で分ける（イラスト=緑／デフォルメ=黄色／Live2D=水色／マンガ・その他=白。グレーは見辛いため使わない） */
+/* ギャラリー色分け：キャプション帯の色で分ける（イラスト=緑／デフォルメ=黄色／Live2D=水色／その他=白。マンガも白だが、案内は「その他」だけにする。グレーは見辛いため使わない） */
 .gp-legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:12.5px;font-weight:700;letter-spacing:.06em;margin:20px 0 28px}
 .gp-legend span{display:inline-flex;align-items:center;gap:8px}
 .gp-legend i{width:18px;height:12px;border:1px solid #141414;display:inline-block}
@@ -666,8 +666,7 @@ html{scroll-behavior:auto}
 .g-nav:hover{background:transparent;color:#f5e663}
 .g-nav:focus-visible,.g-modal .dialog.simple .close:focus-visible{outline-color:#f5e663}
 .g-nav[hidden]{display:none}
-/* ギャラリー：マンガの色 */
-.gp-legend .k-manga i{background:#fff}
+/* ギャラリー：マンガの色（その他と同じ白。色分け案内には出さない） */
 .gp-item.k-manga .cap{background:#fff;color:#141414}
 .b-text{font:inherit;font-size:16px;font-weight:500;border:1px solid #141414;border-radius:0;padding:14px 16px;background:#fff;min-height:52px;width:100%;color:#141414}
 .b-checks{border:1px solid #141414;background:#fff}
@@ -716,6 +715,9 @@ html{scroll-behavior:auto}
 .b-deadline-date{margin-top:12px}
 .b-budget{margin-top:20px}
 .b-consult{margin-top:20px}
+.b-survey{margin-top:20px}
+/* アンケートの質問は文章なので、短い項目名用の字間・小ささは使わない */
+.b-fields label.survey-label{letter-spacing:normal;font-size:13px;line-height:1.6}
 /* 03の設問枠同士は間隔をなくし、境界線を共有してつながったグループとして見せる */
 .b-group+.b-group{margin-top:-1px}
 .b-group-body{padding:14px 12px}
@@ -746,6 +748,7 @@ html{scroll-behavior:auto}
 .type-chips .type-dots{left:14px;top:12px}
 }
 /* ===== アニメーション演出（控えめに） =====
+   トップ 肩書→名前（1文字ずつ）→ボタン→受付状況の順に、少しずつ遅れてふわっと出る
    3 画像がスクロールで下から浮かびながら順番に出る（ギャラリー以外も）
    4 ページ切り替え時に色面が斜めにすっと通る
    5 ボタンに触れると色が左から満ちる
@@ -754,6 +757,17 @@ html{scroll-behavior:auto}
    枠の中の画像（プロフィール・できること）は、枠からはみ出さないよう切り取る */
 .float-in{opacity:0;transform:translateY(18px)}
 .float-in.inview{opacity:1;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.22,.61,.36,1)}
+/* トップ：肩書（::before）→名前1文字ずつ→(naname)→ご依頼ボタン→受付状況。
+   全体で約1.3秒で出そろう控えめな速度・動き。名前の読み上げはpのaria-labelでまとめる */
+@keyframes hero-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero-in::before{animation:hero-rise .5s cubic-bezier(.22,.61,.36,1) .05s both}
+.hero .name .name-ch,.hero .name .name-en{display:inline-block;animation:hero-rise .5s cubic-bezier(.22,.61,.36,1) both}
+.hero .name .name-ch:nth-child(1){animation-delay:.22s}
+.hero .name .name-ch:nth-child(2){animation-delay:.31s}
+.hero .name .name-ch:nth-child(3){animation-delay:.4s}
+.hero .name .name-en{animation-delay:.55s}
+.hero .btns .pill{animation:hero-rise .5s cubic-bezier(.22,.61,.36,1) .7s both}
+.hero .btns .status{animation:hero-rise .5s cubic-bezier(.22,.61,.36,1) .8s both}
 .about-art,.profile-icon,.skill-item .icon{overflow:hidden}
 /* 4：緑の色面が斜め（-12度）に左から入り、画面の半分を過ぎてから黄色の色面が追従してくる。
    どちらも途中で止まらず、左の画面外から右の画面外まで一気に流れて抜けていく
@@ -789,12 +803,14 @@ html{scroll-behavior:auto}
 @media (prefers-reduced-motion:reduce){
 html{scroll-behavior:auto}
 .float-in{opacity:1;transform:none;transition:none}
+.hero-in::before,.hero .name .name-ch,.hero .name .name-en,.hero .btns .pill,.hero .btns .status{animation:none}
 .page-wipe{display:none}
 .pill,.snav :is(a,.nav-link):not(.logo),.sfoot nav :is(a,.nav-link),.sfoot .cta{transition:none}
 .pill::before,.snav :is(a,.nav-link):not(.logo)::before,.sfoot nav :is(a,.nav-link)::before,.sfoot .cta::before{transition:none}
 }
 @media print{
 .float-in{opacity:1;transform:none}
+.hero-in::before,.hero .name .name-ch,.hero .name .name-en,.hero .btns .pill,.hero .btns .status{animation:none}
 .page-wipe{display:none}
 }
 </style>
@@ -815,7 +831,7 @@ html{scroll-behavior:auto}
 <header class="hero" id="top">
 <img class="hero-img" src="assets/top.jpg" srcset="assets/top-s.webp 1200w, assets/top.jpg 1920w" sizes="100vw" alt="ナナメのメインビジュアル：作業机でコーヒーを飲むナナメv" fetchpriority="high">
 <div class="hero-in">
-<p class="name">ナナメ <span>(naname)</span></p>
+<p class="name" aria-label="ナナメ (naname)"><span class="name-ch" aria-hidden="true">ナ</span><span class="name-ch" aria-hidden="true">ナ</span><span class="name-ch" aria-hidden="true">メ</span> <span class="name-en" aria-hidden="true">(naname)</span></p>
 <div class="btns">
 <button type="button" class="pill yellow" data-nav="#contact">ご依頼はこちら！</button>
 <!-- 受付状況：こことContactのlead文の2か所を合わせて変更する -->
@@ -842,13 +858,16 @@ html{scroll-behavior:auto}
 <div class="wrap">
 <h2 class="script sec-head">Gallery</h2>
 <div class="g-grid" id="g-grid">
-<button type="button" class="work lead" data-full="assets/work/work-cover-2.jpg" aria-haspopup="dialog"><img src="assets/work/work-cover-2-m.webp" alt="朱名『春を告げる』coverイラスト / 無原唱レコード・株式会社RIOT MUSIC" decoding="async"><span class="cap"><span>朱名『春を告げる』coverイラスト / 無原唱レコード・株式会社RIOT MUSIC</span><small>2026.4.30</small></span></button>
-<button type="button" class="work wide" data-full="assets/work/work-6.jpg" aria-haspopup="dialog"><img src="assets/work/work-6-m.webp" alt="ぶろすとむ グッズイラスト" decoding="async"><span class="cap"><span>ぶろすとむ グッズイラスト</span><small>2025.2.19</small></span></button>
+<button type="button" class="work lead" data-full="assets/gallery/p178.jpg" aria-haspopup="dialog"><img src="assets/gallery/p178-m.webp" alt="おいわい🎈" style="object-position:50% 18%" decoding="async"><span class="cap"><span>おいわい🎈</span><small>2026.12.15</small></span></button>
+<button type="button" class="work wide" data-full="assets/work/work-cover-2.jpg" aria-haspopup="dialog"><img src="assets/work/work-cover-2-m.webp" alt="朱名『春を告げる』coverイラスト / 無原唱レコード・株式会社RIOT MUSIC" decoding="async"><span class="cap"><span>朱名『春を告げる』coverイラスト / 無原唱レコード・株式会社RIOT MUSIC</span><small>2026.4.30</small></span></button>
 <button type="button" class="work" data-full="assets/work/work-book-6.jpg" aria-haspopup="dialog"><img src="assets/work/work-book-6-m.webp" alt="『燃え尽き吸血鬼の音楽』（小説版） / ガガガ文庫" decoding="async"><span class="cap"><span>『燃え尽き吸血鬼の音楽』（小説版） / ガガガ文庫</span><small>2026.6.18</small></span></button>
 <button type="button" class="work" data-full="assets/work/work-fa-8.jpg" aria-haspopup="dialog"><img src="assets/work/work-fa-8-m.webp" alt="鈴鳴つづり" decoding="async"><span class="cap"><span>鈴鳴つづり</span><small>2026.11.20</small></span></button>
 <button type="button" class="work" data-full="assets/work/work-self-10.jpg" aria-haspopup="dialog"><img src="assets/work/work-self-10-m.webp" alt="毎日🪴" decoding="async"><span class="cap"><span>毎日🪴</span><small>2026.12.13</small></span></button>
-<button type="button" class="work" data-full="assets/gallery/p178.jpg" aria-haspopup="dialog"><img src="assets/gallery/p178-m.webp" alt="おいわい🎈" style="object-position:50% 18%" decoding="async"><span class="cap"><span>おいわい🎈</span><small>2026.12.15</small></span></button>
+<button type="button" class="work" data-full="assets/work/work-6.jpg" aria-haspopup="dialog"><img src="assets/work/work-6-m.webp" alt="ぶろすとむ グッズイラスト" style="object-position:38% 32%" decoding="async"><span class="cap"><span>ぶろすとむ グッズイラスト</span><small>2025.2.19</small></span></button>
 <button type="button" class="work wide" data-full="assets/gallery/w126.webp" aria-haspopup="dialog"><img src="assets/gallery/w126.webp" alt="skeb ナナメチアガール衣装" decoding="async"><span class="cap"><span>skeb ナナメチアガール衣装</span><small>2026.9.20</small></span></button>
+<button type="button" class="work wide" data-full="assets/gallery/w013.webp" aria-haspopup="dialog"><img src="assets/gallery/w013.webp" alt="skeb dahhuz" style="object-position:50% 15%" loading="lazy" decoding="async"><span class="cap"><span>skeb dahhuz</span><small>2025.9.3</small></span></button>
+<button type="button" class="work" data-full="assets/gallery/w130.jpg" aria-haspopup="dialog"><img src="assets/gallery/w130-t.webp" alt="僵尸パア 新モデル用デフォルメイラスト" loading="lazy" decoding="async"><span class="cap"><span>僵尸パア 新モデル用デフォルメイラスト</span><small>2026.12.14</small></span></button>
+<button type="button" class="work" data-full="assets/gallery/w010.webp" data-video="assets/video/w010.mp4" aria-haspopup="dialog"><video src="assets/video/w010.mp4" poster="assets/gallery/w010.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video><span class="cap"><span>dooby</span><small>2025.10.17</small></span></button>
 </div>
 <div class="more-row"><button type="button" class="pill more" id="gallery-more" aria-expanded="false" aria-controls="gallery-page">More!　ギャラリーをすべて見る　→</button></div>
 </div>
@@ -865,7 +884,7 @@ html{scroll-behavior:auto}
 </div>
 
 <div class="gp-sub" id="gp-sub" role="group" aria-label="絞り込み"></div>
-<div class="gp-legend" aria-label="キャプションの色分け"><span class="k-illust"><i></i>イラスト</span><span class="k-deform"><i></i>デフォルメ</span><span class="k-live2d"><i></i>Live2D</span><span class="k-manga"><i></i>マンガ</span><span class="k-other"><i></i>その他</span></div>
+<div class="gp-legend" aria-label="キャプションの色分け"><span class="k-illust"><i></i>イラスト</span><span class="k-deform"><i></i>デフォルメ</span><span class="k-live2d"><i></i>Live2D</span><span class="k-other"><i></i>その他</span></div>
 
 <div id="gp-grid"></div>
 <noscript><p>作品一覧の表示にはJavaScriptが必要です。</p></noscript>
@@ -1000,6 +1019,9 @@ html{scroll-behavior:auto}
 <label class="full">ご相談内容<textarea id="b-detail" placeholder="ご相談内容を記載ください"></textarea></label>
 </div>
 <p class="b-hint">具体的に記載ください。参考画像はメールに添付もしくはストレージサービスを用いてお送りください。</p>
+<div class="b-fields b-survey">
+<label class="full survey-label">どの作品がきっかけでご依頼いただけたのでしょうか？（任意）<input id="b-survey" placeholder="作品名などをご記入ください"></label>
+</div>
 </div>
 </div>
 
@@ -1438,7 +1460,7 @@ var ALL_ITEMS=[
 {"id": "w025", "t": "赤井はあと 新衣装 / ホロライブ・カバー株式会社", "cat": "work", "y": "2024年", "d": "2024-07-10", "tags": ["Live2D"], "desc": "新衣装のLive2Dモデリングを担当いたしました。 ベースモデル：入江燈", "links": [["リンク", "https://prod-files-secure.s3.us-west-2.amazonaws.com/ad3009d6-f938-43d5-a518-556c638fd1b6/6cc5ef4a-14e1-47f2-862c-95abe8ab82ec/Scene1_700.mp4"], ["X", "https://x.com/tou_ilie"], ["X", "https://x.com/akaihaato"], ["YouTube", "https://www.youtube.com/@AkaiHaato"]], "shape": ""},
 {"id": "w026", "t": "Gawr Gura 追加髪型 / ホロライブEN・カバー株式会社", "cat": "work", "y": "2024年", "d": "2024-06-01", "tags": ["Live2D"], "desc": "追加髪型のLive2Dモデリングを担当いたしました。 イラスト：甘城なつき　ベースモデル：深海潮", "links": [["リンク", "https://prod-files-secure.s3.us-west-2.amazonaws.com/ad3009d6-f938-43d5-a518-556c638fd1b6/daca0f85-e03b-426c-b409-528f0a95c85d/Scene_700.mp4"], ["X", "https://x.com/amsrntk3"], ["X", "https://x.com/Shin_umiushi_O"], ["X", "https://x.com/gawrgura"]], "shape": ""},
 {"id": "w027", "t": "skeb 花咲アヤメ", "cat": "work", "y": "2024年", "d": "2024-05-06", "tags": ["イラスト"], "desc": "イラストを制作いたしました。", "links": [["skeb", "https://skeb.jp/@7name_/works/19"], ["X", "https://twitter.com/IRIS_Fl0wer"]], "shape": "wide"},
-{"id": "w028", "t": "由持もに 新衣装", "cat": "work", "y": "2024年", "d": "2024-04-05", "tags": ["Live2D", "イラスト"], "desc": "新衣装のデザインとLive2Dモデリングを担当いたしました。 ベースイラスト：由持もに", "links": [["リンク", "https://prod-files-secure.s3.us-west-2.amazonaws.com/ad3009d6-f938-43d5-a518-556c638fd1b6/6bd1c386-b5b0-4a6d-93db-a774f40c695b/700.mp4"], ["X", "https://twitter.com/moni_yoshimochi"]], "shape": "", "img": "assets/work/work-5.jpg", "img2": "work-5_2", "imgs": ["assets/gallery/w028-2.webp"]},
+{"id": "w028", "t": "由持もに 新衣装", "cat": "work", "y": "2024年", "d": "2024-04-05", "tags": ["Live2D", "イラスト"], "desc": "新衣装のデザインとLive2Dモデリングを担当いたしました。 ベースイラスト：由持もに", "links": [["リンク", "https://prod-files-secure.s3.us-west-2.amazonaws.com/ad3009d6-f938-43d5-a518-556c638fd1b6/6bd1c386-b5b0-4a6d-93db-a774f40c695b/700.mp4"], ["X", "https://twitter.com/moni_yoshimochi"]], "shape": "", "img": "assets/work/work-5.jpg", "imgs": ["assets/gallery/w028-2.webp"]},
 {"id": "w029", "t": "影山シエン 新衣装 / ホロスターズ・カバー株式会社", "cat": "work", "y": "2024年", "d": "2024-03-14", "tags": ["Live2D"], "desc": "新衣装のLive2Dモデリングを担当いたしました。 イラスト：生川　ベースモデル：Jujube", "links": [["リンク", "https://prod-files-secure.s3.us-west-2.amazonaws.com/ad3009d6-f938-43d5-a518-556c638fd1b6/ba931ab3-57a9-475b-856a-70c6b3ec0c18/Scene1_700.mp4"], ["X", "https://mobile.twitter.com/morimokimori"], ["X", "https://twitter.com/MegaJujube"], ["X", "https://twitter.com/kageyamashien"]], "shape": ""},
 {"id": "w030", "t": "skeb Megumi Baxter", "cat": "work", "y": "2024年", "d": "2024-02-29", "tags": ["イラスト"], "desc": "イラストを制作いたしました。", "links": [["skeb", "https://skeb.jp/@7name_/works/18"], ["X", "https://twitter.com/baku_dreameater"]], "shape": "tall"},
 {"id": "w031", "t": "Ceres Fauna 新衣装 / ホロライブEN・カバー株式会社", "cat": "work", "y": "2024年", "d": "2024-02-26", "tags": ["Live2D"], "desc": "新衣装のLive2Dモデリングを担当いたしました。 イラスト：遠坂あさぎ", "links": [["リンク", "https://prod-files-secure.s3.us-west-2.amazonaws.com/ad3009d6-f938-43d5-a518-556c638fd1b6/ea36c3e0-3acf-4b3d-b725-790f37a857c5/Scene1_700.mp4"], ["X", "https://x.com/ceresfauna/status/1761932518381830201?s=20"], ["X", "https://twitter.com/asagi_0398"], ["X", "https://twitter.com/ceresfauna"]], "shape": ""},
@@ -1622,7 +1644,7 @@ var ALL_ITEMS=[
 {"id": "p081", "t": "まうアクキー", "cat": "original", "y": "2024年", "d": "2024-02-25", "tags": ["グッズ"], "desc": "", "links": [], "shape": ""},
 {"id": "p082", "t": "まうまう手帳セット", "cat": "original", "y": "2024年", "d": "2024-02-25", "tags": ["グッズ"], "desc": "ビニール素材で作ったM6サイズの手帳です。", "links": [["FANBOX", "https://www.fanbox.cc/@naname/posts/7492165"]], "shape": "", "imgs": ["assets/gallery/p082-2.webp", "assets/gallery/p082-3.webp"]},
 {"id": "p083", "t": "豆色紙", "cat": "original", "y": "2024年", "d": "2024-02-25", "tags": ["グッズ"], "desc": "", "links": [], "shape": "", "imgs": ["assets/gallery/p083-2.webp"]},
-{"id": "p084", "t": "まうレザータグ", "cat": "original", "y": "2024年", "d": "2024-02-23", "tags": ["同人誌"], "desc": "", "links": [], "shape": "", "imgs": ["assets/gallery/p084-2.webp", "assets/gallery/p084-3.webp"]},
+{"id": "p084", "t": "まうレザータグ", "cat": "original", "y": "2024年", "d": "2024-02-23", "tags": ["同人誌"], "desc": "", "links": [], "shape": "", "imgs": ["assets/gallery/p084-2.webp", "assets/gallery/p082-2.webp"]},
 {"id": "p085", "t": "うとはうとうと", "cat": "original", "y": "2024年", "d": "2024-02-23", "tags": ["マンガ", "まうとこ"], "desc": "", "links": [], "shape": "tall"},
 {"id": "p086", "t": "おつかい後のぜいたく", "cat": "original", "y": "2024年", "d": "2024-02-04", "tags": ["まうとこ"], "desc": "", "links": [], "shape": "tall", "imgs": ["assets/gallery/p086-2.webp"]},
 {"id": "p087", "t": "Watson Amelia", "cat": "fanart", "y": "2024年", "d": "2024-01-06", "tags": ["二次創作"], "desc": "", "links": [["X", "https://twitter.com/watsonameliaEN"], ["YouTube", "https://www.youtube.com/@WatsonAmelia"]], "shape": ""},
@@ -1846,7 +1868,7 @@ var GP_MEDIA={
 var gpTab='work',gpSub='all',gpVisible=[];
 var gpGrid=document.getElementById('gp-grid');
 var gpSubRow=document.getElementById('gp-sub');
-/* 色分けの種類：イラスト=緑／デフォルメ=黄色／Live2D=水色／マンガ・その他=白。
+/* 色分けの種類：イラスト=緑／デフォルメ=黄色／Live2D=水色／その他=白（マンガも白）。
    デフォルメはタグがないので、サムネイルで2〜3頭身・マスコット・SDのものをここで指定する */
 /* 金平あめ（w040・p027・p110）とザオ（p026）、ナナメバニー（p002）はデフォルメではない（2026-12-16 本人確認）。ナナメバニーはイラスト（緑） */
 /* 夜十神封魔 変化姿（w009）とアルランディス マスコット（w045）はデフォルメだが、絵は描いておらずLive2Dのみ担当のためデフォルメには入れず、Live2Dだけにする（2026-12-17 本人確認） */
@@ -2124,8 +2146,11 @@ b.title=item.t;
 b.setAttribute('aria-label',item.t+(item.y?'（'+gpDateLabel(item)+'・'+kindLabel+'）':'')+'を大きく見る');
 var img=document.createElement('img');
 img.className='thumb';
-/* 一覧も大きめの画像を使う（小さいサムネイルはガビガビになるため）。遅延読み込み */
-img.src=item.noimg?NO_IMAGE:(item.thumb||'assets/gallery/'+item.id+'.webp');
+/* 一覧も大きめの画像を使う（小さいサムネイルはガビガビになるため）。遅延読み込み。
+   GIFアニメーションの作品（#お目覚めナナメ 2026-09-08）はカード状態でも再生する。
+   動きを減らす設定では静止画のサムネイルにする */
+var animatedGif=item.img&&/\.gif$/i.test(item.img)&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+img.src=item.noimg?NO_IMAGE:(animatedGif?item.img:(item.thumb||'assets/gallery/'+item.id+'.webp'));
 img.alt='';
 img.loading='lazy';
 img.decoding='async';
@@ -2414,11 +2439,14 @@ if(e.key==='Escape')closeGalleryModal();
 else if(simpleList&&e.key==='ArrowLeft')stepSimple(-1);
 else if(simpleList&&e.key==='ArrowRight')stepSimple(1);
 });
-/* トップのギャラリーは詳細なし。画像だけ大きく出して、下の「<」「>」で移動できる */
+/* トップのギャラリーは詳細なし。画像だけ大きく出して、下の「<」「>」で移動できる。
+   動画（アップロードMP4）がある作品はカード状態でも無音・ループで自動再生し、
+   大きく開いたときも動画で出す（data-videoに動画パス、data-fullにポスター画像） */
 var repItems=Array.prototype.slice.call(document.querySelectorAll('#g-grid .work'));
 var repList=repItems.map(function(b){
 var img=b.querySelector('img');
-return{src:b.dataset.full||img.getAttribute('src'),alt:img.alt};
+var cap=b.querySelector('.cap>span');
+return{src:b.dataset.full||(img?img.getAttribute('src'):''),alt:img?img.alt:(cap?cap.textContent:''),video:b.dataset.video||null};
 });
 repItems.forEach(function(b,i){
 /* キャプションは1行省略なので、全文はホバーでも分かるようにする */
@@ -2459,7 +2487,7 @@ var refItems=Array.prototype.slice.call(document.querySelectorAll('#ref-grid but
 var refList=refItems.map(function(b){
 return{src:b.dataset.img,alt:b.dataset.ref,video:b.dataset.video||null};
 });
-/* 動きを減らす設定では、自動再生の動画（カテゴリーのLive2D）も止める */
+/* 動きを減らす設定では、自動再生の動画（ホームギャラリー・カテゴリーのLive2D）も止める */
 if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
 document.querySelectorAll('video[autoplay]').forEach(function(v){
 v.removeAttribute('autoplay');
@@ -2650,7 +2678,8 @@ toggle.classList.toggle('yellow',!open);
 if(e.detail>0)toggle.blur();
 });
 /* 相談文ビルダー：作りたいもの（用途）で設問が切り替わり、絵の形・動きなどの技術は設問の中で聞く。
-   記入欄はお名前・HP・SNSリンクと、最後のご相談内容。 */
+   記入欄はお名前・HP・SNSリンクと、最後のご相談内容。末尾のアンケートは任意で、
+   入力されたときだけ相談文に入れる（入力数のカウントにも入れない）。 */
 var BRANCH={
 'イラスト':{title:'イラストの内容',placeholder:'ご相談内容を記載ください',groups:[
 {key:'style',label:'使う絵（イラスト／デフォルメ）',options:['イラスト（通常頭身）','デフォルメイラスト','イラスト＋デフォルメ両方','未定・相談したい']},
@@ -3112,7 +3141,7 @@ function groupSummary(group){
 return groupValueText(group,true);
 }
 function renderOutput(){
-var name=bVal('b-name'),url=bVal('b-url'),detail=bVal('b-detail'),budget=bVal('b-budget');
+var name=bVal('b-name'),url=bVal('b-url'),detail=bVal('b-detail'),budget=bVal('b-budget'),survey=bVal('b-survey');
 var cfg=branchConfig();
 var subjectParts=[];
 if(cfg){
@@ -3158,6 +3187,7 @@ lines.push('納品希望日：'+(deadlineText||'（未選択）'));
 lines.push('ご予算：'+(budget||'（未記入）'),'');
 lines.push('ご相談内容：');
 lines.push(detail||'（未記入）');
+if(survey)lines.push('','きっかけとなった作品：'+survey);
 lines.push('','ご検討いただけますと幸いです。よろしくお願いいたします。');
 bOutput.value=lines.join('\n');
 var progress=document.getElementById('b-progress');
@@ -3182,7 +3212,7 @@ renderOutput();
 });
 });
 });
-['b-name','b-url','b-budget','b-detail','b-deadline-date'].forEach(function(id){
+['b-name','b-url','b-budget','b-detail','b-deadline-date','b-survey'].forEach(function(id){
 document.getElementById(id).addEventListener('input',renderOutput);
 });
 /* 日付入力はブラウザによってinputでなくchangeで知らせる場合がある */
@@ -3220,7 +3250,7 @@ document.getElementById('b-reset').addEventListener('click',function(){
 bState={type:'',client:'',answers:{},otherTexts:{},deadline:''};
 document.querySelectorAll('[data-group] button').forEach(function(b){b.setAttribute('aria-pressed','false');});
 document.querySelectorAll('input[name="b-client"]').forEach(function(r){r.checked=false;});
-['b-name','b-url','b-budget','b-detail','b-deadline-date'].forEach(function(id){document.getElementById(id).value='';});
+['b-name','b-url','b-budget','b-detail','b-deadline-date','b-survey'].forEach(function(id){document.getElementById(id).value='';});
 bNote.textContent='';
 renderBranch();
 renderOutput();
@@ -3503,7 +3533,7 @@ floatObserver.unobserve(entry.target);
 [
 '.about-art img',
 '.skill-item .icon img,.skill-item .icon video',
-'.g-grid .work img',
+'.g-grid .work img,.g-grid .work video',
 '.news-list .thumb',
 '.profile-icon img',
 '.ref-grid button'
