@@ -691,6 +691,7 @@ savedAnimScrollY=window.scrollY;
 }
 document.body.classList.remove('profile-open','gallery-open');
 document.body.classList.add('anim-open');
+if(typeof warmPopImages==='function')warmPopImages();
 animMore.setAttribute('aria-expanded','true');
 instantScrollTo(0);
 document.querySelector('[data-anim-back]').focus({preventScroll:true});
@@ -721,14 +722,58 @@ b.addEventListener('click',closeAnim);
 });
 
 var popEl=document.getElementById('stream-pop');
-var popImg=popEl.querySelector('img');
+var popImgs={};
+popEl.querySelectorAll('[data-pop-img]').forEach(function(img){popImgs[img.getAttribute('data-pop-img')]=img;});
+var popStream=popEl.closest('.stream');
+var popToken=0;
+var popWarmed=false;
+var popPreloads=[];
+/* 2枚とも配信素材ページを開いたときに先読みする（トップ表示の邪魔をしないため）。
+   片方だけ先読みすると、もう片方は押してから読み込み待ちになって出てこないことがある */
+function warmPopImages(){
+if(popWarmed)return;
+popWarmed=true;
+Object.keys(popImgs).forEach(function(k){
+var pre=new Image();
+pre.src=popImgs[k].getAttribute('src');
+popPreloads.push(pre);
+});
+}
+function schedulePopHide(b,token,delay){
+clearTimeout(popEl._t);
+popEl._t=setTimeout(function(){
+if(token!==popToken)return;
+popEl.classList.remove('show');
+b.classList.remove('active');
+},delay);
+}
 document.querySelectorAll('[data-pop]').forEach(function(b){b.addEventListener('click',function(){
+var token=++popToken;
 document.querySelectorAll('[data-pop]').forEach(function(x){x.classList.remove('active');});
 b.classList.add('active');
-/* GIFアニメーションを毎回最初から再生する */
-var popSrc=popImg.getAttribute('src');popImg.removeAttribute('src');popImg.setAttribute('src',popSrc);
+/* GIFは2枚とも最初から置いてあり、表示を切り替えるだけ。
+   srcを差し替えると端末によっては読み込み直しになって画像が出ないことがあるため */
+var kind=b.getAttribute('data-pop-kind')||'default';
+var img=popImgs[kind]||popImgs['default'];
+Object.keys(popImgs).forEach(function(k){popImgs[k].hidden=(popImgs[k]!==img);});
+/* 押した瞬間に必ず表示する（読み込み完了を待ってから出すと、出ないことがある） */
 popEl.classList.remove('show');void popEl.offsetWidth;popEl.classList.add('show');
-clearTimeout(popEl._t);popEl._t=setTimeout(function(){popEl.classList.remove('show');b.classList.remove('active');},2000);
+/* スマホではボタンが配信画面の下に縦並びになるため、画面の上側が
+   見切れた位置で押されるとポップが出ても見えない。見切れていたら画面内へ戻す */
+if(popStream){
+var rect=popStream.getBoundingClientRect();
+if(rect.top<64||rect.bottom>window.innerHeight){
+popStream.scrollIntoView({block:'center',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+}
+/* 表示時間は画像が出てから4秒。まだ読み込み中なら、届いてから数える
+   （届かない場合に備えて8秒で一旦閉じる） */
+if(img.complete&&img.naturalWidth>0){
+schedulePopHide(b,token,4000);
+}else{
+schedulePopHide(b,token,8000);
+img.addEventListener('load',function(){schedulePopHide(b,token,4000);},{once:true});
+}
 })});
 
 var newsModal=document.getElementById('news-modal');
@@ -870,7 +915,7 @@ toggle.addEventListener('click',function(e){
 var open=panel.hidden;
 panel.hidden=!open;
 toggle.setAttribute('aria-expanded',open?'true':'false');
-toggle.textContent=open?'閉じる':'お問い合わせはこちら！';
+toggle.textContent=open?'閉じる':'ご依頼はこちら！';
 toggle.classList.toggle('cream',open);
 toggle.classList.toggle('yellow',!open);
 if(e.detail>0)toggle.blur();
@@ -969,7 +1014,7 @@ renderOutput();
 /* 料金目安は大きな表にせず、02で選んだ項目のものだけを小さく出す（その他・未選択では出さない） */
 var PRICE_HINT={
 'イラスト':'通常頭身3万円〜 ／ デフォルメ 8,000円〜',
-'配信画面に使える素材':'デフォルメイラスト（スタンプ）1点5,000円〜、アニメーション1点15,000円〜',
+'配信画面に使える素材':'デフォルメイラスト（スタンプ）1点5,000円〜、デフォルメアニメーション1点15,000円〜',
 'VTuberデザイン＋お仕立て一式':'キャラクターデザイン＆原画（パーツ分け込み）10万円〜 + Live2Dモデリング 20万円〜',
 'Live2Dモデリング':'VTuber用配信モデリング 30万円〜 ／ その他 応相談'
 };
@@ -1874,7 +1919,6 @@ floatObserver.unobserve(entry.target);
 ].forEach(function(sel){observeFloatItems(document.querySelectorAll(sel));});
 }
 })();
-
 /* 動くマウスカーソル：GIF画像をマウスに追従させる。
    タッチ端末（hover不可・粗いポインタ）では何もしない */
 (function(){

@@ -96,9 +96,9 @@ img.art,video.art{display:block;width:100%;height:100%;object-fit:cover;object-p
 .skill{padding:var(--section-y) 0;border-bottom:1px solid #141414}
 .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left}
 .skill-item{border:1px solid #141414;background:#f2f1ed;display:flex;flex-direction:column}
-.skill-item::before{content:"CATEGORY 01";font-size:11.5px;font-weight:700;letter-spacing:.24em;padding:12px var(--card-x);border-bottom:1px solid #141414}
-.skill-item:nth-child(2)::before{content:"CATEGORY 02"}
-.skill-item:nth-child(3)::before{content:"CATEGORY 03"}
+.skill-item::before{content:"SKILL 01";font-size:11.5px;font-weight:700;letter-spacing:.24em;padding:12px var(--card-x);border-bottom:1px solid #141414}
+.skill-item:nth-child(2)::before{content:"SKILL 02"}
+.skill-item:nth-child(3)::before{content:"SKILL 03"}
 .skill-item .icon{width:100%;height:240px;margin:0;border-bottom:1px solid #141414;font-size:12px}
 .skill-item h3{margin:0;padding:24px var(--card-x) 0;font-size:29px;line-height:1.25;font-weight:700}
 .skill-item h3:first-of-type{font-family:"Archivo","Zen Kaku Gothic New",sans-serif;font-weight:500;text-transform:uppercase}
@@ -109,8 +109,8 @@ img.art,video.art{display:block;width:100%;height:100%;object-fit:cover;object-p
 .skill-item:nth-child(2)::after{content:"STAMPS / GOODS / ANIMATION";background:#f5e663;color:#141414}
 .skill-item:nth-child(3)::after{content:"VTUBER MODEL / ANIMATION";background:#6fd3d8;color:#141414}
 /* 技術3分類と用途の対応：配信素材＝イラスト＋デフォルメ＋Live2D／お仕立て一式＝イラスト＋Live2D */
-.combo{margin-top:24px;border:1px solid #141414;background:#fff}
-.combo-row{display:grid;gap:12px 32px;padding:24px var(--card-x);grid-template-columns:320px minmax(0,1fr);align-items:start}
+.combo{margin-top:0;border:1px solid #141414;background:#fff}
+.combo-row{display:grid;gap:12px 32px;padding:24px var(--card-x);grid-template-columns:300px minmax(0,1fr);align-items:start}
 .combo-row+.combo-row{border-top:1px solid #141414}
 .combo-row h3{margin:0;font-size:19px;line-height:1.45}
 .combo-row h3 small{display:block;font-family:"Archivo",sans-serif;font-weight:500;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#5c5c58;margin-bottom:4px}
@@ -119,8 +119,31 @@ img.art,video.art{display:block;width:100%;height:100%;object-fit:cover;object-p
 .combo-tech .tech.illust{background:#3f9e4d;color:#fff}
 .combo-tech .tech.deform{background:#f5e663;color:#141414}
 .combo-tech .tech.live2d{background:#6fd3d8;color:#141414}
-.combo-tech .plus{font-weight:700;font-size:13px}
 .combo-row p{grid-column:2;margin:0;font-size:13.5px;color:#5c5c58;line-height:1.7}
+/* Categoryの読み方：上段＝スキル3つ（色＝イラスト緑／デフォルメ黄／Live2D水色）、
+   下段＝その組み合わせで作れるご依頼メニュー表（キービジュアル／配信素材／お仕立て一式） */
+.skill-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 48px;flex-wrap:wrap}
+.skill-head .sec-head{margin:0}
+.cat-sub{display:flex;align-items:baseline;gap:14px;margin:44px 0 16px}
+.cat-sub .en{font-family:"Archivo","Zen Kaku Gothic New",sans-serif;font-weight:500;font-size:27px;letter-spacing:.04em;text-transform:uppercase;line-height:1}
+.cat-sub .ja{font-size:14px;font-weight:700;letter-spacing:.06em}
+.cat-sub::after{content:"";flex:1;border-top:2px dotted #b9b6ad;transform:translateY(-5px)}
+.combo-top{display:grid;grid-template-columns:300px minmax(0,1fr);gap:12px 32px;background:#141414;color:#f2f1ed;padding:10px var(--card-x);font-size:11.5px;font-weight:700;letter-spacing:.18em}
+/* 使う場面は各メニューの内容（説明文）の上に置く */
+.combo-body .menu-scene{margin:0 0 8px;font-size:13.5px;font-weight:700;color:#141414;line-height:1.7}
+@media(max-width:1100px) and (min-width:861px){
+.combo-row,.combo-top{grid-template-columns:240px minmax(0,1fr);gap:12px 24px}
+}
+.combo-foot{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap;padding:20px var(--card-x);border-top:1px solid #141414;background:#f2f1ed}
+.combo-foot p{margin:0;font-size:14px;font-weight:700;line-height:1.7}
+@media(max-width:860px){
+.skill-head{align-items:flex-start}
+.cat-sub{margin-top:36px}
+.cat-sub .en{font-size:23px}
+.combo-top{display:none}
+.combo-body .menu-scene{font-size:12.5px}
+.combo-foot .pill{width:100%;text-align:center}
+}
 /* 配信素材ページ（入口は「できること」の組み合わせ欄の中）。頭の説明は置かず、01の待機・ED画面から始める */
 .asset-demo{padding:0 var(--card-x) 24px}
 .stream{overflow:hidden;background:#fff;max-width:920px;margin:0 auto;border:1px solid #141414}
@@ -131,7 +154,7 @@ img.art,video.art{display:block;width:100%;height:100%;object-fit:cover;object-p
 .stream .bar i:nth-child(3){background:#6fd3d8}
 .stream .screen{position:relative;aspect-ratio:16/9;background:#3a3a3a}
 .stream .chat b{color:#141414;margin-right:6px}
-.streampop{position:absolute;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:#141414;transition:all .24s ease;pointer-events:none;line-height:1.45;max-width:calc(100% - 28px);right:20px;top:20px;width:min(220px,42%);padding:0;background:transparent;border:none;opacity:0;transform:none;white-space:normal}
+.streampop{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:#141414;transition:opacity .24s ease;pointer-events:none;line-height:1.45;max-width:calc(100% - 28px);right:20px;top:20px;width:min(240px,46%);padding:0;background:transparent;border:none;opacity:0;transform:none;white-space:normal}
 .streampop.show{transform:none;opacity:1;animation:pop-in .36s cubic-bezier(.2,1.6,.4,1)}
 .streampop small{display:block;color:#3f9e4d;font-size:11px;letter-spacing:.1em}
 .demo-btns{display:flex;gap:0;flex-wrap:wrap;justify-content:center;max-width:920px;margin:0 auto}
@@ -171,6 +194,7 @@ img.art,video.art{display:block;width:100%;height:100%;object-fit:cover;object-p
 .text-link:hover{background:#f5e663}
 .asset-visual-pair .asset-visual:nth-child(2) img.asset-bg{object-position:50% 12%}
 .streampop img{display:block;width:100%;height:auto}
+.streampop img[hidden]{display:none}
 .anim-head{font-size:clamp(32px,5vw,56px);font-weight:700;line-height:1.3;margin:0 0 32px}
 .anim-head small{display:block;font-family:"Archivo",sans-serif;font-weight:500;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#5c5c58;margin-bottom:8px}
 .asset-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0 var(--card-x) 24px}
