@@ -681,6 +681,8 @@ html{scroll-behavior:auto}
 .link-cat:first-of-type{margin-top:0;padding-top:0;border-top:none}
 /* カテゴリーの絵はどちらも顔が上寄りなので、上側を見せる */
 .skill-item .icon img.art{object-position:50% 10%}
+/* デフォルメはチャンネル登録GIF（透過・正方形）なので、切れずに全体が見えるようcontainで中央に */
+.skill-item .icon img.art.deform-gif{object-fit:contain;object-position:50% 50%;background:#fff;padding:10px;box-sizing:border-box}
 .skill-item .icon video.art{object-position:50% 15%}
 .hero .btns .pill{display:inline-flex;align-items:center}
 /* ギャラリー色分け：キャプション帯の色で分ける（イラスト=緑／デフォルメ=黄色／Live2D=水色／その他=白。マンガも白だが、案内は「その他」だけにする。グレーは見辛いため使わない） */
