@@ -1,8 +1,10 @@
-/* ギャラリーの作品データ（328件：仕事130／オリジナル141／ファンアート57）
-   作品の追加・修正はこのファイルで。項目の意味はALL_ITEMS冒頭のコメント参照 */
-/* ホームのミニギャラリー代表作（押すとポップアウトで大きく表示） */
-var GP_CAT={work:'仕事',original:'オリジナル',fanart:'ファンアート'};
-/* ホームのミニギャラリー代表作は、ギャラリーの作品そのものを開く（詳細の中身は共通） */
+/* ============================================================
+   作品データ（ギャラリーの中身）
+   作品を追加・直すときは、このファイルだけ触ればOKです。
+   詳しい手順は README.md の「作品をギャラリーに足す」を見てください。
+   作品1件を1行で書く形を保ってください（行をコピーして足すため。
+   自動整形をかけると1件が何行にも分かれて読みにくくなります）。
+   ============================================================ */
 /* Galleryページの全作品（仕事130／オリジナル141／ファンアート57）。
    作品を追加するときは、1行コピーして書き換え、画像を assets/gallery/<id>.webp に置く。
    id: 画像ファイル名と対応（w=仕事 / p=オリジナル・ファンアート）
@@ -41,7 +43,7 @@ var ALL_ITEMS=[
 {"id": "w016", "t": "skeb 鞠宮まろ", "cat": "work", "y": "2025年", "d": "2025-04-02", "tags": ["イラスト"], "desc": "イラストを制作いたしました。", "links": [["skeb", "https://skeb.jp/@7name_/works/21"], ["X", "https://x.com/marlowe613"]], "shape": "", "imgs": ["assets/gallery/w016-2.webp"]},
 {"id": "w017", "t": "ぶろすとむ グッズイラスト", "cat": "work", "y": "2025年", "d": "2025-02-19", "tags": ["イラスト"], "desc": "グッズ用イラストを制作いたしました。各種グッズに展開されています。", "links": [["YouTube", "https://www.youtube.com/live/nQxfGBcdrIY?si=R8EnTHUQBYyl9YNy"], ["X", "https://x.com/blos_tom"]], "shape": "wide", "img": "assets/work/work-6.jpg", "imgs": ["assets/gallery/w017-2.webp"]},
 {"id": "w018", "t": "ぶろすとむ Live2Dバージョンアップ", "cat": "work", "y": "2025年", "d": "2025-02-19", "tags": ["Live2D"], "desc": "Live2Dバージョンアップを担当いたしました。 イラスト：ナルミ", "links": [["X", "https://x.com/7name_/status/1892220869235065135"], ["X", "https://twitter.com/nalmi7gatsu"], ["YouTube", "https://www.youtube.com/live/nQxfGBcdrIY?si=R8EnTHUQBYyl9YNy"], ["X", "https://x.com/blos_tom"]], "shape": "wide"},
-{"id": "w019", "t": "Gawr Gura 新衣装 / ホロライブEN・カバー株式会社", "cat": "work", "y": "2025年", "d": "2025-01-26", "tags": ["Live2D"], "desc": "新衣装のLive2Dモデリングを担当いたしました。 イラスト：甘城なつき　ベースモデル：深海潮", "links": [["X", "https://x.com/amsrntk3"], ["X", "https://x.com/Shin_umiushi_O"], ["X", "https://x.com/gawrgura"], ["YouTube", "https://www.youtube.com/@GawrGura"]], "shape": ""},
+{"id": "w019", "t": "Gawr Gura 新衣装 / ホロライブEN・カバー株式会社", "cat": "work", "y": "2025年", "d": "2025-01-26", "tags": ["Live2D"], "desc": "新衣装のLive2Dモデリングを担当いたしました。 イラスト：甘城なつき　ベースモデル：深海潮", "links": [["X", "https://x.com/amsrntk3"], ["X", "https://x.com/Shin_umiushi_O"], ["X", "https://x.com/gawrgura"], ["YouTube", "https://www.youtube.com/@GawrGura"]], "shape": "", "pos": "50% 45%"},
 {"id": "w020", "t": "姉川セナ / ぷろぶるぱーとなーず", "cat": "work", "y": "2025年", "d": "2025-01-06", "tags": ["Live2D"], "desc": "Live2Dモデリングを担当いたしました。 イラスト：えく", "links": [["X", "https://x.com/m_n_c_r"], ["X", "https://x.com/anekawasena"], ["YouTube", "https://www.youtube.com/channel/UCBrss02qn3eI-hcJRsWPkoQ"]], "shape": ""},
 {"id": "w021", "t": "Altus Zendoji / REALITY Studios株式会社", "cat": "work", "y": "2024年", "d": "2024-11-17", "tags": ["Live2D"], "desc": "Live2Dモデリングを担当いたしました。 イラスト：はたや", "links": [["X", "https://x.com/genkiniikitaisu"], ["X", "https://x.com/AltusZendoji"], ["YouTube", "https://www.youtube.com/@altuszendoji"]], "shape": "wide", "noimg": true},
 {"id": "w022", "t": "『歌ってみた制作バイブル ～初心者歌い手とMIX師のための実践ガイド』装画 / リットーミュージック", "cat": "work", "y": "2024年", "d": "2024-08-19", "tags": ["イラスト"], "desc": "表紙イラストを制作いたしました。", "links": [["リンク", "https://www.rittor-music.co.jp/product/detail/3124364001/"], ["リンク", "https://amzn.to/3YQYLIG"]], "shape": "", "img": "assets/gallery/w022-2.webp", "thumb": "assets/gallery/w022-2.webp"},
@@ -349,7 +351,7 @@ var ALL_ITEMS=[
 {"id": "p196", "t": "#お目覚めナナメ", "cat": "original", "y": "2026年", "d": "2026-10-21", "tags": ["イラスト"], "desc": "", "links": [], "shape": "", "img": "assets/gallery/p196.jpg"},
 {"id": "p197", "t": "#お目覚めナナメ", "cat": "original", "y": "2026年", "d": "2026-10-22", "tags": ["イラスト"], "desc": "", "links": [], "shape": "", "img": "assets/gallery/p197.jpg"},
 {"id": "p198", "t": "#お目覚めナナメ", "cat": "original", "y": "2026年", "d": "2026-11-15", "tags": ["イラスト"], "desc": "", "links": [], "shape": "", "img": "assets/gallery/p198.jpg"}
-];;
+];
 /* Notionの個別ページにあったメディア（v=アップロード動画→assets/video/の圧縮MP4、x=Xポスト埋め込み、y=YouTube動画）。並びはNotionの順 */
 var GP_MEDIA={
 "p013": [["y", "9c7_M4KoRDU"]],
