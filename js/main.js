@@ -1612,9 +1612,14 @@
       'キャラクターデザイン＆原画（パーツ分け込み）10万円〜 + Live2Dモデリング 20万円〜',
     Live2Dモデリング: 'VTuber用配信モデリング 30万円〜 ／ その他 応相談',
   };
-  /* 注記は通常（商用利用20%・ラフ段階3回など）と、Live2Dモデリング専用で切り替える */
+  /* 注記は通常（商用利用20%・ラフ段階3回など）、お仕立て一式、Live2Dモデリング専用で切り替える */
   var PRICE_NOTE_DEFAULT = [
     '※ 商用利用（YouTubeやSNSでの利用を除く）は制作料金の20%上乗せとなります。著作権譲渡は別途ご相談ください。',
+    '※ 修正はラフ段階で3回まで対応します。清書後の軽微な修正は対応いたしますが、大幅な修正・変更は別料金となります。',
+    '料金はあくまで目安となります。時期や内容、点数によって変動いたしますので、まずはお気軽にご相談ください。',
+  ];
+  var PRICE_NOTE_OSHITATE = [
+    '※ 商用利用可。著作権譲渡は別途ご相談ください。',
     '※ 修正はラフ段階で3回まで対応します。清書後の軽微な修正は対応いたしますが、大幅な修正・変更は別料金となります。',
     '料金はあくまで目安となります。時期や内容、点数によって変動いたしますので、まずはお気軽にご相談ください。',
   ];
@@ -1626,7 +1631,12 @@
     var text = PRICE_HINT[bState.type] || '';
     document.getElementById('b-price').hidden = !text;
     document.getElementById('b-price-text').textContent = text;
-    var lines = bState.type === 'Live2Dモデリング' ? PRICE_NOTE_LIVE2D : PRICE_NOTE_DEFAULT;
+    var lines =
+      bState.type === 'Live2Dモデリング'
+        ? PRICE_NOTE_LIVE2D
+        : bState.type === 'VTuberデザイン＋お仕立て一式'
+          ? PRICE_NOTE_OSHITATE
+          : PRICE_NOTE_DEFAULT;
     var note = document.getElementById('b-price-note');
     note.textContent = '';
     lines.forEach(function (line, i) {
