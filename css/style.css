@@ -76,8 +76,7 @@ section[id] {
   margin: 0 0 32px;
   font-size: clamp(46px, 7vw, 84px);
 }
-/* 見出しの下線：見出しの箱の中（padding-bottom）に置き、文字との距離を全見出しでそろえる。
-   文字自体は隠さない（スクロール前・ジャンプ後でも空白にならない）。下線だけが伸びる */
+/* 見出しの下線：見出しの箱の中（padding-bottom）に置く。下線だけが伸びる */
 .reveal {
   position: relative;
   padding-bottom: 16px;
@@ -151,7 +150,7 @@ section[id] {
   height: 8px;
   background: #3f9e4d;
 }
-/* 実画像（現行サイトの作品を圧縮して掲載。一覧はサムネイル、ポップアウトは大きめ） */
+/* 作品画像（一覧はサムネイル、ポップアウトは大きめ） */
 img.art,
 video.art {
   display: block;
@@ -272,7 +271,7 @@ video.art {
   border-color: #f5e663;
   color: #141414;
 }
-/* ポップアウトの動画（Notionにアップロードされていたもの。圧縮済みMP4をassets/video/から再生） */
+/* ポップアウトの動画（圧縮済みMP4をassets/video/から再生） */
 .g-modal video.big {
   display: block;
   width: 100%;
@@ -590,8 +589,7 @@ video.art {
   border: 1px solid #141414;
   background: #fff;
 }
-/* MENU各行は左＝見出し＋説明・料金・ボタン、右＝作例画像2枚の2列。
-   左列は料金（とボタン）を下端にそろえ、右の画像と高さを合わせることで右側の空きをなくす */
+/* MENU各行は左＝見出し＋説明・料金・ボタン、右＝作例画像2枚の2列。左列は料金（とボタン）を下端にそろえる */
 .combo-row {
   display: grid;
   gap: 0;
@@ -630,8 +628,7 @@ video.art {
   color: #5c5c58;
   margin-bottom: 4px;
 }
-/* MENU各項目の作例画像：右列いっぱいに2枚並べ、切り抜かず全体が収まる形で見せる。
-   縦長・横長・正方形が混ざるので枠の比率をそろえ、余白は白地で受ける */
+/* MENU各項目の作例画像：右列に2枚並べ、切り抜かず全体が収まる形で見せる（枠の比率をそろえ、余白は白地） */
 .combo-thumbs {
   grid-area: thumbs;
   display: grid;
@@ -641,7 +638,6 @@ video.art {
   padding-left: 36px;
   align-items: start;
 }
-/* MENU 02は左列が長く作例画像が上に寄って見えるため、欄の中で上下中央に置く */
 .combo-thumbs-center {
   align-content: center;
 }
@@ -716,7 +712,7 @@ video.art {
 .combo-top span:last-child {
   padding-left: 36px;
 }
-/* 料金目安は大きな表にせず、各メニューの説明文の下に小さく1行だけ。
+/* 料金目安は各メニューの説明文の下に小さく1行だけ。
    左列の下端（右の作例画像の下端）にそろえる */
 .combo-body .menu-price {
   margin: auto 0 0;
@@ -788,7 +784,7 @@ video.art {
     text-align: center;
   }
 }
-/* 配信で使えるイラスト・アニメーションのページ（入口は「できること」の組み合わせ欄の中）。頭の説明は置かず、01の待機・ED画面から始める */
+/* 配信で使えるイラスト・アニメーションのページ */
 .asset-demo {
   padding: 0 var(--card-x) 24px;
 }
@@ -1168,8 +1164,7 @@ video.art {
   align-self: center;
   justify-self: center;
 }
-/* 静止画デフォルメは作例シート全体を見せるため、文章と画像を左右に分ける。
-   画像側を少し狭くして、欄全体の縦幅も縮める */
+/* 静止画デフォルメは文章と画像を左右に分ける（画像側を少し狭く） */
 .asset-split {
   display: grid;
   grid-template-columns: minmax(300px, 1.1fr) minmax(0, 0.9fr);
@@ -1298,8 +1293,7 @@ video.art {
   justify-self: start;
   width: 100%;
 }
-/* 属性はカテゴリ色（緑・黄・水色）と混同しないよう白黒のみで区別する。
-   個人活動はここだけに出る情報なので、点線ではなく黒地白文字で目立たせる */
+/* 属性は白黒のみで区別する。個人活動は黒地白文字 */
 .news-filters {
   display: flex;
   flex-wrap: wrap;
@@ -1491,7 +1485,7 @@ body.modal-open {
   font-size: 14.5px;
   text-wrap: balance;
 }
-/* skebでのご依頼の案内（メール相談とは別の受付先として、注意事項の前に置く） */
+/* skebでのご依頼の案内（注意事項の前） */
 .contact-skeb {
   margin: 4px 0 24px;
   color: #333;
@@ -1551,7 +1545,7 @@ body.modal-open {
   max-width: none;
   padding: 12px 14px;
 }
-/* Contact 注意事項：開く前をすっきりさせるため小さな注記に */
+/* Contact 注意事項 */
 .contact-notes {
   border: 1px solid #141414;
   background: #fff;
@@ -1611,9 +1605,7 @@ body.modal-open {
   letter-spacing: 0.1em;
   padding-top: 2px;
 }
-/* 相談文ビルダー：選択していくとコピペ用の相談文ができる。
-   列は minmax(0,1fr)＋子要素 min-width:0 で固定する（選択肢が増えたとき、
-   中身の最小幅に引っ張られてフォームが右へ広がらないように） */
+/* 相談文ビルダー：選択していくとコピペ用の相談文ができる。列は minmax(0,1fr)＋子要素 min-width:0 で固定する */
 .builder {
   display: grid;
   align-items: start;
@@ -1678,8 +1670,8 @@ body.modal-open {
   color: #f2f1ed;
 }
 /* ジャンルボタン：上段3つ・下段2つで両端をそろえる（6分割グリッド）。
-   分類は左上の色付き●で示す（実績一覧と同じ色：緑＝イラスト／黄＝デフォルメ／水色＝Live2D／白＝その他）。
-   ●が複数＝複数組み合わせで横並び。文字は●の下から始めて色と被らないようにする */
+   分類は左上の色付き●で示す（緑＝イラスト／黄＝デフォルメ／水色＝Live2D／白＝その他）。
+   ●が複数＝複数組み合わせで横並び。文字は●の下から始める */
 .type-chips {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -1723,7 +1715,7 @@ body.modal-open {
 .type-chips button[aria-pressed='true']:hover {
   background: #141414;
 }
-/* 選択の印：右端の四角。未選択は空の枠、選択中は黄色地に✓（場所は常に確保して文字が動かないようにする） */
+/* 選択の印：右端の四角。未選択は空の枠、選択中は黄色地に✓（場所は常に確保する） */
 .type-chips button::after {
   content: '✓';
   position: absolute;
@@ -2121,7 +2113,7 @@ body:is(.profile-open, .gallery-open, .anim-open) .contact {
   border-top: 1px solid #141414;
 }
 /* 実績一覧：ジャンルは色付き●の印だけ（緑＝イラスト／黄＝デフォルメ／水色＝Live2D／白＝その他）。
-   列には分けず、クライアント・名前・タイトル・内容を自然につないだ1行で示す（重複する名前・クライアントは繰り返さない）。●が2つ以上＝複数担当 */
+   列には分けず1行で示す。●が2つ以上＝複数担当 */
 .works-note {
   font-size: 12.5px;
   font-weight: 700;
@@ -2509,7 +2501,7 @@ body:is(.profile-open, .gallery-open, .anim-open) .contact {
 .ref-grid button:hover .cap {
   background: #f5e663;
 }
-/* リンクの優先順位：中心の活動は大きなカード、あまり使っていないものは小さなテキストリンク */
+/* リンク：中心の活動は大きなカード、それ以外は小さなテキストリンク */
 .link-card.main .top {
   padding: 12px var(--card-x);
 }
@@ -2684,7 +2676,7 @@ body:is(.profile-open, .gallery-open, .anim-open) .contact {
   line-height: 1.5;
   padding: 12px;
 }
-/* キャプションは1行だけ。長いタイトルは省略表示にして、画像を覆わない（全文は詳細で見られる） */
+/* キャプションは1行だけ（長いタイトルは省略表示。全文は詳細で見られる） */
 .gp-item .cap > span,
 .g-grid .cap > span {
   min-width: 0;
@@ -2804,8 +2796,7 @@ body:is(.profile-open, .gallery-open, .anim-open) .contact {
   letter-spacing: 0.06em;
   font-size: 14px;
 }
-/* ナナメvの活動：折りたたむと埋もれるため、活動紹介とリンクは常に見せる。
-   長いガイドライン・設定資料だけを、その下で開閉できる形にする */
+/* ナナメvの活動：活動紹介とリンクは常に見せる。ガイドライン・設定資料だけ開閉できる形にする */
 .profile-sec:has(.activity-text) {
   margin-bottom: 40px;
 }
@@ -3292,7 +3283,6 @@ body:is(.profile-open, .gallery-open, .anim-open) .contact {
     border-left: none;
     border-top: 1px solid #141414;
   }
-  /* スマホでも画像を少し小さくし、欄の縦幅を縮める */
   .asset-example img {
     width: min(86%, 460px);
     margin: 0 auto;
@@ -3421,11 +3411,10 @@ body:is(.profile-open, .gallery-open, .anim-open) .contact {
   padding-top: 0;
   border-top: none;
 }
-/* カテゴリーの絵はどちらも顔が上寄りなので、上側を見せる */
 .skill-item .icon img.art {
   object-position: 50% 10%;
 }
-/* デフォルメはパアさんの作例シートなので、切れずに全体が見えるようcontainで中央に（地色はシートの背景色に合わせる） */
+/* デフォルメ作例シートはcontainで中央に全体を見せる（地色はシートの背景色） */
 .skill-item .icon img.art.art-contain {
   object-fit: contain;
   object-position: 50% 50%;
@@ -3438,7 +3427,7 @@ body:is(.profile-open, .gallery-open, .anim-open) .contact {
   display: inline-flex;
   align-items: center;
 }
-/* ギャラリー色分け：キャプション帯の色で分ける（イラスト=緑／デフォルメ=黄色／Live2D=水色／その他=白。マンガも白だが、案内は「その他」だけにする。グレーは見辛いため使わない） */
+/* ギャラリー色分け：キャプション帯の色で分ける（イラスト=緑／デフォルメ=黄色／Live2D=水色／その他=白。マンガも白。案内は「その他」だけにする） */
 .gp-legend {
   display: flex;
   flex-wrap: wrap;
@@ -3529,7 +3518,7 @@ body:is(.profile-open, .gallery-open, .anim-open) .contact {
   }
 }
 @media (max-width: 560px) {
-  /* ジャンルボタン：スマホは1列の行形式（2列だと文字が詰まるため）。両端と文字の開始位置をそろえる */
+  /* ジャンルボタン：スマホは1列の行形式。両端と文字の開始位置をそろえる */
   .type-chips {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
@@ -3545,7 +3534,6 @@ body:is(.profile-open, .gallery-open, .anim-open) .contact {
   .type-chips br {
     display: none;
   }
-  /* 新名称は長いので、スマホでは見出しを少し小さくして2行に収める */
   .anim-head {
     font-size: 26px;
   }
@@ -3593,8 +3581,7 @@ body:is(.profile-open, .gallery-open, .anim-open) .contact {
   text-transform: none;
   letter-spacing: 0.06em;
 }
-/* 簡素な画像ポップアップ（ホームギャラリー・参考資料）：ウィンドウも四角い枠もなしで画像だけ出す。
-   前後は画像の下に「<」「>」だけを置き、画像の外側（暗くなった背景）を押すと閉じる */
+/* 簡素な画像ポップアップ（ホームギャラリー・参考資料）：画像だけ出す。前後は画像の下に「<」「>」、外側を押すと閉じる */
 .g-modal:has(.dialog.simple) .backdrop {
   background: rgba(20, 20, 20, 0.85);
 }
@@ -3913,21 +3900,19 @@ body:is(.profile-open, .gallery-open, .anim-open) .contact {
 .b-survey {
   margin-top: 20px;
 }
-/* アンケートの質問は文章なので、短い項目名用の字間・小ささは使わない */
 .b-fields label.survey-label {
   letter-spacing: normal;
   font-size: 13px;
   line-height: 1.6;
 }
-/* 03の設問枠同士は間隔をなくし、境界線を共有してつながったグループとして見せる */
+/* 03の設問枠同士は間隔をなくし、境界線を共有する */
 .b-group + .b-group {
   margin-top: -1px;
 }
 .b-group-body {
   padding: 14px 12px;
 }
-/* 配信で使えるイラスト・アニメーションの選択欄は枠が二重になるので、外枠との間は上下左右とも12pxにそろえる。
-   開いた中身も上だけ詰まらないよう余白を均し、左の字下げは少し浅くして入力欄の幅を確保する */
+/* 配信で使えるイラスト・アニメーションの選択欄は、外枠との間を上下左右とも12pxにそろえる */
 .b-group-body:has(> .b-checks) {
   padding: 12px;
 }

@@ -18,10 +18,8 @@
     gpSub = 'all';
   var gpGrid = document.getElementById('gp-grid');
   var gpSubRow = document.getElementById('gp-sub');
-  /* 色分けの種類：イラスト=緑／デフォルメ=黄色／Live2D=水色／その他=白（マンガも白）。
-   デフォルメはタグがないので、サムネイルで2〜3頭身・マスコット・SDのものをここで指定する */
-  /* 金平あめ（w040・p027・p110）とザオ（p026）、ナナメバニー（p002）はデフォルメではない（2026-12-16 本人確認）。ナナメバニーはイラスト（緑） */
-  /* 夜十神封魔 変化姿（w009）とアルランディス マスコット（w045）はデフォルメだが、絵は描いておらずLive2Dのみ担当のためデフォルメには入れず、Live2Dだけにする（2026-12-17 本人確認） */
+  /* 色分け：イラスト=緑／デフォルメ=黄色／Live2D=水色／その他=白（マンガも白）。
+   デフォルメはここでIDを指定する */
   var GP_DEFORM = {
     p180: 1,
     p091: 1,
@@ -59,7 +57,6 @@
     p197: 1,
     p198: 1,
   };
-  /* オリジナルのLive2D：ナナメVと新衣装（春の新衣装・ナナメV新衣装）。NotionタグにLive2DがないのでIDで指定する */
   var GP_LIVE2D = { p013: 1, p020: 1, p021: 1, p171: 1 };
   var GP_KIND = {
     illust: 'イラスト',
@@ -265,7 +262,6 @@
    （キャラクター本人のXより前に並んでいる） */
   var GP_CREDIT_RE =
     /(新衣装イラスト|ベースイラスト|イラスト|ベースモデル|装丁デザイン|音楽|原案|構成|著)：([^\s　]+)/g;
-  /* 堕神ハデス（w125）はイラストレーターのリンクがなく、Xはキャラクター本人のものなので付けない */
   var GP_NO_CREDIT_LINK = { w125: true };
   function gpCreditLinks(item) {
     var desc = gpDesc(item);
@@ -350,7 +346,6 @@
     line.appendChild(document.createTextNode(desc.slice(pos)));
   }
   /* ===== ギャラリー：絞り込みと一覧表示 ===== */
-  /* ナナメバニー（p002）は配信活動には入れない */
   var GP_STREAM = {
     p182: 1,
     p007: 1,
@@ -411,7 +406,7 @@
     if (gpSub === 'manga') return gpKind(item) === 'manga';
     if (gpSub === 'other') return gpKind(item) === 'other';
     /* オリジナル「イラスト」：同人活動（同人誌・グッズ）は入れない。
-   表紙の元絵などと重複するため、同人活動側だけに出す。キービジュアル等の1枚絵は含める */
+   キービジュアル等の1枚絵は含める */
     if (gpSub === 'o-illust')
       return !gpIsDoujin(item) && (gpKind(item) === 'illust' || /ビジュアル/.test(item.t));
     /* オリジナル「配信活動」：配信画面、ナナメV・新衣装、チャンネルのアイコン、配信企画のイラスト */
@@ -488,7 +483,7 @@
       var img = document.createElement('img');
       img.className = 'thumb';
       /* 一覧も大きめの画像を使う（小さいサムネイルはガビガビになるため）。遅延読み込み。
-   GIFアニメーションの作品（#お目覚めナナメ 2026-09-08）はカード状態でも再生する。
+   GIFアニメーションの作品はカード状態でも再生する。
    動きを減らす設定では静止画のサムネイルにする */
       var animatedGif =
         item.img &&
@@ -551,7 +546,7 @@
     });
   });
   /* ===== ポップアウト（作品詳細） ===== */
-  /* Gallery ポップアウト：前後移動はなし。他のポップアウトと同じくボタンを置き、大抵は外部リンク（現行サイトの形式） */
+  /* Gallery ポップアウト：前後移動はなし。外部リンクボタンを置く */
   var gModal = document.getElementById('g-modal');
   var gOpener = null;
   var simpleList = null,
@@ -750,7 +745,7 @@
       extra.decoding = 'async';
       mediaEl.appendChild(extra);
     });
-    /* XポストとYouTubeはNotionの並び順で出す。動画ファイルは上で出したので除く */
+    /* XポストとYouTubeはデータの並び順で出す。動画ファイルは上で出したので除く */
     var embeddedYt = {};
     mediaList.forEach(function (m) {
       if (m[0] === 'x') {
@@ -777,7 +772,7 @@
         mediaEl.appendChild(gpYouTubeFacade(item, m[1]));
       }
     });
-    /* Notionの動画ブロックにはないが、リンクにYouTube動画がある作品は今まで通り再生ボタンを出す */
+    /* リンクにYouTube動画がある作品は再生ボタンを出す */
     var linkYt = gpYouTubeId(item);
     if (linkYt && !embeddedYt[linkYt]) mediaEl.appendChild(gpYouTubeFacade(item, linkYt));
     /* NEWSLETTERから開いたときは、お知らせのタグ・日付・見出しだけ残し、中身はギャラリーと共通にする */
@@ -919,7 +914,7 @@
     });
   });
   /* 参考資料もホームギャラリーと同じく、大きく出して下の「<」「>」で移動できる。
-   メイド新衣装の資料は動画（ギャラリー「ナナメV新衣装」と同じもの）。
+   メイド新衣装の資料は動画。
    一覧では静止画で、大きく開いたときだけ動く形で出す */
   var refItems = Array.prototype.slice.call(document.querySelectorAll('#ref-grid button'));
   var refList = refItems.map(function (b) {
@@ -2673,7 +2668,7 @@
   }
   /* ページ切り替えの色面：緑が入り、半分を過ぎてから黄色が追従し、どちらも止まらず右へ抜けていく。
    緑が画面を覆うのは動きの真ん中（.72秒の半分＝360ミリ秒）なので、そこでページを切り替える。
-   黄色が抜け終わるのは遅れ.09秒＋.60秒＝約.69秒（少し早めに緑を追いかける。遅れを少し縮めて、切り替えの瞬間の黄色の面積を気持ち増やしてある）。
+   黄色が抜け終わるのは遅れ.09秒＋.60秒＝約.69秒。
    動きを減らす設定のときは、そのまま瞬時に切り替える。
    切り替えの最中に別のメニューを押されたら、予約済みの切り替えを
    最新の目的地に差し替える（古い予約が後から発火して、押した先を上書きしないように）。
