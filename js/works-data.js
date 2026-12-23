@@ -4,6 +4,7 @@
    詳しい手順は README.md の「作品をギャラリーに足す」を見てください。
    作品1件を1行で書く形を保ってください（行をコピーして足すため。
    自動整形をかけると1件が何行にも分かれて読みにくくなります）。
+   デフォルメ等のID指定とクレジットのリンク先も、このファイルの末尾にあります。
    ============================================================ */
 /* Galleryページの全作品。
    作品を追加するときは、1行コピーして書き換え、画像を assets/gallery/<id>.webp に置く。
@@ -455,4 +456,128 @@ var GP_MEDIA={
 "w117": [["x", "https://x.com/7name_/status/1142828087786082304"]],
 "w120": [["x", "https://x.com/7name_/status/1085144534604906497"]],
 "w130": [["x", "https://x.com/7name_/status/2131715523423670727"]]
+};
+
+/* ===== 分類のID指定 ===== */
+/* デフォルメとして色分け・絞り込みする作品 */
+var GP_DEFORM = {
+  p180: 1,
+  p091: 1,
+  w037: 1,
+  w088: 1,
+  w113: 1,
+  w129: 1,
+  w130: 1,
+  p022: 1,
+  p033: 1,
+  p040: 1,
+  p054: 1,
+  p064: 1,
+  p081: 1,
+  p089: 1,
+  p093: 1,
+  p111: 1,
+  p117: 1,
+  p120: 1,
+  p141: 1,
+  p157: 1,
+  p184: 1,
+  p185: 1,
+  p186: 1,
+  p187: 1,
+  p188: 1,
+  p189: 1,
+  p190: 1,
+  p191: 1,
+  p192: 1,
+  p193: 1,
+  p194: 1,
+  p195: 1,
+  p196: 1,
+  p197: 1,
+  p198: 1,
+};
+/* Live2Dとして色分け・絞り込みする作品 */
+var GP_LIVE2D = { p013: 1, p020: 1, p021: 1, p171: 1 };
+
+/* オリジナルの「配信活動」で絞り込みする作品 */
+var GP_STREAM = {
+  p182: 1,
+  p007: 1,
+  p013: 1,
+  p020: 1,
+  p021: 1,
+  p059: 1,
+  p064: 1,
+  p135: 1,
+  p151: 1,
+  p171: 1,
+};
+
+/* ===== クレジットのリンク先 ===== */
+/* 説明文のクレジット名とリンク先URLの組。1作品1行 */
+var GP_CREDITS = {
+"w010": [["Oro", "https://x.com/orobou"]],
+"w014": [["BEBE", "https://x.com/BEBE_fate"]],
+"w018": [["ナルミ", "https://twitter.com/nalmi7gatsu"]],
+"w019": [["甘城なつき", "https://x.com/amsrntk3"], ["深海潮", "https://x.com/Shin_umiushi_O"]],
+"w020": [["えく", "https://x.com/m_n_c_r"]],
+"w021": [["はたや", "https://x.com/genkiniikitaisu"]],
+"w025": [["入江燈", "https://x.com/tou_ilie"]],
+"w026": [["甘城なつき", "https://x.com/amsrntk3"], ["深海潮", "https://x.com/Shin_umiushi_O"]],
+"w028": [["由持もに", "https://twitter.com/moni_yoshimochi"]],
+"w029": [["生川", "https://mobile.twitter.com/morimokimori"], ["Jujube", "https://twitter.com/MegaJujube"]],
+"w031": [["遠坂あさぎ", "https://twitter.com/asagi_0398"]],
+"w032": [["ナルミ", "https://twitter.com/nalmi7gatsu"]],
+"w033": [["夜汽車", "https://twitter.com/YOGISYA"]],
+"w034": [["ここかなた", "https://twitter.com/cocokana_ovo"]],
+"w038": [["noRio2", "https://twitter.com/noriosub"]],
+"w039": [["さくしゃ2", "https://twitter.com/sakusya2honda"]],
+"w042": [["雨傘ゆん", "https://mobile.twitter.com/yun_216"]],
+"w046": [["Nabi", "https://www.pixiv.net/users/28145748"]],
+"w047": [["うごんば", "https://twitter.com/ug0nba"], ["ヤスダスズヒト", "https://twitter.com/suzupin"], ["Jujube", "https://twitter.com/MegaJujube"]],
+"w048": [["noka", "https://twitter.com/nokachoco114"]],
+"w049": [["ユウマ", "https://twitter.com/UMA_0126"]],
+"w050": [["lack", "https://twitter.com/lalalalack"]],
+"w051": [["由持もに", "https://twitter.com/moni_yoshimochi"]],
+"w053": [["雨傘ゆん", "https://mobile.twitter.com/yun_216"]],
+"w054": [["さくしゃ2", "https://twitter.com/sakusya2honda"]],
+"w057": [["生川", "https://mobile.twitter.com/morimokimori"], ["Jujube", "https://twitter.com/MegaJujube"]],
+"w058": [["夜ノみつき", "https://twitter.com/mituk1"], ["谷屋楽", "https://twitter.com/taniya001"]],
+"w059": [["lack", "https://twitter.com/lalalalack"]],
+"w061": [["ベベ/BEBE", "https://twitter.com/BEBE_fate"]],
+"w062": [["さくしゃ2", "https://twitter.com/sakusya2honda"]],
+"w063": [["りぷ", "https://twitter.com/Zzz_rip_zzZ"]],
+"w068": [["ひなた悠", "https://twitter.com/hinatan_"]],
+"w070": [["さくしゃ2", "https://twitter.com/sakusya2honda"]],
+"w071": [["白峰", "https://twitter.com/shiramine_"], ["klaeia", "https://twitter.com/_klaeia"]],
+"w072": [["生川", "https://mobile.twitter.com/morimokimori"], ["Jujube", "https://twitter.com/MegaJujube"]],
+"w073": [["雨傘ゆん", "https://mobile.twitter.com/yun_216"]],
+"w074": [["Nabi", "https://www.pixiv.net/users/28145748"]],
+"w079": [["皆村春樹", "https://twitter.com/halllki"], ["入江燈", "https://twitter.com/tou_ilie"]],
+"w080": [["LAM", "https://twitter.com/ramdayo1122"]],
+"w082": [["吠L", "https://twitter.com/yowaiinudasi"]],
+"w083": [["しの", "https://twitter.com/ONMO37"]],
+"w086": [["Nabi", "https://www.pixiv.net/users/28145748"]],
+"w090": [["由持もに", "https://twitter.com/moni_yoshimochi"]],
+"w093": [["吠L", "https://twitter.com/yowaiinudasi"]],
+"w094": [["めばる", "https://twitter.com/mebarunrun"]],
+"w095": [["一", "https://twitter.com/1RBOX_CCC"]],
+"w096": [["フカヒレ", "https://twitter.com/fuka_hire"]],
+"w099": [["山田すずめ", "https://twitter.com/yamada_suzumeP"]],
+"w100": [["ica", "https://twitter.com/ica_shishi"]],
+"w101": [["Nabi", "https://www.pixiv.net/users/28145748"]],
+"w106": [["むっしゅ", "https://twitter.com/omu001"]],
+"w107": [["吠L", "https://twitter.com/yowaiinudasi"]],
+"w108": [["和錆", "https://twitter.com/wasabilabel"]],
+"w109": [["由持もに", "https://twitter.com/moni_yoshimochi"]],
+"w110": [["ななかぐら", "https://twitter.com/nana_kaguraaa"]],
+"w111": [["めばる", "https://twitter.com/mebarunrun"]],
+"w114": [["中村エイト", "https://twitter.com/NkmR8"]],
+"w115": [["lack", "https://twitter.com/lalalalack"]],
+"w116": [["フカヒレ", "https://twitter.com/fuka_hire"]],
+"w120": [["ききゆ", "https://twitter.com/atatame_m"]],
+"p121": [["衰咲ふち", "https://twitter.com/otoroesaki"]],
+"p150": [["レグナ", "https://twitter.com/legan_q"]],
+"p160": [["衰咲ふち", "https://twitter.com/otoroesaki"]]
 };

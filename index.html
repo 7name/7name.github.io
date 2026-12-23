@@ -206,6 +206,7 @@
 
           <article class="asset-card wide">
             <div class="asset-top"><span class="no">01</span><span class="when">使う場面：配信の前と後</span></div>
+            <!-- 公開用に作例画像だけ非表示中（見出し・説明文は表示） -->
             <div class="asset-visual-pair" hidden>
               <div class="asset-visual"><img class="asset-bg" src="assets/work/work-self-9-m.webp" alt="" loading="lazy" decoding="async"><span class="asset-label">待機画面</span><div class="mock-msg">まもなく開始します<small>Starting soon…</small></div></div>
               <div class="asset-visual"><img class="asset-bg" src="assets/work/work-self-8-t.webp" alt="" loading="lazy" decoding="async"><span class="asset-label">ED画面</span><div class="mock-msg">ありがとうございました！<small>Thank you for watching</small></div></div>
@@ -251,6 +252,7 @@
                   </div>
                 </div>
                 <div class="demo-btns">
+                  <!-- 公開用に「初見コメント」「メンバー加入」のデモボタンは非表示中 -->
                   <button type="button" data-pop="初見コメント" hidden>初見コメント</button>
                   <button type="button" data-pop="チャンネル登録">チャンネル登録</button>
                   <button type="button" data-pop="スパチャ" data-pop-kind="superchat">スパチャ</button>
@@ -719,9 +721,9 @@
     </section>
 
     <!-- ===== ポップアウト（お知らせ／作品の詳細表示） ===== -->
-    <div class="news-modal" id="news-modal" hidden>
+    <dialog class="news-modal" id="news-modal" aria-labelledby="news-modal-title">
       <div class="backdrop" data-close></div>
-      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="news-modal-title">
+      <div class="dialog">
         <button type="button" class="close" id="news-modal-close" aria-label="閉じる">×</button>
         <img class="big" id="news-modal-img" alt="" decoding="async">
         <p class="news-meta"><span class="news-cat" id="news-modal-cat"></span><time class="news-date" id="news-modal-date"></time></p>
@@ -729,11 +731,11 @@
         <p id="news-modal-text"></p>
         <a class="pill more" id="news-modal-link">関連作品を見る</a>
       </div>
-    </div>
+    </dialog>
 
-    <div class="g-modal" id="g-modal" hidden>
+    <dialog class="g-modal" id="g-modal" aria-labelledby="g-modal-title">
       <div class="backdrop" data-g-close></div>
-      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="g-modal-title">
+      <div class="dialog">
         <button type="button" class="close" id="g-modal-close" aria-label="閉じる">×</button>
         <div id="g-modal-media"></div>
         <div class="g-nav-row" id="g-modal-nav" hidden>
@@ -745,7 +747,7 @@
         <p class="desc" id="g-modal-desc"></p>
         <div class="link-row" id="g-modal-link-row" hidden></div>
       </div>
-    </div>
+    </dialog>
 
     <!-- ===== フッター ===== -->
     <footer class="sfoot">
@@ -770,7 +772,17 @@
       </div>
     </footer>
 
+    <!-- 作品データ -->
     <script src="js/works-data.js"></script>
-    <script src="js/main.js"></script>
+    <!-- 動き（読み込み順に意味があります） -->
+    <script src="js/gallery.js"></script>
+    <script src="js/popout.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/pages.js"></script>
+    <script src="js/news.js"></script>
+    <script src="js/form.js"></script>
+    <script src="js/motion.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/cursor.js"></script>
   </body>
 </html>

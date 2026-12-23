@@ -1396,6 +1396,27 @@ video.art {
   font-weight: 700;
   letter-spacing: 0.14em;
 }
+/* ポップアウト（dialog要素。閉じている間は表示しない） */
+dialog.news-modal,
+dialog.g-modal {
+  /* ブラウザ標準の白い背景を消し、半透明の黒の向こうにページが見えるようにする */
+  background: transparent;
+  border: 0;
+  margin: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  color: inherit;
+}
+dialog.news-modal:not([open]),
+dialog.g-modal:not([open]) {
+  display: none;
+}
+dialog.news-modal::backdrop,
+dialog.g-modal::backdrop {
+  background: transparent;
+}
 /* Newsletter ポップアウト */
 .news-modal {
   position: fixed;
