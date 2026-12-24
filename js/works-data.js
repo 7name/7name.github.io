@@ -350,7 +350,8 @@ var ALL_ITEMS=[
 {"id": "p195", "t": "#お目覚めナナメ", "cat": "original", "y": "2026年", "d": "2026-10-13", "tags": ["イラスト"], "desc": "", "links": [], "shape": "", "img": "assets/gallery/p195.jpg"},
 {"id": "p196", "t": "#お目覚めナナメ", "cat": "original", "y": "2026年", "d": "2026-10-21", "tags": ["イラスト"], "desc": "", "links": [], "shape": "", "img": "assets/gallery/p196.jpg"},
 {"id": "p197", "t": "#お目覚めナナメ", "cat": "original", "y": "2026年", "d": "2026-10-22", "tags": ["イラスト"], "desc": "", "links": [], "shape": "", "img": "assets/gallery/p197.jpg"},
-{"id": "p198", "t": "#お目覚めナナメ", "cat": "original", "y": "2026年", "d": "2026-11-15", "tags": ["イラスト"], "desc": "", "links": [], "shape": "", "img": "assets/gallery/p198.jpg"}
+{"id": "p198", "t": "#お目覚めナナメ", "cat": "original", "y": "2026年", "d": "2026-11-15", "tags": ["イラスト"], "desc": "", "links": [], "shape": "", "img": "assets/gallery/p198.jpg"},
+{"id": "p199", "t": "Mary Christmas🎄", "cat": "original", "y": "2026年", "d": "2026-12-24", "tags": ["イラスト"], "desc": "", "links": [], "shape": "tall", "img": "assets/gallery/p199.jpg"}
 ];
 /* 作品ごとのメディア（v=アップロード動画→assets/video/の圧縮MP4、x=Xポスト埋め込み、y=YouTube動画） */
 var GP_MEDIA={
